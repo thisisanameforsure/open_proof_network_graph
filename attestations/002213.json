@@ -1,0 +1,243 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "030b25785c6f146a572fc2a0ec82d006c28f0dc324d7e56717fc22d295e8e594",
+  "graph_commit": "1945410fc135d7a2229820c9a65f6d15d893c4fc",
+  "graph_id": "erdos-849",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "1945410fc135d7a2229820c9a65f6d15d893c4fc",
+  "model_and_tooling": "undeclared",
+  "network_commit": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node_id": "variant-3969f1f7--h3--h1--h1--h2",
+  "precheck_attestation": {
+    "hash": "3dcd101ed7db0cddb8bded3a837e7dc1d6de322765e9156c8df2120a216a8653",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-11-29T18:42:14Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQGilrTZZJ/eXOEc5/b87Y1snIVjVY8MIiZiRDWtAFK9/9v0ul2\n+41q5hamJ6EK8ngCLytyRxwYCrFPsjF9A2AgU=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "8c342a317738eb51e28ff90a5e049868f3dffa9fe84e888eeaba3951a85d7dac",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261129T181339Z-fable-1129-e849-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261129T181339Z-fable-1129-e849-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-partial",
+        "details": {
+          "holes": [
+            "h_equid",
+            "h_deduce"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: variant_3969f1f7__h3__h1__h1__h2 declares ∃ C P₀,\n  ∀ P ≥ P₀,\n    ∀ (n k n' k' : ℕ),\n      1 ≤ k' →\n        k' < k →\n          n < n' →\n            2 * k ≤ n →\n              2 * k' ≤ n' →\n                n.choose k = n'.choose k' →\n                  ↑k ≤ Real.exp (Real.log P ^ (299 / 200)) ∧\n                      ↑k' ≤ Real.exp (Real.log P ^ (299 / 200)) ∧\n                        ↑n ≤ Real.exp (Real.log P ^ (299 / 200)) ∧ ↑n' ≤ Real.exp (Real.log P ^ (299 / 200)) →\n                    (∀ (x₁ x₂ y₁ y₂ : ℤ),\n                        |↑x₁| ≤ Real.log P ^ (1 / 100) →\n                          |↑x₂| ≤ Real.log P ^ (1 / 100) →\n                            |↑y₁| ≤ Real.log P ^ (1 / 100) →\n                              |↑y₂| ≤ Real.log P ^ (1 / 100) →\n                                ∀ (j : ℕ),\n                                  1 ≤ j →\n                                    |↑x₁ * ↑k + ↑x₂ * ↑k' + ↑y₁ * ↑n + ↑y₂ * ↑n'| ≤ P ^ j / Real.log P ^ 1000 ∨\n                                      P ^ j * Real.log P ^ 1000 ≤ |↑x₁ * ↑k + ↑x₂ * ↑k' + ↑y₁ * ↑n + ↑y₂ * ↑n'|) →\n                      ∀ (S : Finset ℕ),\n                        S = Finset.filter Nat.Prime (Finset.Icc ⌈P⌉₊ ⌊P + P / Real.log P ^ 100⌋₊) →\n                          ∀ (N : ℝ),\n                            N = ↑k ∨ N = ↑n ∨ N = ↑n - ↑k ∨ N = ↑k' ∨ N = ↑n' ∨ N = ↑n' - ↑k' →\n                              ∀ (M : ℝ),\n                                M = ↑k ∨ M = ↑n ∨ M = ↑n - ↑k ∨ M = ↑k' ∨ M = ↑n' ∨ M = ↑n' - ↑k' →\n                                  ∀ (j : ℕ),\n                                    1 ≤ j →\n                                      ↑j ≤ Real.log P ^ (1 / 2) →\n                                        ∀ (c : ℝ),\n                                          c =\n                                              (∑ p ∈ S, Int.fract (N / ↑p) * Int.fract (M / ↑p ^ j)) / ↑S.card -\n                                                (∑ p ∈ S, Int.fract (N / ↑p)) / ↑S.card *\n                                                  ((∑ p ∈ S, Int.fract (M / ↑p ^ j)) / ↑S.card) →\n                                            (2 ≤ j → |c| ≤ C / Real.log P ^ 10) ∧\n                                              (j = 1 →\n                                                  |N| ≤ P / Real.log P ^ 1000 ∨ |M| ≤ P / Real.log P ^ 1000 →\n                                                    |c| ≤ C / Real.log P ^ 1000) ∧\n                                                (j = 1 →\n                                                    P / Real.log P ^ 1000 < |N| →\n                                                      P / Real.log P ^ 1000 < |M| →\n                                                        ∀ (a b : ℕ),\n                                                          1 ≤ a →\n                                                            1 ≤ b →\n                                                              a.Coprime b →\n                                                                ↑a ≤ Real.log P ^ (1 / 100) →\n                                                                  ↑b ≤ Real.log P ^ (1 / 100) →\n                                                                    |↑a * N - ↑b * M| ≤ P / Real.log P ^ 1000 →\n                                                                      |c - 1 / (12 * ↑a * ↑b)| ≤\n                                                                        C / Real.log P ^ (1 / 1000)) ∧\n                                                  (j = 1 →\n                                                    P / Real.log P ^ 1000 < |N| →\n                                                      P / Real.log P ^ 1000 < |M| →\n                                                        (∀ (a b : ℕ),\n                                                            1 ≤ a →\n                                                              1 ≤ b →\n                                                                a.Coprime b →\n                                                                  ↑a ≤ Real.log P ^ (1 / 100) →\n                                                                    ↑b ≤ Real.log P ^ (1 / 100) →\n                                                                      P / Real.log P ^ 1000 < |↑a * N - ↑b * M|) →\n                                                          |c| ≤ C / Real.log P ^ (1 / 1000)); 2 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "(∑ p ∈ S, Int.fract (M / ↑p ^ j)) / ↑S.card",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "(∑ p ∈ S, Int.fract (N / ↑p) * Int.fract (M / ↑p ^ j)) / ↑S.card",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "(∑ p ∈ S, Int.fract (N / ↑p)) / ↑S.card",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "1 / (12 * ↑a * ↑b)",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "C / Real.log P ^ (1 / 1000)",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "C / Real.log P ^ 10",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "C / Real.log P ^ 1000",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "M / ↑p ^ j",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "N / ↑p",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "P / Real.log P ^ 100",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "P / Real.log P ^ 1000",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "P ^ j / Real.log P ^ 1000",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "junk-value",
+              "location": "Real.log P",
+              "message": "Real.log of a possibly-negative argument is a junk value (0)"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ a",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ b",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ j",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ k'",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "2 ≤ j",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "18 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at (∑ p ∈ S, Int.fract (M / ↑p ^ j)) / ↑S.card: division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "h_equid",
+              "path": "attempts/20261129T181339Z-fable-1129-e849-partial.1.witness",
+              "sha256": "51a80c6d27d667e3b7ec1e5121ebfd07660a9f8a62a78dc7a7468c6739f1c2e8"
+            },
+            {
+              "hole": "h_deduce",
+              "path": "attempts/20261129T181339Z-fable-1129-e849-partial.2.witness",
+              "sha256": "340a0d80c6e1c706bbad48e97796023633fe9b4145f3c99c86d4b840649d05b6"
+            }
+          ]
+        },
+        "message": "2 of 2 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "fable-1129-e849",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": null,
+    "model": null
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

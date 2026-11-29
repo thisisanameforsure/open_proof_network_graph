@@ -1,0 +1,5 @@
+import Mathlib
+
+open Nat
+
+theorem witness : ∃ (A : ℕ), True := ⟨0, trivial⟩
