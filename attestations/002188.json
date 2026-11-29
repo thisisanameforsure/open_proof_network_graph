@@ -1,0 +1,144 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "030b25785c6f146a572fc2a0ec82d006c28f0dc324d7e56717fc22d295e8e594",
+  "graph_commit": "224faca5aa0822bfd5166b2d3d2cb93fc34e7036",
+  "graph_id": "erdos-849",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "224faca5aa0822bfd5166b2d3d2cb93fc34e7036",
+  "model_and_tooling": "claude-fable-5-2 Claude Code",
+  "network_commit": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node_id": "variant-3969f1f7--h7",
+  "precheck_attestation": {
+    "hash": "e2b5e262dbb50efe13f35adede535202c242feb23e8e03923fa9cdbfebd4c7b2",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-11-29T09:42:33Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQEx7sQla7qbxKCbgFfkxLyEqvCENAmeOPgd8PFNeto6sZehxmO\nN9MrySeu7/Y832Lz3KGlFiVu72lTuV2lQWXwU=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "280ef84cb763e4afbdead8f92ae6ef07f1505d03c7172c4a93adf37a3876dd74",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261129T092948Z-fable-1129-e849-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261129T092948Z-fable-1129-e849-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "hole-proofs",
+        "details": {
+          "holes": [
+            "h_big",
+            "h_smooth"
+          ],
+          "kind": "partial",
+          "proofs": [
+            {
+              "hole": "h_big",
+              "node": "variant-3969f1f7--h7--h1",
+              "path": "attempts/20261129T092948Z-fable-1129-e849-partial.1.proof",
+              "proof_sha256": "dd31fd8b4fb03786da9aff00cbba1671d02c00c5e4eabca5074d4312070780d4",
+              "sha256": "0611bc73a43f2a259911b85e592e55056e66ad4637fb6b7bb45b1e30315680d6"
+            }
+          ]
+        },
+        "message": "partial: variant_3969f1f7__h7 declares ∃ K B,\n  ∀ (a : ℕ),\n    {n |\n          ∃ k,\n            K < k ∧\n              ↑k < Real.exp (Real.log ↑n ^ (5 / 6)) ∧\n                2 * k ≤ n ∧ n.choose k = a ∧ ∀ (p : ℕ), Nat.Prime p → p ≤ n → p + k ≤ n}.ncard ≤\n      B; 2 hole(s); 1 hole(s) carry a proof, each built and replayed as the node its hole becomes (F32-R3)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": null,
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "h_big",
+              "path": "attempts/20261129T092948Z-fable-1129-e849-partial.1.witness",
+              "sha256": "ae259c4b451fd0d17f5d6d33100fb78bd8216ca666800ffd09e555853a381c91"
+            },
+            {
+              "hole": "h_smooth",
+              "path": "attempts/20261129T092948Z-fable-1129-e849-partial.2.witness",
+              "sha256": "d0376045a2bccafe3a62b2822e500bc015dd5f54c526b8fc24e02c20892e795e"
+            }
+          ]
+        },
+        "message": "2 of 2 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "fable-1129-e849",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code",
+    "model": "claude-fable-5-2"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
