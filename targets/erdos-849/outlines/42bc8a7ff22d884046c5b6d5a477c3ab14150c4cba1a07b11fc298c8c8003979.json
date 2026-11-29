@@ -1,0 +1,3536 @@
+{
+  "artifact": {
+    "hash": "42bc8a7ff22d884046c5b6d5a477c3ab14150c4cba1a07b11fc298c8c8003979",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "variant-3969f1f7--h3--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n k s t : ℕ),\n  (1 : ℕ) ≤ s →\n    (1 : ℕ) ≤ t →\n      (2 : ℕ) * t ≤ k →\n        (2 : ℕ) * k ≤ n →\n          (n + s).choose (k - t) = n.choose k →\n            |(↑s : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n                    (↑t : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n                  (((↑s : ℝ) ^ (2 : ℕ) + (↑s : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n                      ((↑t : ℝ) ^ (2 : ℕ) - (↑t : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n                    (((↑s : ℝ) + (↑t : ℝ)) ^ (2 : ℕ) + ((↑s : ℝ) + (↑t : ℝ))) / (2 : ℝ) *\n                      ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n              (4 : ℝ) * ((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hE",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n k s t : ℕ),\n  (1 : ℕ) ≤ s →\n    (1 : ℕ) ≤ t →\n      (2 : ℕ) * t ≤ k →\n        (2 : ℕ) * k ≤ n →\n          (n + s).choose (k - t) = n.choose k →\n            |(↑s : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n                    (↑t : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n                  (((↑s : ℝ) ^ (2 : ℕ) + (↑s : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n                      ((↑t : ℝ) ^ (2 : ℕ) - (↑t : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n                    (((↑s : ℝ) + (↑t : ℝ)) ^ (2 : ℕ) + ((↑s : ℝ) + (↑t : ℝ))) / (2 : ℝ) *\n                      ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n              (4 : ℝ) * ((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (a₂ : ℕ),\n  ∀ a ≥ a₂,\n    ∀ (n k : ℕ),\n      (1 : ℕ) ≤ k ∧ Real.exp (Real.log (↑n : ℝ) ^ (5 / 6 : ℝ)) ≤ (↑k : ℝ) ∧ (2 : ℕ) * k ≤ n ∧ n.choose k = a →\n        {n' : ℕ |\n              ∃ (k' : ℕ),\n                (1 : ℕ) ≤ k' ∧\n                  k' < k ∧\n                    n < n' ∧\n                      (2 : ℕ) * k' ≤ n' ∧\n                        n'.choose k' = a ∧\n                          |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤\n                            Real.exp (Real.log (Real.log (↑a : ℝ)) ^ (9 / 10 : ℝ))}.ncard ≤\n          (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "hE",
+      "kind": "have",
+      "name": "hE",
+      "span": {
+        "end_line": 574,
+        "start_line": 574
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (a₂ : ℕ),\n  ∀ a ≥ a₂,\n    ∀ (n k : ℕ),\n      (1 : ℕ) ≤ k →\n        Real.exp (Real.log (↑n : ℝ) ^ (5 / 6 : ℝ)) ≤ (↑k : ℝ) →\n          (2 : ℕ) * k ≤ n →\n            n.choose k = a → (1000 : ℝ) * Real.exp (Real.log (Real.log (↑a : ℝ)) ^ (9 / 10 : ℝ)) ^ (4 : ℕ) ≤ (↑k : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "a₂",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hsz",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ a ≥ a₂,\n  ∀ (n k : ℕ),\n    (1 : ℕ) ≤ k →\n      Real.exp (Real.log (↑n : ℝ) ^ (5 / 6 : ℝ)) ≤ (↑k : ℝ) →\n        (2 : ℕ) * k ≤ n →\n          n.choose k = a → (1000 : ℝ) * Real.exp (Real.log (Real.log (↑a : ℝ)) ^ (9 / 10 : ℝ)) ^ (4 : ℕ) ≤ (↑k : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (a₂ : ℕ),\n  ∀ a ≥ a₂,\n    ∀ (n k : ℕ),\n      (1 : ℕ) ≤ k ∧ Real.exp (Real.log (↑n : ℝ) ^ (5 / 6 : ℝ)) ≤ (↑k : ℝ) ∧ (2 : ℕ) * k ≤ n ∧ n.choose k = a →\n        {n' : ℕ |\n              ∃ (k' : ℕ),\n                (1 : ℕ) ≤ k' ∧\n                  k' < k ∧\n                    n < n' ∧\n                      (2 : ℕ) * k' ≤ n' ∧\n                        n'.choose k' = a ∧\n                          |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤\n                            Real.exp (Real.log (Real.log (↑a : ℝ)) ^ (9 / 10 : ℝ))}.ncard ≤\n          (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 575,
+        "start_line": 575
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(1 : ℕ) ≤ k ∧ Real.exp (Real.log (↑n : ℝ) ^ (5 / 6 : ℝ)) ≤ (↑k : ℝ) ∧ (2 : ℕ) * k ≤ n ∧ n.choose k = a",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hk1",
+            "type": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) ≤ k",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hint",
+            "type": {
+              "printed": "reliable",
+              "text": "Real.exp (Real.log (↑n : ℝ) ^ (5 / 6 : ℝ)) ≤ (↑k : ℝ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hk2",
+            "type": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * k ≤ n",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hC",
+            "type": {
+              "printed": "reliable",
+              "text": "n.choose k = a",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n' : ℕ |\n      ∃ (k' : ℕ),\n        (1 : ℕ) ≤ k' ∧\n          k' < k ∧\n            n < n' ∧\n              (2 : ℕ) * k' ≤ n' ∧\n                n'.choose k' = a ∧\n                  |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤\n                    Real.exp (Real.log (Real.log (↑a : ℝ)) ^ (9 / 10 : ℝ))}.ncard ≤\n  (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 577,
+        "start_line": 577
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(1000 : ℝ) * D ^ (4 : ℕ) ≤ (↑k : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hkD",
+            "type": {
+              "printed": "reliable",
+              "text": "(1000 : ℝ) * D ^ (4 : ℕ) ≤ (↑k : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n' : ℕ |\n      ∃ (k' : ℕ),\n        (1 : ℕ) ≤ k' ∧\n          k' < k ∧\n            n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.ncard ≤\n  (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "hkD",
+      "kind": "have",
+      "name": "hkD",
+      "span": {
+        "end_line": 579,
+        "start_line": 579
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "i = (0 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "omega"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "i = (0 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "m.choose i ≤ m.choose (0 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "hmonoK.s1.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 583,
+                "start_line": 583
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "i ≤ (0 : ℕ) → (2 : ℕ) * (0 : ℕ) ≤ m → m.choose i ≤ m.choose (0 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "hmonoK.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 584,
+            "start_line": 583
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Zero, the smallest natural number.",
+                "name": "Nat.zero",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h'",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "i = j + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "m.choose i ≤ m.choose (j + (1 : ℕ))",
+                  "truncated": false
+                }
+              },
+              "id": "hmonoK.s2.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 588,
+                "start_line": 588
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h'",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "i < j + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "m.choose i ≤ m.choose (j + (1 : ℕ))",
+                  "truncated": false
+                }
+              },
+              "id": "hmonoK.s2.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 590,
+                "start_line": 589
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "**Alias** of `le_trans`.",
+                    "name": "LE.le.trans",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Show that `Nat.choose` is increasing for small values of the right argument.",
+                    "name": "Nat.choose_le_succ_of_lt_half_left",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "j",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ih",
+                "type": {
+                  "printed": "reliable",
+                  "text": "i ≤ j → (2 : ℕ) * j ≤ m → m.choose i ≤ m.choose j",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "i ≤ j + (1 : ℕ) → (2 : ℕ) * (j + (1 : ℕ)) ≤ m → m.choose i ≤ m.choose (j + (1 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "hmonoK.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 590,
+            "start_line": 585
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The successor of a natural number `n`.",
+                "name": "Nat.succ",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.eq_or_lt_of_le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (m i j : ℕ), i ≤ j → (2 : ℕ) * j ≤ m → m.choose i ≤ m.choose j",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hmonoK",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m i j : ℕ), i ≤ j → (2 : ℕ) * j ≤ m → m.choose i ≤ m.choose j",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n' : ℕ |\n      ∃ (k' : ℕ),\n        (1 : ℕ) ≤ k' ∧\n          k' < k ∧\n            n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.ncard ≤\n  (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "hmonoK",
+      "kind": "have",
+      "name": "hmonoK",
+      "span": {
+        "end_line": 590,
+        "start_line": 580
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ (i : ℕ), j = i + (1 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "i",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ℕ",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hj",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℕ) ≤ i + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hjm",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "i + (1 : ℕ) ≤ m",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "m.choose (i + (1 : ℕ)) < m.succ.choose (i + (1 : ℕ))",
+                  "truncated": false
+                }
+              },
+              "id": "hstrict.s1.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 595,
+                "start_line": 595
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(0 : ℕ) < m.choose i",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(0 : ℕ) < m.choose i",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "m.choose (i + (1 : ℕ)) < m.choose i + m.choose (i + (1 : ℕ))",
+                  "truncated": false
+                }
+              },
+              "id": "hstrict.s1.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 597,
+                "start_line": 597
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                    "name": "Nat.choose",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Nat.choose_pos",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "m.choose j < m.succ.choose j",
+              "truncated": false
+            }
+          },
+          "id": "hstrict.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 598,
+            "start_line": 594
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.choose_succ_succ'",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ (i : ℕ), j = i + (1 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "i",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ℕ",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hj",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℕ) ≤ i + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hjm",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "i + (1 : ℕ) ≤ m",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "ih",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "m.choose (i + (1 : ℕ)) < m'.choose (i + (1 : ℕ))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "m.choose (i + (1 : ℕ)) < (m' + (1 : ℕ)).choose (i + (1 : ℕ))",
+                  "truncated": false
+                }
+              },
+              "id": "hstrict.s2.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 600,
+                "start_line": 600
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "m'",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hm'",
+                "type": {
+                  "printed": "reliable",
+                  "text": "m.succ ≤ m'",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ih",
+                "type": {
+                  "printed": "reliable",
+                  "text": "m.choose j < m'.choose j",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "m.choose j < (m' + (1 : ℕ)).choose j",
+              "truncated": false
+            }
+          },
+          "id": "hstrict.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 602,
+            "start_line": 599
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The successor of a natural number `n`.",
+                "name": "Nat.succ",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.choose_succ_succ'",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (j : ℕ), (1 : ℕ) ≤ j → ∀ (m m' : ℕ), j ≤ m → m < m' → m.choose j < m'.choose j",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hstrict",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (j : ℕ), (1 : ℕ) ≤ j → ∀ (m m' : ℕ), j ≤ m → m < m' → m.choose j < m'.choose j",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n' : ℕ |\n      ∃ (k' : ℕ),\n        (1 : ℕ) ≤ k' ∧\n          k' < k ∧\n            n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.ncard ≤\n  (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "hstrict",
+      "kind": "have",
+      "name": "hstrict",
+      "span": {
+        "end_line": 602,
+        "start_line": 591
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          },
+          {
+            "doc": "Induction principle starting at a non-zero number.",
+            "name": "Nat.le_induction",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "n₁.choose k₁ < n₂.choose k₁",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "n₁.choose k₁ < n₂.choose k₁",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "main.hkk.h1",
+              "kind": "have",
+              "name": "h1",
+              "span": {
+                "end_line": 611,
+                "start_line": 611
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "n₂.choose k₁ ≤ n₂.choose k₂",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "n₂.choose k₁ ≤ n₂.choose k₂",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "main.hkk.h2",
+              "kind": "have",
+              "name": "h2",
+              "span": {
+                "end_line": 612,
+                "start_line": 612
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "k₂ < k₁",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hkk",
+                "type": {
+                  "printed": "reliable",
+                  "text": "k₂ < k₁",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hkk",
+          "kind": "have",
+          "name": "hkk",
+          "span": {
+            "end_line": 613,
+            "start_line": 609
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (s : ℕ), n₁ = n + s",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "s₁",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hs₁",
+                "type": {
+                  "printed": "reliable",
+                  "text": "n₁ = n + s₁",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.s2",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 614,
+            "start_line": 614
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (s : ℕ), n₂ = n + s",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "s₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hs₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "n₂ = n + s₂",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.s3",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 615,
+            "start_line": 615
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (t : ℕ), k = k₁ + t",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "t₁",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ht₁",
+                "type": {
+                  "printed": "reliable",
+                  "text": "k = k₁ + t₁",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.s4",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 616,
+            "start_line": 616
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (t : ℕ), k = k₂ + t",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "t₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ht₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "k = k₂ + t₂",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.s5",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 617,
+            "start_line": 617
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑n : ℝ) - (↑n₁ : ℝ) = -(↑s₁ : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑n : ℝ) - (↑n₁ : ℝ) = -(↑s₁ : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑s₁ : ℝ) + (↑t₁ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              },
+              "id": "main.hd1'.e1",
+              "kind": "have",
+              "name": "e1",
+              "span": {
+                "end_line": 619,
+                "start_line": 619
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑k : ℝ) - (↑k₁ : ℝ) = (↑t₁ : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑k : ℝ) - (↑k₁ : ℝ) = (↑t₁ : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑s₁ : ℝ) + (↑t₁ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              },
+              "id": "main.hd1'.e2",
+              "kind": "have",
+              "name": "e2",
+              "span": {
+                "end_line": 620,
+                "start_line": 620
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑s₁ : ℝ) + (↑t₁ : ℝ) ≤ D",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hd₁'",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑s₁ : ℝ) + (↑t₁ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hd1'",
+          "kind": "have",
+          "name": "hd₁'",
+          "span": {
+            "end_line": 622,
+            "start_line": 618
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "abs_neg",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "abs_of_nonneg",
+                "tags": []
+              },
+              {
+                "doc": "Specialisation of `Nat.cast_nonneg'`, which seems to be easier for Lean to use.",
+                "name": "Nat.cast_nonneg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑n : ℝ) - (↑n₂ : ℝ) = -(↑s₂ : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑n : ℝ) - (↑n₂ : ℝ) = -(↑s₂ : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑s₂ : ℝ) + (↑t₂ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              },
+              "id": "main.hd2'.e1",
+              "kind": "have",
+              "name": "e1",
+              "span": {
+                "end_line": 624,
+                "start_line": 624
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑k : ℝ) - (↑k₂ : ℝ) = (↑t₂ : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑k : ℝ) - (↑k₂ : ℝ) = (↑t₂ : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑s₂ : ℝ) + (↑t₂ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              },
+              "id": "main.hd2'.e2",
+              "kind": "have",
+              "name": "e2",
+              "span": {
+                "end_line": 625,
+                "start_line": 625
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑s₂ : ℝ) + (↑t₂ : ℝ) ≤ D",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hd₂'",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑s₂ : ℝ) + (↑t₂ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hd2'",
+          "kind": "have",
+          "name": "hd₂'",
+          "span": {
+            "end_line": 627,
+            "start_line": 623
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "abs_neg",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "abs_of_nonneg",
+                "tags": []
+              },
+              {
+                "doc": "Specialisation of `Nat.cast_nonneg'`, which seems to be easier for Lean to use.",
+                "name": "Nat.cast_nonneg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(1 : ℕ) ≤ s₁",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hs₁1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) ≤ s₁",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hs11",
+          "kind": "have",
+          "name": "hs₁1",
+          "span": {
+            "end_line": 628,
+            "start_line": 628
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(1 : ℕ) ≤ s₂",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hs₂1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) ≤ s₂",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hs21",
+          "kind": "have",
+          "name": "hs₂1",
+          "span": {
+            "end_line": 629,
+            "start_line": 629
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(1 : ℕ) ≤ t₁",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht₁1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) ≤ t₁",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.ht11",
+          "kind": "have",
+          "name": "ht₁1",
+          "span": {
+            "end_line": 630,
+            "start_line": 630
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "t₁ < t₂",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht₁₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "t₁ < t₂",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.ht12",
+          "kind": "have",
+          "name": "ht₁₂",
+          "span": {
+            "end_line": 631,
+            "start_line": 631
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) ≤ (↑s₁ : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "a1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) ≤ (↑s₁ : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(2 : ℝ) ≤ D",
+                  "truncated": false
+                }
+              },
+              "id": "main.hD2.a1",
+              "kind": "have",
+              "name": "a1",
+              "span": {
+                "end_line": 633,
+                "start_line": 633
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) ≤ (↑t₁ : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "a2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) ≤ (↑t₁ : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(2 : ℝ) ≤ D",
+                  "truncated": false
+                }
+              },
+              "id": "main.hD2.a2",
+              "kind": "have",
+              "name": "a2",
+              "span": {
+                "end_line": 634,
+                "start_line": 634
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(2 : ℝ) ≤ D",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hD2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(2 : ℝ) ≤ D",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hD2",
+          "kind": "have",
+          "name": "hD2",
+          "span": {
+            "end_line": 635,
+            "start_line": 632
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) ^ (3 : ℕ) ≤ D ^ (3 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h3",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) ^ (3 : ℕ) ≤ D ^ (3 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "D ≤ D ^ (4 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "main.hD4.h3",
+              "kind": "have",
+              "name": "h3",
+              "span": {
+                "end_line": 637,
+                "start_line": 637
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "pow_le_pow_left₀",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "D * (1 : ℝ) ^ (3 : ℕ) ≤ D * D ^ (3 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h4",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "D * (1 : ℝ) ^ (3 : ℕ) ≤ D * D ^ (3 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "D ≤ D ^ (4 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "main.hD4.h4",
+              "kind": "have",
+              "name": "h4",
+              "span": {
+                "end_line": 638,
+                "start_line": 638
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "mul_le_mul_of_nonneg_left",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "D * D ^ (3 : ℕ) = D ^ (4 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "ring"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "D * D ^ (3 : ℕ) = D ^ (4 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "D ≤ D ^ (4 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "main.hD4.e",
+              "kind": "have",
+              "name": "e",
+              "span": {
+                "end_line": 639,
+                "start_line": 639
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "D ≤ D ^ (4 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hD4",
+                "type": {
+                  "printed": "reliable",
+                  "text": "D ≤ D ^ (4 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hD4",
+          "kind": "have",
+          "name": "hD4",
+          "span": {
+            "end_line": 641,
+            "start_line": 636
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "one_pow",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "mul_one",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(2 : ℝ) * (↑t : ℝ) ≤ (↑k : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "linarith"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(2 : ℝ) * (↑t : ℝ) ≤ (↑k : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) * t ≤ k",
+                  "truncated": false
+                }
+              },
+              "id": "main.htk.h1",
+              "kind": "have",
+              "name": "h1",
+              "span": {
+                "end_line": 644,
+                "start_line": 644
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (t : ℕ), (↑t : ℝ) ≤ D → (2 : ℕ) * t ≤ k",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "htk",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (t : ℕ), (↑t : ℝ) ≤ D → (2 : ℕ) * t ≤ k",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.htk",
+          "kind": "have",
+          "name": "htk",
+          "span": {
+            "end_line": 645,
+            "start_line": 642
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑t₁ : ℝ) ≤ D",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "linarith"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht₁D",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑t₁ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.ht1D",
+          "kind": "have",
+          "name": "ht₁D",
+          "span": {
+            "end_line": 646,
+            "start_line": 646
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Specialisation of `Nat.cast_nonneg'`, which seems to be easier for Lean to use.",
+                "name": "Nat.cast_nonneg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑t₂ : ℝ) ≤ D",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "linarith"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht₂D",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑t₂ : ℝ) ≤ D",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.ht2D",
+          "kind": "have",
+          "name": "ht₂D",
+          "span": {
+            "end_line": 647,
+            "start_line": 647
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Specialisation of `Nat.cast_nonneg'`, which seems to be easier for Lean to use.",
+                "name": "Nat.cast_nonneg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "k - t₁ = k₁",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hk₁e",
+                "type": {
+                  "printed": "reliable",
+                  "text": "k - t₁ = k₁",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hk1e",
+          "kind": "have",
+          "name": "hk₁e",
+          "span": {
+            "end_line": 648,
+            "start_line": 648
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "k - t₂ = k₂",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hk₂e",
+                "type": {
+                  "printed": "reliable",
+                  "text": "k - t₂ = k₂",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hk2e",
+          "kind": "have",
+          "name": "hk₂e",
+          "span": {
+            "end_line": 649,
+            "start_line": 649
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "|(↑s₁ : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n        (↑t₁ : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n      (((↑s₁ : ℝ) ^ (2 : ℕ) + (↑s₁ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n          ((↑t₁ : ℝ) ^ (2 : ℕ) - (↑t₁ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n        (((↑s₁ : ℝ) + (↑t₁ : ℝ)) ^ (2 : ℕ) + ((↑s₁ : ℝ) + (↑t₁ : ℝ))) / (2 : ℝ) * ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n  (4 : ℝ) * ((↑s₁ : ℝ) + (↑t₁ : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "E₁",
+                "type": {
+                  "printed": "reliable",
+                  "text": "|(↑s₁ : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n        (↑t₁ : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n      (((↑s₁ : ℝ) ^ (2 : ℕ) + (↑s₁ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n          ((↑t₁ : ℝ) ^ (2 : ℕ) - (↑t₁ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n        (((↑s₁ : ℝ) + (↑t₁ : ℝ)) ^ (2 : ℕ) + ((↑s₁ : ℝ) + (↑t₁ : ℝ))) / (2 : ℝ) * ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n  (4 : ℝ) * ((↑s₁ : ℝ) + (↑t₁ : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.E1",
+          "kind": "have",
+          "name": "E₁",
+          "span": {
+            "end_line": 650,
+            "start_line": 650
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "|(↑s₂ : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n        (↑t₂ : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n      (((↑s₂ : ℝ) ^ (2 : ℕ) + (↑s₂ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n          ((↑t₂ : ℝ) ^ (2 : ℕ) - (↑t₂ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n        (((↑s₂ : ℝ) + (↑t₂ : ℝ)) ^ (2 : ℕ) + ((↑s₂ : ℝ) + (↑t₂ : ℝ))) / (2 : ℝ) * ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n  (4 : ℝ) * ((↑s₂ : ℝ) + (↑t₂ : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "E₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "|(↑s₂ : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n        (↑t₂ : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n      (((↑s₂ : ℝ) ^ (2 : ℕ) + (↑s₂ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n          ((↑t₂ : ℝ) ^ (2 : ℕ) - (↑t₂ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n        (((↑s₂ : ℝ) + (↑t₂ : ℝ)) ^ (2 : ℕ) + ((↑s₂ : ℝ) + (↑t₂ : ℝ))) / (2 : ℝ) * ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n  (4 : ℝ) * ((↑s₂ : ℝ) + (↑t₂ : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.E2",
+          "kind": "have",
+          "name": "E₂",
+          "span": {
+            "end_line": 651,
+            "start_line": 651
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) < (↑k : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hy",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) < (↑k : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hy",
+          "kind": "have",
+          "name": "hy",
+          "span": {
+            "end_line": 652,
+            "start_line": 652
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑((2 : ℕ) * k) : ℝ) ≤ (↑n : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑((2 : ℕ) * k) : ℝ) ≤ (↑n : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑k : ℝ) ≤ (↑n : ℝ) - (↑k : ℝ)",
+                  "truncated": false
+                }
+              },
+              "id": "main.hyz.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 654,
+                "start_line": 654
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑k : ℝ) ≤ (↑n : ℝ) - (↑k : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hyz",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑k : ℝ) ≤ (↑n : ℝ) - (↑k : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hyz",
+          "kind": "have",
+          "name": "hyz",
+          "span": {
+            "end_line": 656,
+            "start_line": 653
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) < (↑n : ℝ) - (↑k : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hz",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) < (↑n : ℝ) - (↑k : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hz",
+          "kind": "have",
+          "name": "hz",
+          "span": {
+            "end_line": 657,
+            "start_line": 657
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "lt_of_lt_of_le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) < (↑n : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "linarith"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hxp",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) < (↑n : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hxp",
+          "kind": "have",
+          "name": "hxp",
+          "span": {
+            "end_line": 658,
+            "start_line": 658
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(0 : ℝ) ≤ (↑s : ℝ) + (↑t : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "positivity"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h0",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(0 : ℝ) ≤ (↑s : ℝ) + (↑t : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(4 : ℝ) * ((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ) ≤ (4 : ℝ) * D ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "main.hcube.h0",
+              "kind": "have",
+              "name": "h0",
+              "span": {
+                "end_line": 661,
+                "start_line": 661
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) ≤ D ^ (3 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) ≤ D ^ (3 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(4 : ℝ) * ((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ) ≤ (4 : ℝ) * D ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "main.hcube.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 662,
+                "start_line": 662
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "pow_le_pow_left₀",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (s t : ℕ),\n  (↑s : ℝ) + (↑t : ℝ) ≤ D →\n    (4 : ℝ) * ((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ) ≤ (4 : ℝ) * D ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hcube",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (s t : ℕ),\n  (↑s : ℝ) + (↑t : ℝ) ≤ D →\n    (4 : ℝ) * ((↑s : ℝ) + (↑t : ℝ)) ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ) ≤ (4 : ℝ) * D ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "main.hcube",
+          "kind": "have",
+          "name": "hcube",
+          "span": {
+            "end_line": 663,
+            "start_line": 659
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) - ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))⁻¹ ≤ Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) - ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))⁻¹ ≤ Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑k : ℝ) / (↑n : ℝ) ≤ Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))",
+                  "truncated": false
+                }
+              },
+              "id": "main.s26.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 668,
+                "start_line": 668
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Real.one_sub_inv_le_log_of_pos",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "div_pos",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) - ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))⁻¹ = (↑k : ℝ) / (↑n : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "field_simp",
+                  "ring"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) - ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))⁻¹ = (↑k : ℝ) / (↑n : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑k : ℝ) / (↑n : ℝ) ≤ Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)))",
+                  "truncated": false
+                }
+              },
+              "id": "main.s26.e",
+              "kind": "have",
+              "name": "e",
+              "span": {
+                "end_line": 669,
+                "start_line": 669
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑k : ℝ) / (↑n : ℝ) ≤ Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))",
+              "truncated": false
+            }
+          },
+          "id": "main.s26",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 671,
+            "start_line": 667
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Real.log_div",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `ne_of_gt`.",
+                "name": "LT.lt.ne'",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ))) ≤ (↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)) - (1 : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ))) ≤ (↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)) - (1 : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ))) ≤ (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ))",
+                  "truncated": false
+                }
+              },
+              "id": "main.s27.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 673,
+                "start_line": 673
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Real.log_le_sub_one_of_pos",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "div_pos",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)) - (1 : ℝ) = (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "field_simp",
+                  "ring"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ)) - (1 : ℝ) = (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Real.log ((↑n : ℝ) / ((↑n : ℝ) - (↑k : ℝ))) ≤ (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ))",
+                  "truncated": false
+                }
+              },
+              "id": "main.s27.e",
+              "kind": "have",
+              "name": "e",
+              "span": {
+                "end_line": 674,
+                "start_line": 674
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ)) ≤ (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ))",
+              "truncated": false
+            }
+          },
+          "id": "main.s27",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 676,
+            "start_line": 672
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Real.log_div",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `ne_of_gt`.",
+                "name": "LT.lt.ne'",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) - (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))⁻¹ ≤ Real.log (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) - (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))⁻¹ ≤ Real.log (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(1 : ℝ) - (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ)) ≤ Real.log (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))",
+                  "truncated": false
+                }
+              },
+              "id": "main.s28.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 678,
+                "start_line": 678
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Real.one_sub_inv_le_log_of_pos",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "div_pos",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) - (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))⁻¹ = (1 : ℝ) - (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "field_simp"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) - (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))⁻¹ = (1 : ℝ) - (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(1 : ℝ) - (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ)) ≤ Real.log (((↑n : ℝ) - (↑k : ℝ)) / (↑k : ℝ))",
+                  "truncated": false
+                }
+              },
+              "id": "main.s28.e",
+              "kind": "have",
+              "name": "e",
+              "span": {
+                "end_line": 679,
+                "start_line": 679
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - (↑k : ℝ) / ((↑n : ℝ) - (↑k : ℝ)) ≤ Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "main.s28",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 681,
+            "start_line": 677
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Real.log_div",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `ne_of_gt`.",
+                "name": "LT.lt.ne'",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "|(↑s₁ : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n        (↑t₁ : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n      (((↑s₁ : ℝ) ^ (2 : ℕ) + (↑s₁ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n          ((↑t₁ : ℝ) ^ (2 : ℕ) - (↑t₁ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n        (((↑s₁ : ℝ) + (↑t₁ : ℝ)) ^ (2 : ℕ) + ((↑s₁ : ℝ) + (↑t₁ : ℝ))) / (2 : ℝ) * ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n  (4 : ℝ) * D ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "main.s29",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 683,
+            "start_line": 682
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The relation `≤` on a preorder is transitive.",
+                "name": "le_trans",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "|(↑s₂ : ℝ) * (Real.log (↑n : ℝ) - Real.log ((↑n : ℝ) - (↑k : ℝ))) -\n        (↑t₂ : ℝ) * (Real.log ((↑n : ℝ) - (↑k : ℝ)) - Real.log (↑k : ℝ)) +\n      (((↑s₂ : ℝ) ^ (2 : ℕ) + (↑s₂ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑n : ℝ)) -\n          ((↑t₂ : ℝ) ^ (2 : ℕ) - (↑t₂ : ℝ)) / (2 : ℝ) * ((1 : ℝ) / (↑k : ℝ)) -\n        (((↑s₂ : ℝ) + (↑t₂ : ℝ)) ^ (2 : ℕ) + ((↑s₂ : ℝ) + (↑t₂ : ℝ))) / (2 : ℝ) * ((1 : ℝ) / ((↑n : ℝ) - (↑k : ℝ))))| ≤\n  (4 : ℝ) * D ^ (3 : ℕ) / (↑k : ℝ) ^ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "main.s30",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 685,
+            "start_line": 684
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The relation `≤` on a preorder is transitive.",
+                "name": "le_trans",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n₁ k₁ n₂ k₂ : ℕ),\n  (1 : ℕ) ≤ k₁ →\n    k₁ < k →\n      n < n₁ →\n        (2 : ℕ) * k₁ ≤ n₁ →\n          n₁.choose k₁ = a →\n            |(↑n : ℝ) - (↑n₁ : ℝ)| + |(↑k : ℝ) - (↑k₁ : ℝ)| ≤ D →\n              (1 : ℕ) ≤ k₂ →\n                k₂ < k →\n                  n < n₂ →\n                    (2 : ℕ) * k₂ ≤ n₂ →\n                      n₂.choose k₂ = a → |(↑n : ℝ) - (↑n₂ : ℝ)| + |(↑k : ℝ) - (↑k₂ : ℝ)| ≤ D → n₁ < n₂ → False",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "main",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n₁ k₁ n₂ k₂ : ℕ),\n  (1 : ℕ) ≤ k₁ →\n    k₁ < k →\n      n < n₁ →\n        (2 : ℕ) * k₁ ≤ n₁ →\n          n₁.choose k₁ = a →\n            |(↑n : ℝ) - (↑n₁ : ℝ)| + |(↑k : ℝ) - (↑k₁ : ℝ)| ≤ D →\n              (1 : ℕ) ≤ k₂ →\n                k₂ < k →\n                  n < n₂ →\n                    (2 : ℕ) * k₂ ≤ n₂ →\n                      n₂.choose k₂ = a → |(↑n : ℝ) - (↑n₂ : ℝ)| + |(↑k : ℝ) - (↑k₂ : ℝ)| ≤ D → n₁ < n₂ → False",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n' : ℕ |\n      ∃ (k' : ℕ),\n        (1 : ℕ) ≤ k' ∧\n          k' < k ∧\n            n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.ncard ≤\n  (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "main",
+      "kind": "have",
+      "name": "main",
+      "span": {
+        "end_line": 685,
+        "start_line": 604
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          },
+          {
+            "doc": "`False` is the empty proposition.",
+            "name": "False",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "m = m.choose (1 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "key.s1",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 689,
+            "start_line": 689
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.choose_one_right",
+                "tags": []
+              },
+              {
+                "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+                "name": "Eq.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "m.choose (1 : ℕ) ≤ m.choose j",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "key.s2",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 690,
+            "start_line": 690
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (m j : ℕ), (1 : ℕ) ≤ j → (2 : ℕ) * j ≤ m → m.choose j = a → m ≤ a",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "key",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m j : ℕ), (1 : ℕ) ≤ j → (2 : ℕ) * j ≤ m → m.choose j = a → m ≤ a",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n' : ℕ |\n      ∃ (k' : ℕ),\n        (1 : ℕ) ≤ k' ∧\n          k' < k ∧\n            n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.ncard ≤\n  (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "key",
+      "kind": "have",
+      "name": "key",
+      "span": {
+        "end_line": 690,
+        "start_line": 686
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{n' : ℕ |\n    ∃ (k' : ℕ),\n      (1 : ℕ) ≤ k' ∧\n        k' < k ∧\n          n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.Finite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hfin",
+            "type": {
+              "printed": "reliable",
+              "text": "{n' : ℕ |\n    ∃ (k' : ℕ),\n      (1 : ℕ) ≤ k' ∧\n        k' < k ∧\n          n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.Finite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n' : ℕ |\n      ∃ (k' : ℕ),\n        (1 : ℕ) ≤ k' ∧\n          k' < k ∧\n            n < n' ∧ (2 : ℕ) * k' ≤ n' ∧ n'.choose k' = a ∧ |(↑n : ℝ) - (↑n' : ℝ)| + |(↑k : ℝ) - (↑k' : ℝ)| ≤ D}.ncard ≤\n  (1 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "hfin",
+      "kind": "have",
+      "name": "hfin",
+      "span": {
+        "end_line": 695,
+        "start_line": 691
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          },
+          {
+            "doc": "A set is finite if the corresponding `Subtype` is finite, i.e., if there exists a natural `n : ℕ` and an equivalence `s ≃ Fin n`.",
+            "name": "Set.Finite",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.finite_Iic",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Finite.subset",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "n₁ < n₂",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n₁ = n₂",
+          "truncated": false
+        }
+      },
+      "id": "s10",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 699,
+        "start_line": 699
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`False.elim : False → C` says that from `False`, any desired proposition `C` holds.",
+            "name": "False.elim",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "n₁ = n₂",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n₁ = n₂",
+          "truncated": false
+        }
+      },
+      "id": "s11",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 700,
+        "start_line": 700
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "n₂ < n₁",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n₁ = n₂",
+          "truncated": false
+        }
+      },
+      "id": "s12",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 701,
+        "start_line": 701
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`False.elim : False → C` says that from `False`, any desired proposition `C` holds.",
+            "name": "False.elim",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-849"
+}
