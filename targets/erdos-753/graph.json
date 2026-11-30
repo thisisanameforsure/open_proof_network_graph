@@ -196,7 +196,15 @@
     {
       "cause": null,
       "claim": "\\exists\\, d>0\\ \\ \\forall m\\ge 1\\ \\forall r\\ge 2\\ \\ \\forall k:\\quad K_{m*r}\\text{ is }k\\text{-choosable}\\ \\Rightarrow\\ d\\, r\\log m<k",
-      "closure": null,
+      "closure": {
+        "id": "spec-f32e48f6@1",
+        "inputs": [
+          "spec-f32e48f6--h1",
+          "spec-f32e48f6--h2"
+        ],
+        "kind": "route",
+        "record": "spec-f32e48f6/closure.json"
+      },
       "decompositions": [
         {
           "annex": null,
@@ -242,7 +250,15 @@
     {
       "cause": null,
       "claim": "\\exists c>0\\ \\forall m\\ge 1\\ \\forall r\\ge 2\\ \\exists F_1,\\dots,F_m\\subseteq S,\\ |S|=\\lfloor c\\,r\\log m\\rfloor:\\ |F_j|\\ge |S|/20\\ (|F_j|\\ge |S|/10\\text{ if }r\\le m)\\text{ and no }X\\subseteq S\\text{ with }|X|\\le c\\log m\\text{ meets every }F_j",
-      "closure": null,
+      "closure": {
+        "id": "spec-f32e48f6--h1@1",
+        "inputs": [
+          "spec-f32e48f6--h1--h1",
+          "spec-f32e48f6--h1--h2"
+        ],
+        "kind": "route",
+        "record": "spec-f32e48f6--h1/closure.json"
+      },
       "decompositions": [
         {
           "annex": null,
@@ -273,15 +289,15 @@
       "node_id": "spec-f32e48f6--h1",
       "origin": "compiler-derived",
       "outline": null,
-      "proof_commit": null,
+      "proof_commit": "7af7a48955dd4a2d36b3dd5ab41ea32f4b280264",
       "proofs": [],
       "proposed_for": null,
       "relation": null,
       "relevance": null,
       "shelved": null,
       "statement_hash": "d5c8e5599b19efa011ef2f2f685d188b0a133917e23ef7dfd5bcc08515f68e34",
-      "status": "ready",
-      "trust_base": null,
+      "status": "proved",
+      "trust_base": "kernel",
       "tutorial": false,
       "uses": []
     },
@@ -456,12 +472,40 @@
       "cause": null,
       "claim": "\\exists\\, c > 0:\\qquad \\lim_{n\\to\\infty}\\ \\frac{\\#\\bigl\\{G \\text{ a graph on } \\{0,\\dots,n-1\\} \\;:\\; \\exists\\, k\\in\\mathbb{N},\\ G \\text{ is } k\\text{-choosable and } k \\le c\\, n\\,\\frac{\\log\\log n}{\\log n}\\bigr\\}}{\\#\\bigl\\{G \\text{ a graph on } \\{0,\\dots,n-1\\}\\bigr\\}} \\;=\\; 1 .",
       "closure": null,
-      "decompositions": [],
+      "decompositions": [
+        {
+          "annex": null,
+          "approach": "Alon's deduction (Section 4): almost every graph has a proper colouring with O(n/log n) colours and colour classes of at most 2 log_2 n vertices, so it lies in K_{m*r} and Proposition 2.1 applies; the two cited random-graph facts are holes",
+          "holes": [
+            {
+              "name": "hProp",
+              "node": "erdos-753--h1--h1"
+            },
+            {
+              "name": "hR1",
+              "node": "variant-3475cf1e--h2"
+            },
+            {
+              "name": "hR2",
+              "node": "variant-3475cf1e--h3"
+            }
+          ],
+          "partial": "attempts/20261130T172408Z-alon753-up1-partial.lean"
+        }
+      ],
       "defect_claims": [],
-      "deps": [],
+      "deps": [
+        "variant-3475cf1e--h2",
+        "variant-3475cf1e--h3"
+      ],
       "label": "Corollary 1.3",
       "label_source": "gloss",
-      "lemmas": [],
+      "lemmas": [
+        {
+          "hole": "hProp",
+          "node": "erdos-753--h1--h1"
+        }
+      ],
       "literature": null,
       "literature_proposed": null,
       "node_id": "variant-3475cf1e",
@@ -480,6 +524,80 @@
       "statement_hash": "10e008028627039333179be7fd54f4ec0cf291030fb228e44069a22a7e23f7be",
       "status": "ready",
       "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\exists C>0:\\ \\frac{\\#\\{G\\text{ on }\\{0,\\dots,n-1\\}:\\ \\chi(G)\\le\\lfloor C\\,n/\\log n\\rfloor\\}}{\\#\\{G\\text{ on }\\{0,\\dots,n-1\\}\\}}\\to 1\\ (n\\to\\infty)",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Cited in Cor 1.3: chromatic number O(n/log n) a.s.",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-3475cf1e--h2",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "334f5478c245aaa6829c914fb28199200bccf045",
+      "proofs": [
+        {
+          "artifact_hash": "c90688a6d07b5c37e4abca630d6a4c1fdd33268f9aa57df623a2edde96f0bc52",
+          "attestation": "002250.variant-3475cf1e--h2.json",
+          "kind": "proof",
+          "merge_commit": "334f5478c245aaa6829c914fb28199200bccf045",
+          "path": "Proof.lean",
+          "submitter": "alon753-up1",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "ddd084c20eb841076e82db3130aac2df367207c3372f23408c38d8f65f911c3c",
+      "status": "proved",
+      "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\frac{\\#\\{G\\text{ on }\\{0,\\dots,n-1\\}:\\ \\text{every independent set of }G\\text{ has at most }2\\log_2 n\\text{ vertices}\\}}{\\#\\{G\\text{ on }\\{0,\\dots,n-1\\}\\}}\\to 1\\ (n\\to\\infty)",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Cited in Cor 1.3: no independent set above 2 log_2 n",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-3475cf1e--h3",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "334f5478c245aaa6829c914fb28199200bccf045",
+      "proofs": [
+        {
+          "artifact_hash": "566184f4b55484128f6d987b345bb1012b9f43d0e84775536b32b54e7d93fc42",
+          "attestation": "002250.variant-3475cf1e--h3.json",
+          "kind": "proof",
+          "merge_commit": "334f5478c245aaa6829c914fb28199200bccf045",
+          "path": "Proof.lean",
+          "submitter": "alon753-up1",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "9eb4d2a07b020ea40a740423db615262e2bae09802e540370d46e4b62167ded2",
+      "status": "proved",
+      "trust_base": "kernel",
       "tutorial": false,
       "uses": []
     },
@@ -568,7 +686,7 @@
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "05f2a912301843982fa8b4331fdc138e7e604a29",
+  "rendered_from": "334f5478c245aaa6829c914fb28199200bccf045",
   "review": {
     "candidates": 0,
     "clusters": 0,
