@@ -1,0 +1,115 @@
+{
+  "artifact_hash": "d053d1dba0663d26f644fc1712aa042b4d0e70ddace59d38fcb8e1e7bd1dee1c",
+  "automation": {
+    "framework": "Codex IDE extension",
+    "method": "agent",
+    "models": [
+      "gpt-6.1-sol"
+    ],
+    "tool_setup": "Local Lean 4.11.0-rc1 kernel checking and axiom audit; exact Lean 4.33.1 hosted checks; Open Proof Network MCP. No subagents."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "d0ee9b4130bb91d762187c091efb547c0af7b73a77cc96ab7e574b9e44b8e2a5",
+  "graph_commit": "bbb97a30bdc69f947aaaa85ec52c203a2c6454f2",
+  "graph_id": "fib-primes-infinite",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "bbb97a30bdc69f947aaaa85ec52c203a2c6454f2",
+  "model_and_tooling": "gpt-6.1-sol Codex IDE extension",
+  "network_commit": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node_id": "variant-ab8d0495",
+  "precheck_attestation": {
+    "hash": "965ee7bb56af9740df50794ce70dc9532c5eb63b85921b4af427fad5bd976764",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-11-30T02:00:18Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQFUwaLkhY6hunxwzDJs4DE7u7Lrh3lRntNwHOJtBCWgjlMhZ6X\nK6r8RyQcscc6GBvL9h5C9SRnKaHZgsW1b7FQo=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "51df48507941cfa518298c4edfccb41edf5870ef357802063405e9db0d47e4ad",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "off-by-one-range",
+              "justification": "The strict bound intentionally excludes the trivial Fibonacci values 0 and 1; the proof constructs values at prime indices at least 3.",
+              "location": "1 < v"
+            }
+          ]
+        },
+        "message": "1 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "xiangyanhao",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Codex IDE extension",
+    "model": "gpt-6.1-sol"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
