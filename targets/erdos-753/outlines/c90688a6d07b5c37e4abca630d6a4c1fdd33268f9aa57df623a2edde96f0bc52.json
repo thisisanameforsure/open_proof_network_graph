@@ -1,0 +1,166 @@
+{
+  "artifact": {
+    "hash": "c90688a6d07b5c37e4abca630d6a4c1fdd33268f9aa57df623a2edde96f0bc52",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "variant-3475cf1e--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n : ℕ), (0 : ℝ) < (↑(Nat.card (SimpleGraph (Fin n))) : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcard",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ), (0 : ℝ) < (↑(Nat.card (SimpleGraph (Fin n))) : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Tendsto\n  (fun (n : ℕ) =>\n    (↑{G : SimpleGraph (Fin n) | G.Colorable ⌊(64 : ℝ) * (↑n : ℝ) / Real.log (↑n : ℝ)⌋₊}.ncard : ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n  atTop (𝓝 (1 : ℝ))",
+          "truncated": false
+        }
+      },
+      "id": "hcard",
+      "kind": "have",
+      "name": "hcard",
+      "span": {
+        "end_line": 570,
+        "start_line": 569
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.card_pos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ᶠ (b : ℕ) in atTop,\n  (↑{G : SimpleGraph (Fin b) |\n              ∀ (K : Finset (Fin b)),\n                G.IsClique (↑K : Set (Fin b)) → (↑K.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑b : ℝ)}.ncard :\n        ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin b))) : ℝ) ≤\n    (↑{G : SimpleGraph (Fin b) | G.Colorable ⌊(64 : ℝ) * (↑b : ℝ) / Real.log (↑b : ℝ)⌋₊}.ncard : ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin b))) : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 574,
+        "start_line": 572
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Filter.eventually_ge_atTop",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "div_le_div_of_nonneg_right",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_of_lt`.",
+            "name": "LT.lt.le",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.ncard_le_ncard",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ᶠ (b : ℕ) in atTop,\n  (↑{G : SimpleGraph (Fin b) | G.Colorable ⌊(64 : ℝ) * (↑b : ℝ) / Real.log (↑b : ℝ)⌋₊}.ncard : ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin b))) : ℝ) ≤\n    (1 : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 577,
+        "start_line": 575
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "div_le_one",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.ncard_le_card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-753"
+}

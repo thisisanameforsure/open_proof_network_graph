@@ -1,0 +1,271 @@
+{
+  "artifact": {
+    "hash": "4cc1f4828cceae5061f3cd316fe3f8f5250ccd994eaf8b3ee2355a0c9a36f419",
+    "kind": "partial",
+    "path": "attempts/20261130T172408Z-alon753-up1-partial.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "variant-3475cf1e",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": "erdos-753--h1--h1",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    ∀ (m r : ℕ),\n      (2 : ℕ) ≤ m →\n        (1 : ℕ) ≤ r → ∃ (k : ℕ), IsChoosable (completeMultipartite m r) k ∧ (↑k : ℝ) ≤ c * (↑r : ℝ) * Real.log (↑m : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hProp",
+            "type": {
+              "printed": "reliable",
+              "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    ∀ (m r : ℕ),\n      (2 : ℕ) ≤ m →\n        (1 : ℕ) ≤ r → ∃ (k : ℕ), IsChoosable (completeMultipartite m r) k ∧ (↑k : ℝ) ≤ c * (↑r : ℝ) * Real.log (↑m : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    Tendsto\n      (fun (n : ℕ) =>\n        (↑{G : SimpleGraph (Fin n) |\n                  ∃ (k : ℕ),\n                    IsChoosable G k ∧\n                      (↑k : ℝ) ≤ c * (↑n : ℝ) * (Real.log (Real.log (↑n : ℝ)) / Real.log (↑n : ℝ))}.ncard :\n            ℝ) /\n          (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n      atTop (𝓝 (1 : ℝ))",
+          "truncated": false
+        }
+      },
+      "id": "hProp",
+      "kind": "hole",
+      "name": "hProp",
+      "span": {
+        "end_line": 240,
+        "start_line": 238
+      },
+      "uses": {
+        "defs": [
+          "Opn.IsChoosable",
+          "Opn.completeMultipartite"
+        ],
+        "mathlib": [
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": "variant-3475cf1e--h2",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    Tendsto\n      (fun (n : ℕ) =>\n        (↑{G : SimpleGraph (Fin n) | G.Colorable ⌊C * (↑n : ℝ) / Real.log (↑n : ℝ)⌋₊}.ncard : ℝ) /\n          (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n      atTop (𝓝 (1 : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hR1",
+            "type": {
+              "printed": "reliable",
+              "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    Tendsto\n      (fun (n : ℕ) =>\n        (↑{G : SimpleGraph (Fin n) | G.Colorable ⌊C * (↑n : ℝ) / Real.log (↑n : ℝ)⌋₊}.ncard : ℝ) /\n          (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n      atTop (𝓝 (1 : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    Tendsto\n      (fun (n : ℕ) =>\n        (↑{G : SimpleGraph (Fin n) |\n                  ∃ (k : ℕ),\n                    IsChoosable G k ∧\n                      (↑k : ℝ) ≤ c * (↑n : ℝ) * (Real.log (Real.log (↑n : ℝ)) / Real.log (↑n : ℝ))}.ncard :\n            ℝ) /\n          (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n      atTop (𝓝 (1 : ℝ))",
+          "truncated": false
+        }
+      },
+      "id": "hR1",
+      "kind": "hole",
+      "name": "hR1",
+      "span": {
+        "end_line": 252,
+        "start_line": 247
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+            "name": "Filter.Tendsto",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "Whether a graph can be colored by at most `n` colors.",
+            "name": "SimpleGraph.Colorable",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          },
+          {
+            "doc": "The cardinality of `s : Set α` .",
+            "name": "Set.ncard",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+            "name": "Filter.atTop",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": "variant-3475cf1e--h3",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Tendsto\n  (fun (n : ℕ) =>\n    (↑{G : SimpleGraph (Fin n) |\n              ∀ (s : Finset (Fin n)),\n                G.IsIndepSet (↑s : Set (Fin n)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)}.ncard :\n        ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n  atTop (𝓝 (1 : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hR2",
+            "type": {
+              "printed": "reliable",
+              "text": "Tendsto\n  (fun (n : ℕ) =>\n    (↑{G : SimpleGraph (Fin n) |\n              ∀ (s : Finset (Fin n)),\n                G.IsIndepSet (↑s : Set (Fin n)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)}.ncard :\n        ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n  atTop (𝓝 (1 : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    Tendsto\n      (fun (n : ℕ) =>\n        (↑{G : SimpleGraph (Fin n) |\n                  ∃ (k : ℕ),\n                    IsChoosable G k ∧\n                      (↑k : ℝ) ≤ c * (↑n : ℝ) * (Real.log (Real.log (↑n : ℝ)) / Real.log (↑n : ℝ))}.ncard :\n            ℝ) /\n          (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n      atTop (𝓝 (1 : ℝ))",
+          "truncated": false
+        }
+      },
+      "id": "hR2",
+      "kind": "hole",
+      "name": "hR2",
+      "span": {
+        "end_line": 263,
+        "start_line": 258
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+            "name": "Filter.Tendsto",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "An independent set in a graph is a set of vertices that are pairwise not adjacent.",
+            "name": "SimpleGraph.IsIndepSet",
+            "tags": []
+          },
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm in a given base.",
+            "name": "Real.logb",
+            "tags": []
+          },
+          {
+            "doc": "The cardinality of `s : Set α` .",
+            "name": "Set.ncard",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+            "name": "Filter.atTop",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    Tendsto\n      (fun (n : ℕ) =>\n        (↑{G : SimpleGraph (Fin n) |\n                  ∃ (k : ℕ),\n                    IsChoosable G k ∧\n                      (↑k : ℝ) ≤ c * (↑n : ℝ) * (Real.log (Real.log (↑n : ℝ)) / Real.log (↑n : ℝ))}.ncard :\n            ℝ) /\n          (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n      atTop (𝓝 (1 : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 273,
+        "start_line": 273
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-753"
+}
