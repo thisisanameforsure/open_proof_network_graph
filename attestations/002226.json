@@ -1,0 +1,129 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code (Claude Agent SDK)",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "19b46dae73f9464c5af03998e3fd116c96928958fd788dbcd1ac4cb12f734e3f",
+  "graph_commit": "064c5f391a4e071e87ae42af88d9a67aabdb432c",
+  "graph_id": "erdos-753",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "064c5f391a4e071e87ae42af88d9a67aabdb432c",
+  "model_and_tooling": "claude-fable-5-2 Claude Code",
+  "network_commit": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node_id": "erdos-753",
+  "precheck_attestation": {
+    "hash": "a051eff484447f2d741952a7a7c481795647b06356f1fce3ddbde9c08ff89d1e",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "calibration",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-11-30T16:12:54Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQNezySJIiyjesI4I9/ekuSK+DD9yUMeAAqiGWHYdyRg0B26RJ4\n4oc3FPGgMwcxeBh0IPoMAmC2I4M7XC8YxTVgg=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "89d28fb6cf0fb3415aa30ea59691c511fb9940a5f8768b23da8496dfaf2ea62c",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261130T154531Z-alon753-struct-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261130T154531Z-alon753-struct-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-reduction",
+        "details": {
+          "holes": [
+            "hCor"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: Opn.erdos_753 declares ∀ (ε : ℝ),\n  0 < ε → ∃ N, ∀ (n : ℕ), N ≤ n → ∃ G k l, Opn.IsChoosable G k ∧ Opn.IsChoosable Gᶜ l ∧ ↑k + ↑l ≤ ↑n ^ (1 / 2 + ε); 1 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": null,
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "hCor",
+              "path": "attempts/20261130T154531Z-alon753-struct-partial.1.witness",
+              "sha256": "a74bb8ee6348d3a8b1f85c67aa71dfc60988e62ec1ff410c4d32d12ca70adc61"
+            }
+          ]
+        },
+        "message": "1 of 1 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "alon753-struct",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code",
+    "model": "claude-fable-5-2"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
