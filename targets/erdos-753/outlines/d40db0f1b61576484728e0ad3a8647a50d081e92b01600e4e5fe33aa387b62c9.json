@@ -1,0 +1,650 @@
+{
+  "artifact": {
+    "hash": "d40db0f1b61576484728e0ad3a8647a50d081e92b01600e4e5fe33aa387b62c9",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "spec-f32e48f6",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    ∀ (m r : ℕ),\n      (1 : ℕ) ≤ m →\n        (2 : ℕ) ≤ r →\n          ∃ (F : Fin m → Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n            (∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card) ∧\n              (r ≤ m → ∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (10 : ℕ) * (F j).card) ∧\n                ¬∃ (X : Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n                    (↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ) ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hL",
+            "type": {
+              "printed": "reliable",
+              "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    ∀ (m r : ℕ),\n      (1 : ℕ) ≤ m →\n        (2 : ℕ) ≤ r →\n          ∃ (F : Fin m → Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n            (∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card) ∧\n              (r ≤ m → ∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (10 : ℕ) * (F j).card) ∧\n                ¬∃ (X : Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n                    (↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ) ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (d : ℝ),\n  (0 : ℝ) < d ∧\n    ∀ (m r : ℕ),\n      (1 : ℕ) ≤ m →\n        (2 : ℕ) ≤ r → ∀ (k : ℕ), IsChoosable (completeMultipartite m r) k → d * (↑r : ℝ) * Real.log (↑m : ℝ) < (↑k : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "hL",
+      "kind": "have",
+      "name": "hL",
+      "span": {
+        "end_line": 22,
+        "start_line": 22
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": [
+          "spec-f32e48f6--h1"
+        ]
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (m r s k : ℕ) (F : Fin m → Finset (Fin s)),\n  (1 : ℕ) ≤ r →\n    (∀ (j : Fin m), k ≤ (F j).card) →\n      (¬∃ (X : Finset (Fin s)), X.card * r ≤ s ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty) →\n        ¬IsChoosable (completeMultipartite m r) k",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hP1",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m r s k : ℕ) (F : Fin m → Finset (Fin s)),\n  (1 : ℕ) ≤ r →\n    (∀ (j : Fin m), k ≤ (F j).card) →\n      (¬∃ (X : Finset (Fin s)), X.card * r ≤ s ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty) →\n        ¬IsChoosable (completeMultipartite m r) k",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (d : ℝ),\n  (0 : ℝ) < d ∧\n    ∀ (m r : ℕ),\n      (1 : ℕ) ≤ m →\n        (2 : ℕ) ≤ r → ∀ (k : ℕ), IsChoosable (completeMultipartite m r) k → d * (↑r : ℝ) * Real.log (↑m : ℝ) < (↑k : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "hP1",
+      "kind": "have",
+      "name": "hP1",
+      "span": {
+        "end_line": 24,
+        "start_line": 24
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": [
+          "spec-f32e48f6--h2"
+        ]
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (c : ℝ),\n  (0 : ℝ) < c ∧\n    ∀ (m r : ℕ),\n      (1 : ℕ) ≤ m →\n        (2 : ℕ) ≤ r →\n          ∃ (F : Fin m → Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n            (∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card) ∧\n              (r ≤ m → ∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (10 : ℕ) * (F j).card) ∧\n                ¬∃ (X : Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n                    (↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ) ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "c",
+            "type": {
+              "printed": "reliable",
+              "text": "ℝ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hc",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < c",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hL",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m r : ℕ),\n  (1 : ℕ) ≤ m →\n    (2 : ℕ) ≤ r →\n      ∃ (F : Fin m → Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n        (∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card) ∧\n          (r ≤ m → ∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (10 : ℕ) * (F j).card) ∧\n            ¬∃ (X : Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n                (↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ) ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (d : ℝ),\n  (0 : ℝ) < d ∧\n    ∀ (m r : ℕ),\n      (1 : ℕ) ≤ m →\n        (2 : ℕ) ≤ r → ∀ (k : ℕ), IsChoosable (completeMultipartite m r) k → d * (↑r : ℝ) * Real.log (↑m : ℝ) < (↑k : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 27,
+        "start_line": 27
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (F : Fin m → Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n  (∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card) ∧\n    (r ≤ m → ∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (10 : ℕ) * (F j).card) ∧\n      ¬∃ (X : Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n          (↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ) ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "F",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin m → Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "h20",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (j : Fin m), ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hX",
+            "type": {
+              "printed": "reliable",
+              "text": "¬∃ (X : Finset (Fin ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊)),\n    (↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ) ∧ ∀ (j : Fin m), (X ∩ F j).Nonempty",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 36,
+        "start_line": 36
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < (↑r : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hrpos",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < (↑r : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "hrpos",
+      "kind": "have",
+      "name": "hrpos",
+      "span": {
+        "end_line": 37,
+        "start_line": 37
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) ≤ Real.log (↑m : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hlog",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) ≤ Real.log (↑m : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "hlog",
+      "kind": "have",
+      "name": "hlog",
+      "span": {
+        "end_line": 38,
+        "start_line": 38
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Real.log_natCast_nonneg",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) ≤ c * (↑r : ℝ) * Real.log (↑m : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "positivity"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h0",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) ≤ c * (↑r : ℝ) * Real.log (↑m : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "h0",
+      "kind": "have",
+      "name": "h0",
+      "span": {
+        "end_line": 39,
+        "start_line": 39
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(20 : ℕ) * k ≤ ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hks",
+            "type": {
+              "printed": "reliable",
+              "text": "(20 : ℕ) * k ≤ ⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "hks",
+      "kind": "have",
+      "name": "hks",
+      "span": {
+        "end_line": 44,
+        "start_line": 41
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.le_floor",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "this",
+            "type": {
+              "printed": "reliable",
+              "text": "⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ ≤ (20 : ℕ) * (F j).card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k ≤ (F j).card",
+          "truncated": false
+        }
+      },
+      "id": "this",
+      "kind": "have",
+      "name": "this",
+      "span": {
+        "end_line": 48,
+        "start_line": 48
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ : ℝ) ≤ c * (↑r : ℝ) * Real.log (↑m : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hs",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ : ℝ) ≤ c * (↑r : ℝ) * Real.log (↑m : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "hs",
+      "kind": "have",
+      "name": "hs",
+      "span": {
+        "end_line": 55,
+        "start_line": 54
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.floor_le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑X.card : ℝ) * (↑r : ℝ) ≤ (↑⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hXr",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑X.card : ℝ) * (↑r : ℝ) ≤ (↑⌊c * (↑r : ℝ) * Real.log (↑m : ℝ)⌋₊ : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "hXr",
+      "kind": "have",
+      "name": "hXr",
+      "span": {
+        "end_line": 57,
+        "start_line": 56
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑X.card : ℝ) * (↑r : ℝ) ≤ c * Real.log (↑m : ℝ) * (↑r : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "linarith"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h2",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑X.card : ℝ) * (↑r : ℝ) ≤ c * Real.log (↑m : ℝ) * (↑r : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "h2",
+      "kind": "have",
+      "name": "h2",
+      "span": {
+        "end_line": 58,
+        "start_line": 58
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑X.card : ℝ) ≤ c * Real.log (↑m : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 59,
+        "start_line": 59
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "le_of_mul_le_mul_right",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-753"
+}
