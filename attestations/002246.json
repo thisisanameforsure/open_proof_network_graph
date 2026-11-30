@@ -1,0 +1,161 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code (Claude Agent SDK), one agent of a six-lane run directed by the owner",
+    "method": "autonomous",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "19b46dae73f9464c5af03998e3fd116c96928958fd788dbcd1ac4cb12f734e3f",
+  "graph_commit": "6439551c7b766888a85b98855b20d3c458b9c25d",
+  "graph_id": "erdos-753",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "6439551c7b766888a85b98855b20d3c458b9c25d",
+  "model_and_tooling": "claude-fable-5-2 Claude Code",
+  "network_commit": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node_id": "spec-f32e48f6",
+  "precheck_attestation": {
+    "hash": "68014a99c412fe91216da297821a6461bba67dd592e996e92136c90f8ae9f9da",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "calibration",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-11-30T17:16:54Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQPXx3YPF6wJJwCuaGp2i800i0l7RLdmpMEtAKIqJMma2p2S4sy\ndAsRxeITSdcs6L4n8Kh0rFVV8sCCeLxLGrOQY=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "5d788039b2cceb21c925d1964ed9149ccc570c7491cae8eff0270d1bd0f1cfb1",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261130T165716Z-alon753-lowl-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261130T165716Z-alon753-lowl-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "hole-proofs",
+        "details": {
+          "holes": [
+            "lemma_3_2",
+            "prop_3_1_from_family"
+          ],
+          "kind": "partial",
+          "proofs": [
+            {
+              "hole": "prop_3_1_from_family",
+              "node": "spec-f32e48f6--h2",
+              "path": "attempts/20261130T165716Z-alon753-lowl-partial.2.proof",
+              "proof_sha256": "e3c2102e0ce317a65b43804bd1558a9f4fbab48e2a6099a7dc8a27577931b899",
+              "sha256": "f3bc0bdd3d1e7c6862225211353fd16e122ee0ff93951524adc5c24cc40575b3"
+            }
+          ]
+        },
+        "message": "partial: Opn.alon_proposition_3_1 declares ∃ d,\n  0 < d ∧\n    ∀ (m r : ℕ), 1 ≤ m → 2 ≤ r → ∀ (k : ℕ), Opn.IsChoosable (Opn.completeMultipartite m r) k → d * ↑r * Real.log ↑m < ↑k; 2 hole(s); 1 hole(s) carry a proof, each built and replayed as the node its hole becomes (F32-R3)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "off-by-one-range",
+              "justification": "The least m with a vertex: at m = 0 the graph is empty, 0-choosable, and log 0 = 0 in Lean, so the strict bound would fail; m = 1 is true and included.",
+              "location": "1 ≤ m"
+            },
+            {
+              "checker": "off-by-one-range",
+              "justification": "The paper's range for Proposition 3.1 is r ≥ 2, inclusive.",
+              "location": "2 ≤ r"
+            }
+          ]
+        },
+        "message": "2 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "lemma_3_2",
+              "path": "attempts/20261130T165716Z-alon753-lowl-partial.1.witness",
+              "sha256": "24803fd52cd09ab9269d01815ba2d7c18a2a7454dd60fbc22b910837ad8f5008"
+            },
+            {
+              "hole": "prop_3_1_from_family",
+              "path": "attempts/20261130T165716Z-alon753-lowl-partial.2.witness",
+              "sha256": "6220c214aaaa8de07282c64f1a4995476f2bbc58b1f573c632b989f09c09aced"
+            }
+          ]
+        },
+        "message": "2 of 2 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "alon753-lowl",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code",
+    "model": "claude-fable-5-2"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
