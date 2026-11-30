@@ -1,0 +1,298 @@
+{
+  "artifact": {
+    "hash": "87626cabc615e4759dbc4c6803531016cb34733bc0fd4c9ddc111bd84ea3b60b",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "erdos-753",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (b : ℝ),\n  (0 : ℝ) < b ∧\n    ∀ (n : ℕ),\n      (2 : ℕ) ≤ n →\n        ∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n          IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ b * √(↑n : ℝ) * √(Real.log (↑n : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hCor",
+            "type": {
+              "printed": "reliable",
+              "text": "∃ (b : ℝ),\n  (0 : ℝ) < b ∧\n    ∀ (n : ℕ),\n      (2 : ℕ) ≤ n →\n        ∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n          IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ b * √(↑n : ℝ) * √(Real.log (↑n : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (ε : ℝ),\n  (0 : ℝ) < ε →\n    ∃ (N : ℕ),\n      ∀ (n : ℕ),\n        N ≤ n →\n          ∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n            IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ (↑n : ℝ) ^ ((1 / 2 : ℝ) + ε)",
+          "truncated": false
+        }
+      },
+      "id": "hCor",
+      "kind": "have",
+      "name": "hCor",
+      "span": {
+        "end_line": 67,
+        "start_line": 67
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": [
+          "erdos-753--h1"
+        ]
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (b : ℝ),\n  (0 : ℝ) < b ∧\n    ∀ (n : ℕ),\n      (2 : ℕ) ≤ n →\n        ∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n          IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ b * √(↑n : ℝ) * √(Real.log (↑n : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "b",
+            "type": {
+              "printed": "reliable",
+              "text": "ℝ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hb",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < b",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hG",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ),\n  (2 : ℕ) ≤ n →\n    ∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n      IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ b * √(↑n : ℝ) * √(Real.log (↑n : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (N : ℕ),\n  ∀ (n : ℕ),\n    N ≤ n →\n      ∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n        IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ (↑n : ℝ) ^ ((1 / 2 : ℝ) + ε)",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 71,
+        "start_line": 71
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (N : ℕ), (2 : ℕ) ≤ N ∧ ∀ (n : ℕ), N ≤ n → b * √(↑n : ℝ) * √(Real.log (↑n : ℝ)) ≤ (↑n : ℝ) ^ ((1 / 2 : ℝ) + ε)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "N",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hN2",
+            "type": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) ≤ N",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hN",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ), N ≤ n → b * √(↑n : ℝ) * √(Real.log (↑n : ℝ)) ≤ (↑n : ℝ) ^ ((1 / 2 : ℝ) + ε)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (N : ℕ),\n  ∀ (n : ℕ),\n    N ≤ n →\n      ∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n        IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ (↑n : ℝ) ^ ((1 / 2 : ℝ) + ε)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 72,
+        "start_line": 72
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n  IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ b * √(↑n : ℝ) * √(Real.log (↑n : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "G",
+            "type": {
+              "printed": "reliable",
+              "text": "SimpleGraph (Fin n)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "k",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "l",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hk",
+            "type": {
+              "printed": "reliable",
+              "text": "IsChoosable G k",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hl",
+            "type": {
+              "printed": "reliable",
+              "text": "IsChoosable Gᶜ l",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hkl",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑k : ℝ) + (↑l : ℝ) ≤ b * √(↑n : ℝ) * √(Real.log (↑n : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n  IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ (↑n : ℝ) ^ ((1 / 2 : ℝ) + ε)",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 75,
+        "start_line": 75
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The relation `≤` on a preorder is transitive.",
+            "name": "le_trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (G : SimpleGraph (Fin n)) (k : ℕ) (l : ℕ),\n  IsChoosable G k ∧ IsChoosable Gᶜ l ∧ (↑k : ℝ) + (↑l : ℝ) ≤ (↑n : ℝ) ^ ((1 / 2 : ℝ) + ε)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 76,
+        "start_line": 76
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "The relation `≤` on a preorder is transitive.",
+            "name": "le_trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-753"
+}
