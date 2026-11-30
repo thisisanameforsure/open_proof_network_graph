@@ -45,9 +45,33 @@
       "cause": null,
       "claim": "\\exists\\, b>0\\ \\forall n\\ge 2\\ \\exists\\, G \\text{ on } n \\text{ vertices}:\\ \\mathrm{ch}(G)+\\mathrm{ch}(\\overline{G})\\le b\\,n^{1/2}(\\log n)^{1/2}",
       "closure": null,
-      "decompositions": [],
+      "decompositions": [
+        {
+          "annex": null,
+          "approach": "Alon (1992), end of Section 1: G is K_{m*r} cut down to n vertices, with about √(n log n) vertices in each class; Proposition 2.1 bounds ch(G), and the complement is a union of cliques of at most m vertices",
+          "holes": [
+            {
+              "name": "h21",
+              "node": "erdos-753--h1--h1"
+            },
+            {
+              "name": "hC1",
+              "node": "erdos-753--h1--h2"
+            },
+            {
+              "name": "hC2",
+              "node": "erdos-753--h1--h3"
+            }
+          ],
+          "partial": "attempts/20261130T163841Z-alon753-struct-partial.lean"
+        }
+      ],
       "defect_claims": [],
-      "deps": [],
+      "deps": [
+        "erdos-753--h1--h1",
+        "erdos-753--h1--h2",
+        "erdos-753--h1--h3"
+      ],
       "label": "Corollary 1.2",
       "label_source": "gloss",
       "lemmas": [],
@@ -70,11 +94,131 @@
     },
     {
       "cause": null,
-      "claim": "\\exists\\, d>0\\ \\ \\forall m\\ge 1\\ \\forall r\\ge 2\\ \\ \\forall k:\\quad K_{m*r}\\text{ is }k\\text{-choosable}\\ \\Rightarrow\\ d\\, r\\log m<k",
+      "claim": "\\exists\\, c>0\\ \\forall m\\ge 2\\ \\forall r\\ge 1:\\ \\mathrm{ch}(K_{m*r})\\le c\\,r\\log m",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
       "deps": [],
+      "label": "Proposition 2.1",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-753--h1--h1",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "db966417d4124190c3ed8c45983182e3029750da3d9f882f1b428cc4a9c2bee5",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\mathrm{ch}\\bigl(\\overline{K_{m*r}}\\bigr)\\le m \\text{ for all } m, r",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "The complement of K_{m*r} is m-choosable",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-753--h1--h2",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "b0322355ef09a884f5c564b5a0e6dccb66921c6c",
+      "proofs": [
+        {
+          "artifact_hash": "895ee1a88a724354ee3d716c47ec4f515815a071c97bb3ba30cf070eab330515",
+          "attestation": "002244.erdos-753--h1--h2.json",
+          "kind": "proof",
+          "merge_commit": "b0322355ef09a884f5c564b5a0e6dccb66921c6c",
+          "path": "Proof.lean",
+          "submitter": "alon753-struct",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "057d97e1ca563ab673512b8d546b6a3b35b0e924912b23a01a99b61a4d487eaa",
+      "status": "proved",
+      "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "n\\le rm,\\ \\mathrm{ch}(K_{m*r})\\le k,\\ \\mathrm{ch}(\\overline{K_{m*r}})\\le l \\ \\Rightarrow\\ \\exists\\, G \\text{ on } n \\text{ vertices}:\\ \\mathrm{ch}(G)\\le k,\\ \\mathrm{ch}(\\overline{G})\\le l",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Passing to an induced subgraph on n vertices",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-753--h1--h3",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "b0322355ef09a884f5c564b5a0e6dccb66921c6c",
+      "proofs": [
+        {
+          "artifact_hash": "cdeffe24978d63dc11b9521f6f9acdc053058860c7ca55540ab42b757cc618e9",
+          "attestation": "002244.erdos-753--h1--h3.json",
+          "kind": "proof",
+          "merge_commit": "b0322355ef09a884f5c564b5a0e6dccb66921c6c",
+          "path": "Proof.lean",
+          "submitter": "alon753-struct",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "b46c528e5fbebb504ca2de8adbb05890954f15db4a631a3d2a9cd6b9a69f15ee",
+      "status": "proved",
+      "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\exists\\, d>0\\ \\ \\forall m\\ge 1\\ \\forall r\\ge 2\\ \\ \\forall k:\\quad K_{m*r}\\text{ is }k\\text{-choosable}\\ \\Rightarrow\\ d\\, r\\log m<k",
+      "closure": null,
+      "decompositions": [
+        {
+          "annex": null,
+          "approach": "Alon's Section 3 proof: lists are the sets of the Lemma 3.2 family; a proper colouring has r disjoint colour classes, the smallest meets every list; d = c/20",
+          "holes": [
+            {
+              "name": "lemma_3_2",
+              "node": "spec-f32e48f6--h1"
+            },
+            {
+              "name": "prop_3_1_from_family",
+              "node": "spec-f32e48f6--h2"
+            }
+          ],
+          "partial": "attempts/20261130T165716Z-alon753-lowl-partial.lean"
+        }
+      ],
+      "defect_claims": [],
+      "deps": [
+        "spec-f32e48f6--h1",
+        "spec-f32e48f6--h2"
+      ],
       "label": "Proposition 3.1",
       "label_source": "gloss",
       "lemmas": [],
@@ -92,6 +236,70 @@
       "statement_hash": "5d788039b2cceb21c925d1964ed9149ccc570c7491cae8eff0270d1bd0f1cfb1",
       "status": "speculative",
       "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\exists c>0\\ \\forall m\\ge 1\\ \\forall r\\ge 2\\ \\exists F_1,\\dots,F_m\\subseteq S,\\ |S|=\\lfloor c\\,r\\log m\\rfloor:\\ |F_j|\\ge |S|/20\\ (|F_j|\\ge |S|/10\\text{ if }r\\le m)\\text{ and no }X\\subseteq S\\text{ with }|X|\\le c\\log m\\text{ meets every }F_j",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Lemma 3.2: a family with no small hitting set",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "spec-f32e48f6--h1",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "d5c8e5599b19efa011ef2f2f685d188b0a133917e23ef7dfd5bcc08515f68e34",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "r\\ge 1,\\ F_1,\\dots,F_m\\subseteq S,\\ |S|=s,\\ |F_j|\\ge k,\\text{ no }X\\subseteq S\\text{ with }|X|\\,r\\le s\\text{ meets every }F_j\\ \\Longrightarrow\\ K_{m*r}\\text{ is not }k\\text{-choosable}",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Prop 3.1, counting step: a colour class meets every list",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "spec-f32e48f6--h2",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "6439551c7b766888a85b98855b20d3c458b9c25d",
+      "proofs": [
+        {
+          "artifact_hash": "e3c2102e0ce317a65b43804bd1558a9f4fbab48e2a6099a7dc8a27577931b899",
+          "attestation": "002246.spec-f32e48f6--h2.json",
+          "kind": "proof",
+          "merge_commit": "6439551c7b766888a85b98855b20d3c458b9c25d",
+          "path": "Proof.lean",
+          "submitter": "alon753-lowl",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "e04e574f09aaf50f796091d90fa4899ad9d9b6506e7c06ae30f5c722957451bf",
+      "status": "proved",
+      "trust_base": "kernel",
       "tutorial": false,
       "uses": []
     },
@@ -232,7 +440,7 @@
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "35aa746dc1d260840a243cf19b6357db38eafdd8",
+  "rendered_from": "05c53005a1784fb33db656206851967405a7ac8f",
   "review": {
     "candidates": 0,
     "clusters": 0,
