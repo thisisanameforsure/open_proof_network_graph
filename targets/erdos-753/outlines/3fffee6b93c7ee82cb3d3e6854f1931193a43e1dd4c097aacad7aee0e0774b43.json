@@ -1,0 +1,1556 @@
+{
+  "artifact": {
+    "hash": "3fffee6b93c7ee82cb3d3e6854f1931193a43e1dd4c097aacad7aee0e0774b43",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "erdos-753--h1--h1--h4",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑(Fintype.card (Fin ((2 : ℕ) * r) × Fin m)) : ℝ) * Real.exp (-(↑s : ℝ) ^ (1 / 3 : ℝ) / (2 : ℝ)) < (1 : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcard",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑(Fintype.card (Fin ((2 : ℕ) * r) × Fin m)) : ℝ) * Real.exp (-(↑s : ℝ) ^ (1 / 3 : ℝ) / (2 : ℝ)) < (1 : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsListColourable (Opn.completeMultipartite m ((2 : ℕ) * r)) S",
+          "truncated": false
+        }
+      },
+      "id": "hcard",
+      "kind": "have",
+      "name": "hcard",
+      "span": {
+        "end_line": 178,
+        "start_line": 176
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+            "name": "Fintype.card",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "The real exponential function, defined as the real part of the complex exponential",
+            "name": "Real.exp",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fintype.card_prod",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fintype.card_fin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (T : Finset ℕ),\n  ∀ (v : Fin ((2 : ℕ) * r) × Fin m), s' ≤ (if decide ((↑v.1 : ℕ) < r) = true then S v ∩ T else S v \\ T).card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "T",
+            "type": {
+              "printed": "reliable",
+              "text": "Finset ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hT",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v : Fin ((2 : ℕ) * r) × Fin m), s' ≤ (if decide ((↑v.1 : ℕ) < r) = true then S v ∩ T else S v \\ T).card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsListColourable (Opn.completeMultipartite m ((2 : ℕ) * r)) S",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 180,
+        "start_line": 180
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Converts a decidable proposition into a `Bool`.",
+            "name": "Decidable.decide",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (v : Fin ((2 : ℕ) * r) × Fin m), ∃ t ⊆ if decide ((↑v.1 : ℕ) < r) = true then S v ∩ T else S v \\ T, t.card = s'",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hex",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v : Fin ((2 : ℕ) * r) × Fin m), ∃ t ⊆ if decide ((↑v.1 : ℕ) < r) = true then S v ∩ T else S v \\ T, t.card = s'",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsListColourable (Opn.completeMultipartite m ((2 : ℕ) * r)) S",
+          "truncated": false
+        }
+      },
+      "id": "hex",
+      "kind": "have",
+      "name": "hex",
+      "span": {
+        "end_line": 184,
+        "start_line": 182
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "Converts a decidable proposition into a `Bool`.",
+            "name": "Decidable.decide",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "We can shrink a set to any smaller size.",
+            "name": "Finset.exists_subset_card_eq",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Opn.IsListColourable (Opn.completeMultipartite m r) fun (w : Fin r × Fin m) => t (⟨(↑w.1 : ℕ), ⋯⟩, w.2)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "f1",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin r × Fin m → ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hf1",
+            "type": {
+              "printed": "unreliable",
+              "text": "∀ (v : Fin r × Fin m), f1 v ∈ (fun (w : Fin r × Fin m) => t (⟨(↑w.1 : ℕ), ⋯⟩, w.2)) v",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hadj1",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v w : Fin r × Fin m), (Opn.completeMultipartite m r).Adj v w → f1 v ≠ f1 w",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsListColourable (Opn.completeMultipartite m ((2 : ℕ) * r)) S",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 188,
+        "start_line": 187
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Creates a `Fin n` from `i : Nat` and a proof that `i < n`.",
+            "name": "Fin.mk",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_of_lt_of_le",
+            "tags": []
+          },
+          {
+            "doc": "The number `val` is strictly less than the bound `n`.",
+            "name": "Fin.isLt",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑w.1 : ℕ) < r",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑w.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "r + (↑w.1 : ℕ) < (2 : ℕ) * r",
+              "truncated": false
+            }
+          },
+          "id": "s5.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 190,
+            "start_line": 190
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The number `val` is strictly less than the bound `n`.",
+                "name": "Fin.isLt",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Opn.IsListColourable (Opn.completeMultipartite m r) fun (w : Fin r × Fin m) => t (⟨r + (↑w.1 : ℕ), ⋯⟩, w.2)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "f2",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin r × Fin m → ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hf2",
+            "type": {
+              "printed": "unreliable",
+              "text": "∀ (v : Fin r × Fin m), f2 v ∈ (fun (w : Fin r × Fin m) => t (⟨r + (↑w.1 : ℕ), ⋯⟩, w.2)) v",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hadj2",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v w : Fin r × Fin m), (Opn.completeMultipartite m r).Adj v w → f2 v ≠ f2 w",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsListColourable (Opn.completeMultipartite m ((2 : ℕ) * r)) S",
+          "truncated": false
+        }
+      },
+      "id": "s5",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 190,
+        "start_line": 189
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Creates a `Fin n` from `i : Nat` and a proof that `i < n`.",
+            "name": "Fin.mk",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "this",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(↑v.1 : ℕ) - r < r",
+          "truncated": false
+        }
+      },
+      "id": "this",
+      "kind": "have",
+      "name": "this",
+      "span": {
+        "end_line": 193,
+        "start_line": 193
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The number `val` is strictly less than the bound `n`.",
+            "name": "Fin.isLt",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑v.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "f v ∈ t v",
+              "truncated": false
+            }
+          },
+          "id": "hft.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 197,
+            "start_line": 197
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "dif_pos",
+                "tags": []
+              },
+              {
+                "doc": "Creates a `Fin n` from `i : Nat` and a proof that `i < n`.",
+                "name": "Fin.mk",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "this",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "(↑v.1 : ℕ) - r < r",
+                      "truncated": false
+                    }
+                  },
+                  "id": "hft.s2.h2.this",
+                  "kind": "have",
+                  "name": "this",
+                  "span": {
+                    "end_line": 199,
+                    "start_line": 199
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The number `val` is strictly less than the bound `n`.",
+                        "name": "Fin.isLt",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "unreliable",
+                "text": "f2 (⟨(↑v.1 : ℕ) - r, ⋯⟩, v.2) ∈ (fun (w : Fin r × Fin m) => t (⟨r + (↑w.1 : ℕ), ⋯⟩, w.2)) (⟨(↑v.1 : ℕ) - r, ⋯⟩, v.2)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h2",
+                    "type": {
+                      "printed": "unreliable",
+                      "text": "f2 (⟨(↑v.1 : ℕ) - r, ⋯⟩, v.2) ∈ (fun (w : Fin r × Fin m) => t (⟨r + (↑w.1 : ℕ), ⋯⟩, w.2)) (⟨(↑v.1 : ℕ) - r, ⋯⟩, v.2)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "f2 (⟨(↑v.1 : ℕ) - r, ⋯⟩, v.2) ∈ t v",
+                  "truncated": false
+                }
+              },
+              "id": "hft.s2.h2",
+              "kind": "have",
+              "name": "h2",
+              "span": {
+                "end_line": 199,
+                "start_line": 199
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Creates a `Fin n` from `i : Nat` and a proof that `i < n`.",
+                    "name": "Fin.mk",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "this",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "r + ((↑v.1 : ℕ) - r) < (2 : ℕ) * r",
+                      "truncated": false
+                    }
+                  },
+                  "id": "hft.s2.e.this",
+                  "kind": "have",
+                  "name": "this",
+                  "span": {
+                    "end_line": 200,
+                    "start_line": 200
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The number `val` is strictly less than the bound `n`.",
+                        "name": "Fin.isLt",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": null,
+                  "closed_by": {
+                    "kind": "steps",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "(⟨r + ((↑v.1 : ℕ) - r), ⋯⟩, v.2).1 = v.1",
+                      "truncated": false
+                    }
+                  },
+                  "id": "hft.s2.e.s2",
+                  "kind": "case",
+                  "name": null,
+                  "span": {
+                    "end_line": 202,
+                    "start_line": 202
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Fin.ext",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": null,
+                  "closed_by": {
+                    "kind": "steps",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "(⟨r + ((↑v.1 : ℕ) - r), ⋯⟩, v.2).2 = v.2",
+                      "truncated": false
+                    }
+                  },
+                  "id": "hft.s2.e.s3",
+                  "kind": "case",
+                  "name": null,
+                  "span": {
+                    "end_line": 203,
+                    "start_line": 203
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "reliable",
+                "text": "(⟨r + ((↑v.1 : ℕ) - r), ⋯⟩, v.2) = v",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(⟨r + ((↑v.1 : ℕ) - r), ⋯⟩, v.2) = v",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "f2 (⟨(↑v.1 : ℕ) - r, ⋯⟩, v.2) ∈ t v",
+                  "truncated": false
+                }
+              },
+              "id": "hft.s2.e",
+              "kind": "have",
+              "name": "e",
+              "span": {
+                "end_line": 203,
+                "start_line": 200
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Creates a `Fin n` from `i : Nat` and a proof that `i < n`.",
+                    "name": "Fin.mk",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Natural numbers less than some upper bound.",
+                    "name": "Fin",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Prod.ext",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "¬(↑v.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "f v ∈ t v",
+              "truncated": false
+            }
+          },
+          "id": "hft.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 205,
+            "start_line": 198
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "dif_neg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (v : Fin ((2 : ℕ) * r) × Fin m), f v ∈ t v",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hft",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v : Fin ((2 : ℕ) * r) × Fin m), f v ∈ t v",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsListColourable (Opn.completeMultipartite m ((2 : ℕ) * r)) S",
+          "truncated": false
+        }
+      },
+      "id": "hft",
+      "kind": "have",
+      "name": "hft",
+      "span": {
+        "end_line": 205,
+        "start_line": 194
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "f v ∈ if decide ((↑v.1 : ℕ) < r) = true then S v ∩ T else S v \\ T",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "f v ∈ if decide ((↑v.1 : ℕ) < r) = true then S v ∩ T else S v \\ T",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "((↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∈ T) ∧ (¬(↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∉ T)",
+              "truncated": false
+            }
+          },
+          "id": "hside.h",
+          "kind": "have",
+          "name": "h",
+          "span": {
+            "end_line": 209,
+            "start_line": 209
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∈ T",
+              "truncated": false
+            }
+          },
+          "id": "hside.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 211,
+            "start_line": 211
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "decide_true",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "if_true",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_inter",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "¬(↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∉ T",
+              "truncated": false
+            }
+          },
+          "id": "hside.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 213,
+            "start_line": 212
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "decide_false",
+                "tags": []
+              },
+              {
+                "doc": "These two rules follow trivially by simp, but are needed to avoid non-termination in false_eq and true_eq.",
+                "name": "Bool.false_eq_true",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "if_false",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_sdiff",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (v : Fin ((2 : ℕ) * r) × Fin m), ((↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∈ T) ∧ (¬(↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∉ T)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hside",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v : Fin ((2 : ℕ) * r) × Fin m), ((↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∈ T) ∧ (¬(↑v.1 : ℕ) < r → f v ∈ S v ∧ f v ∉ T)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsListColourable (Opn.completeMultipartite m ((2 : ℕ) * r)) S",
+          "truncated": false
+        }
+      },
+      "id": "hside",
+      "kind": "have",
+      "name": "hside",
+      "span": {
+        "end_line": 213,
+        "start_line": 206
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hv",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑v.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "f v ∈ S v",
+              "truncated": false
+            }
+          },
+          "id": "s9.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 216,
+            "start_line": 216
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hv",
+                "type": {
+                  "printed": "reliable",
+                  "text": "¬(↑v.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "f v ∈ S v",
+              "truncated": false
+            }
+          },
+          "id": "s9.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 217,
+            "start_line": 217
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "v",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin ((2 : ℕ) * r) × Fin m",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "f v ∈ S v",
+          "truncated": false
+        }
+      },
+      "id": "s9",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 217,
+        "start_line": 215
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "v.1 ≠ w.1",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hne",
+                "type": {
+                  "printed": "reliable",
+                  "text": "v.1 ≠ w.1",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s10.hne",
+          "kind": "have",
+          "name": "hne",
+          "span": {
+            "end_line": 219,
+            "start_line": 219
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hw",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑w.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s10.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 225,
+            "start_line": 221
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "dif_pos",
+                "tags": []
+              },
+              {
+                "doc": "Creates a `Fin n` from `i : Nat` and a proof that `i < n`.",
+                "name": "Fin.mk",
+                "tags": []
+              },
+              {
+                "doc": "Natural numbers less than some upper bound.",
+                "name": "Fin",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Fin.ext",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Fin.mk.inj",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hw",
+                "type": {
+                  "printed": "reliable",
+                  "text": "¬(↑w.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s10.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 227,
+            "start_line": 226
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hw",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑w.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s10.s4",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 228,
+            "start_line": 228
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑v.1 : ℕ) < (2 : ℕ) * r",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑v.1 : ℕ) - r < r",
+                  "truncated": false
+                }
+              },
+              "id": "s10.s5.s1",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 231,
+                "start_line": 231
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The number `val` is strictly less than the bound `n`.",
+                    "name": "Fin.isLt",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑w.1 : ℕ) < (2 : ℕ) * r",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑w.1 : ℕ) < (2 : ℕ) * r",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑w.1 : ℕ) - r < r",
+                  "truncated": false
+                }
+              },
+              "id": "s10.s5.s2",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 232,
+                "start_line": 232
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The number `val` is strictly less than the bound `n`.",
+                    "name": "Fin.isLt",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑v.1 : ℕ) - r = (↑w.1 : ℕ) - r",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑v.1 : ℕ) - r = (↑w.1 : ℕ) - r",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑v.1 : ℕ) = (↑w.1 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "s10.s5.s3",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 235,
+                "start_line": 235
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Fin.mk.inj",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hw",
+                "type": {
+                  "printed": "reliable",
+                  "text": "¬(↑w.1 : ℕ) < r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s10.s5",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 235,
+            "start_line": 229
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "dif_neg",
+                "tags": []
+              },
+              {
+                "doc": "Creates a `Fin n` from `i : Nat` and a proof that `i < n`.",
+                "name": "Fin.mk",
+                "tags": []
+              },
+              {
+                "doc": "Natural numbers less than some upper bound.",
+                "name": "Fin",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Fin.ext",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (v w : Fin ((2 : ℕ) * r) × Fin m), (Opn.completeMultipartite m ((2 : ℕ) * r)).Adj v w → f v ≠ f w",
+          "truncated": false
+        }
+      },
+      "id": "s10",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 235,
+        "start_line": 218
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-753"
+}
