@@ -1,0 +1,420 @@
+{
+  "artifact": {
+    "hash": "d053d1dba0663d26f644fc1712aa042b4d0e70ddace59d38fcb8e1e7bd1dee1c",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "variant-ab8d0495",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "BddAbove {p : ℕ | Nat.Prime p ∧ ∃ (q : ℕ), Nat.Prime q ∧ q ≤ B ∧ q ∣ Nat.fib p}",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "N",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hN",
+            "type": {
+              "printed": "reliable",
+              "text": "N ∈ upperBounds {p : ℕ | Nat.Prime p ∧ ∃ (q : ℕ), Nat.Prime q ∧ q ≤ B ∧ q ∣ Nat.fib p}",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{v : ℕ | (∃ (n : ℕ), Nat.fib n = v) ∧ (1 : ℕ) < v ∧ ∀ (q : ℕ), Nat.Prime q → q ≤ B → ¬q ∣ v}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 47,
+        "start_line": 47
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A finite set is bounded above.",
+            "name": "Set.Finite.bddAbove",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (p : ℕ), max (N + (1 : ℕ)) (max (a + (2 : ℕ)) (3 : ℕ)) ≤ p ∧ Nat.Prime p",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "p",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hpb",
+            "type": {
+              "printed": "reliable",
+              "text": "max (N + (1 : ℕ)) (max (a + (2 : ℕ)) (3 : ℕ)) ≤ p",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hp",
+            "type": {
+              "printed": "reliable",
+              "text": "Nat.Prime p",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ b ∈ {v : ℕ | (∃ (n : ℕ), Nat.fib n = v) ∧ (1 : ℕ) < v ∧ ∀ (q : ℕ), Nat.Prime q → q ≤ B → ¬q ∣ v}, a < b",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 50,
+        "start_line": 50
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Euclid's theorem on the **infinitude of primes**.",
+            "name": "Nat.exists_infinite_primes",
+            "tags": []
+          },
+          {
+            "doc": "Returns the greater of its two arguments.",
+            "name": "Max.max",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(3 : ℕ) ≤ p",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "omega"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hp3",
+            "type": {
+              "printed": "reliable",
+              "text": "(3 : ℕ) ≤ p",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ b ∈ {v : ℕ | (∃ (n : ℕ), Nat.fib n = v) ∧ (1 : ℕ) < v ∧ ∀ (q : ℕ), Nat.Prime q → q ≤ B → ¬q ∣ v}, a < b",
+          "truncated": false
+        }
+      },
+      "id": "hp3",
+      "kind": "have",
+      "name": "hp3",
+      "span": {
+        "end_line": 51,
+        "start_line": 51
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(2 : ℕ) ≤ Nat.fib p",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) ≤ Nat.fib p",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) < Nat.fib p",
+              "truncated": false
+            }
+          },
+          "id": "s4.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 53,
+            "start_line": 53
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(1 : ℕ) < Nat.fib p",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 54,
+        "start_line": 53
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "p ≤ N",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hle",
+                "type": {
+                  "printed": "reliable",
+                  "text": "p ≤ N",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s5.hle",
+          "kind": "have",
+          "name": "hle",
+          "span": {
+            "end_line": 58,
+            "start_line": 56
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+                "name": "Nat.Prime",
+                "tags": []
+              },
+              {
+                "doc": "Implementation of the Fibonacci sequence satisfying `fib 0 = 0, fib 1 = 1, fib (n + 2) = fib n + fib (n + 1)`.",
+                "name": "Nat.fib",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (q : ℕ), Nat.Prime q → q ≤ B → ¬q ∣ Nat.fib p",
+          "truncated": false
+        }
+      },
+      "id": "s5",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 59,
+        "start_line": 55
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "p ≤ Nat.fib p + (1 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "p ≤ Nat.fib p + (1 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "a < Nat.fib p",
+              "truncated": false
+            }
+          },
+          "id": "s6.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 60,
+            "start_line": 60
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.le_fib_add_one",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "a < Nat.fib p",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 61,
+        "start_line": 60
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "fib-primes-infinite"
+}
