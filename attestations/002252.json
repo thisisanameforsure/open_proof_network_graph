@@ -1,0 +1,139 @@
+{
+  "artifact_hash": "56dc967887c505ebf01ea4e9f3972d32258a03ad9e813faf3058782e387af5fa",
+  "automation": {
+    "framework": "Claude Code (Claude Agent SDK), one agent of a six-lane run directed by the owner",
+    "method": "autonomous",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": [
+      "spec-f32e48f6--h1--h1",
+      "spec-f32e48f6--h1--h2"
+    ]
+  },
+  "gate_spec_hash": "19b46dae73f9464c5af03998e3fd116c96928958fd788dbcd1ac4cb12f734e3f",
+  "graph_commit": "0aff6a5facb83b2ddffacef46bb7cf365b5878fc",
+  "graph_id": "erdos-753",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "0aff6a5facb83b2ddffacef46bb7cf365b5878fc",
+  "model_and_tooling": "claude-fable-5-2 Claude Code",
+  "network_commit": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node_id": "spec-f32e48f6--h1",
+  "precheck_attestation": {
+    "hash": "8ce70e2e6c50211a981a8d10c03dd386195285f34cab9504c724b58c5b928735",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "calibration",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-11-30T19:03:23Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQJMbW+Na28z0rosMjCRe5afnsmvx9IfQPmExqinXwBvHbnshXB\nTVOoCS7VfVGKyqcg/nmjOCvva0EYd3bIpdGgc=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "d5c8e5599b19efa011ef2f2f685d188b0a133917e23ef7dfd5bcc08515f68e34",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "alternate-submission",
+        "details": {
+          "path": "attempts/20261130T181704Z-alon753-lowl-alternate.lean"
+        },
+        "message": "an alternate proof: attempts/20261130T181704Z-alon753-lowl-alternate.lean (D-25); the node's Proof.lean is unchanged"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ m",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "2 ≤ r",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "2 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: off-by-one-range at 1 ≤ m: comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "alon753-lowl",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code",
+    "model": "claude-fable-5-2"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
