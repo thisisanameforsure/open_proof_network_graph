@@ -1,0 +1,204 @@
+{
+  "artifact": {
+    "hash": "cdeffe24978d63dc11b9521f6f9acdc053058860c7ca55540ab42b757cc618e9",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "erdos-753--h1--h3",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Fintype.card (Fin n) ≤ Fintype.card (Fin r × Fin m)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcard",
+            "type": {
+              "printed": "reliable",
+              "text": "Fintype.card (Fin n) ≤ Fintype.card (Fin r × Fin m)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (G : SimpleGraph (Fin n)), Opn.IsChoosable G k ∧ Opn.IsChoosable Gᶜ l",
+          "truncated": false
+        }
+      },
+      "id": "hcard",
+      "kind": "have",
+      "name": "hcard",
+      "span": {
+        "end_line": 42,
+        "start_line": 41
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+            "name": "Fintype.card",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Nonempty (Fin n ↪ Fin r × Fin m)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "e",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin n ↪ Fin r × Fin m",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (G : SimpleGraph (Fin n)), Opn.IsChoosable G k ∧ Opn.IsChoosable Gᶜ l",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 43,
+        "start_line": 43
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Function.Embedding.nonempty_of_card_le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsChoosable (SimpleGraph.comap (⇑e : Fin n → Fin r × Fin m) (Opn.completeMultipartite m r)) k",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 45,
+        "start_line": 45
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "RelHom.mk",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Function.Embedding.injective",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "Opn.IsChoosable (SimpleGraph.comap (⇑e : Fin n → Fin r × Fin m) (Opn.completeMultipartite m r))ᶜ l",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 49,
+        "start_line": 46
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "RelHom.mk",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Function.Embedding.injective",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "SimpleGraph.compl_adj",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-753"
+}
