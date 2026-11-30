@@ -1,0 +1,1584 @@
+{
+  "artifact": {
+    "hash": "566184f4b55484128f6d987b345bb1012b9f43d0e84775536b32b54e7d93fc42",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node": "variant-3475cf1e--h3",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Tendsto\n  ((fun (n : ℕ) => (2 : ℝ) ^ n / (↑n.factorial : ℝ)) ∘ fun (n : ℕ) => ⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ))\n  atTop (𝓝 (0 : ℝ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Tendsto\n  ((fun (n : ℕ) => (2 : ℝ) ^ n / (↑n.factorial : ℝ)) ∘ fun (n : ℕ) => ⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ))\n  atTop (𝓝 (0 : ℝ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "Tendsto\n  (fun (n : ℕ) =>\n    (1 : ℝ) -\n      √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)) /\n          (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)))\n  atTop (𝓝 (1 : ℝ))",
+              "truncated": false
+            }
+          },
+          "id": "hlow.h1",
+          "kind": "have",
+          "name": "h1",
+          "span": {
+            "end_line": 198,
+            "start_line": 198
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "FloorSemiring.tendsto_pow_div_factorial_atTop",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.comp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Tendsto\n  ((fun (x : ℝ) => √x) ∘\n    (fun (n : ℕ) => (2 : ℝ) ^ n / (↑n.factorial : ℝ)) ∘ fun (n : ℕ) =>\n      ⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ))\n  atTop (𝓝 √(0 : ℝ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Tendsto\n  ((fun (x : ℝ) => √x) ∘\n    (fun (n : ℕ) => (2 : ℝ) ^ n / (↑n.factorial : ℝ)) ∘ fun (n : ℕ) =>\n      ⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ))\n  atTop (𝓝 √(0 : ℝ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "Tendsto\n  (fun (n : ℕ) =>\n    (1 : ℝ) -\n      √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)) /\n          (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)))\n  atTop (𝓝 (1 : ℝ))",
+              "truncated": false
+            }
+          },
+          "id": "hlow.h2",
+          "kind": "have",
+          "name": "h2",
+          "span": {
+            "end_line": 199,
+            "start_line": 199
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Real.continuous_sqrt",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Continuous.tendsto",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.comp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Tendsto\n  (fun (x : ℕ) =>\n    (1 : ℝ) -\n      ((fun (x : ℝ) => √x) ∘\n          (fun (n : ℕ) => (2 : ℝ) ^ n / (↑n.factorial : ℝ)) ∘ fun (n : ℕ) =>\n            ⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ))\n        x)\n  atTop (𝓝 ((1 : ℝ) - (0 : ℝ)))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h3",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Tendsto\n  (fun (x : ℕ) =>\n    (1 : ℝ) -\n      ((fun (x : ℝ) => √x) ∘\n          (fun (n : ℕ) => (2 : ℝ) ^ n / (↑n.factorial : ℝ)) ∘ fun (n : ℕ) =>\n            ⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ))\n        x)\n  atTop (𝓝 ((1 : ℝ) - (0 : ℝ)))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "Tendsto\n  (fun (n : ℕ) =>\n    (1 : ℝ) -\n      √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)) /\n          (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)))\n  atTop (𝓝 (1 : ℝ))",
+              "truncated": false
+            }
+          },
+          "id": "hlow.h3",
+          "kind": "have",
+          "name": "h3",
+          "span": {
+            "end_line": 201,
+            "start_line": 201
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.const_sub",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Tendsto\n  (fun (n : ℕ) =>\n    (1 : ℝ) -\n      √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)) /\n          (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)))\n  atTop (𝓝 (1 : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hlow",
+            "type": {
+              "printed": "reliable",
+              "text": "Tendsto\n  (fun (n : ℕ) =>\n    (1 : ℝ) -\n      √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)) /\n          (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)))\n  atTop (𝓝 (1 : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Tendsto\n  (fun (n : ℕ) =>\n    (↑{G : SimpleGraph (Fin n) |\n              ∀ (s : Finset (Fin n)),\n                G.IsIndepSet (↑s : Set (Fin n)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)}.ncard :\n        ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n  atTop (𝓝 (1 : ℝ))",
+          "truncated": false
+        }
+      },
+      "id": "hlow",
+      "kind": "have",
+      "name": "hlow",
+      "span": {
+        "end_line": 203,
+        "start_line": 195
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+            "name": "Filter.Tendsto",
+            "tags": []
+          },
+          {
+            "doc": "The square root of a real number.",
+            "name": "Real.sqrt",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm in a given base.",
+            "name": "Real.logb",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.factorial n` is the factorial of `n`.",
+            "name": "Nat.factorial",
+            "tags": []
+          },
+          {
+            "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+            "name": "Filter.atTop",
+            "tags": []
+          },
+          {
+            "doc": "A set is called a neighborhood of `x` if it contains an open set around `x`.",
+            "name": "nhds",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Real.sqrt_zero",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "sub_zero",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n : ℕ), (0 : ℝ) < (↑(Nat.card (SimpleGraph (Fin n))) : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcard",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ), (0 : ℝ) < (↑(Nat.card (SimpleGraph (Fin n))) : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Tendsto\n  (fun (n : ℕ) =>\n    (↑{G : SimpleGraph (Fin n) |\n              ∀ (s : Finset (Fin n)),\n                G.IsIndepSet (↑s : Set (Fin n)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)}.ncard :\n        ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin n))) : ℝ))\n  atTop (𝓝 (1 : ℝ))",
+          "truncated": false
+        }
+      },
+      "id": "hcard",
+      "kind": "have",
+      "name": "hcard",
+      "span": {
+        "end_line": 205,
+        "start_line": 204
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.card_pos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) < (↑n : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hn0",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) < (↑n : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) -\n    √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)) /\n        (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)) ≤\n  (↑{G : SimpleGraph (Fin n) |\n            ∀ (s : Finset (Fin n)),\n              G.IsIndepSet (↑s : Set (Fin n)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)}.ncard :\n      ℝ) /\n    (↑(Nat.card (SimpleGraph (Fin n))) : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.hn0",
+          "kind": "have",
+          "name": "hn0",
+          "span": {
+            "end_line": 208,
+            "start_line": 208
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) ≤ Real.logb (2 : ℝ) (↑n : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hlog0",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) ≤ Real.logb (2 : ℝ) (↑n : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) -\n    √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)) /\n        (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)) ≤\n  (↑{G : SimpleGraph (Fin n) |\n            ∀ (s : Finset (Fin n)),\n              G.IsIndepSet (↑s : Set (Fin n)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)}.ncard :\n      ℝ) /\n    (↑(Nat.card (SimpleGraph (Fin n))) : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.hlog0",
+          "kind": "have",
+          "name": "hlog0",
+          "span": {
+            "end_line": 210,
+            "start_line": 209
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The real logarithm in a given base.",
+                "name": "Real.logb",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Real.logb_nonneg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hG",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "G ∈ good",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "G ∈ good ∪ bad",
+                  "truncated": false
+                }
+              },
+              "id": "s3.hcover.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 221,
+                "start_line": 221
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                    "name": "Or.inl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ (x : Finset (Fin n)) (_ : G.IsIndepSet (↑x : Set (Fin n))), (2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ) < (↑x.card : ℝ)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "s",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Finset (Fin n)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hs",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "G.IsIndepSet (↑s : Set (Fin n))",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hlt",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ) < (↑s.card : ℝ)",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "G ∈ bad",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s3.hcover.s2.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 224,
+                    "start_line": 224
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ < s.card",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "this",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)⌋₊ < s.card",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "k ≤ s.card",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s3.hcover.s2.this",
+                  "kind": "have",
+                  "name": "this",
+                  "span": {
+                    "end_line": 226,
+                    "start_line": 226
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The real logarithm in a given base.",
+                        "name": "Real.logb",
+                        "tags": []
+                      },
+                      {
+                        "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                        "name": "Finset.card",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Nat.floor_lt",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if, reversed.",
+                        "name": "Iff.mpr",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hG",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "G ∉ good",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "G ∈ good ∪ bad",
+                  "truncated": false
+                }
+              },
+              "id": "s3.hcover.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 227,
+                "start_line": 222
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Set.mem_ofPred_eq",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Classical.not_forall",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "not_le",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "Set.univ ⊆ good ∪ bad",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hcover",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Set.univ ⊆ good ∪ bad",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.hcover",
+          "kind": "have",
+          "name": "hcover",
+          "span": {
+            "end_line": 227,
+            "start_line": 218
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The universal set on a type `α` is the set containing all elements of `α`.",
+                "name": "Set.univ",
+                "tags": []
+              },
+              {
+                "doc": "A set is a collection of elements of some type `α`.",
+                "name": "Set",
+                "tags": []
+              },
+              {
+                "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+                "name": "SimpleGraph",
+                "tags": []
+              },
+              {
+                "doc": "Natural numbers less than some upper bound.",
+                "name": "Fin",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "Set.univ.ncard ≤ (good ∪ bad).ncard",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Set.univ.ncard ≤ (good ∪ bad).ncard",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "M ≤ good.ncard + bad.ncard",
+                  "truncated": false
+                }
+              },
+              "id": "s3.h1.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 229,
+                "start_line": 229
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Set.ncard_le_ncard",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "M ≤ good.ncard + bad.ncard",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "M ≤ good.ncard + bad.ncard",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h1",
+          "kind": "have",
+          "name": "h1",
+          "span": {
+            "end_line": 231,
+            "start_line": 228
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The cardinality of `s : Set α` .",
+                "name": "Set.ncard",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.ncard_univ",
+                "tags": []
+              },
+              {
+                "doc": "The relation `≤` on a preorder is transitive.",
+                "name": "le_trans",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.ncard_union_le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "bad.ncard * (2 : ℕ) ^ k.choose (2 : ℕ) ≤ n.choose k * M",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "bad.ncard * (2 : ℕ) ^ k.choose (2 : ℕ) ≤ n.choose k * M",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h2",
+          "kind": "have",
+          "name": "h2",
+          "span": {
+            "end_line": 233,
+            "start_line": 233
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The cardinality of `s : Set α` .",
+                "name": "Set.ncard",
+                "tags": []
+              },
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ) < (↑k : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hlt",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ) < (↑k : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑n : ℝ) ^ (2 : ℕ) < (2 : ℝ) ^ k",
+                  "truncated": false
+                }
+              },
+              "id": "s3.h3.hlt",
+              "kind": "have",
+              "name": "hlt",
+              "span": {
+                "end_line": 237,
+                "start_line": 236
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The real logarithm in a given base.",
+                    "name": "Real.logb",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Nat.lt_floor_add_one",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(2 : ℝ) ^ ((2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)) < (2 : ℝ) ^ (↑k : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(2 : ℝ) ^ ((2 : ℝ) * Real.logb (2 : ℝ) (↑n : ℝ)) < (2 : ℝ) ^ (↑k : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑n : ℝ) ^ (2 : ℕ) < (2 : ℝ) ^ k",
+                  "truncated": false
+                }
+              },
+              "id": "s3.h3.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 238,
+                "start_line": 238
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Real.rpow_lt_rpow_of_exponent_lt",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑n : ℝ) ^ (2 : ℕ) < (2 : ℝ) ^ k",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h3",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑n : ℝ) ^ (2 : ℕ) < (2 : ℝ) ^ k",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h3",
+          "kind": "have",
+          "name": "h3",
+          "span": {
+            "end_line": 241,
+            "start_line": 235
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Real.rpow_natCast",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "mul_comm",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Real.rpow_mul",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Real.rpow_logb",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "((↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ)) ^ (2 : ℕ) ≤ (2 : ℝ) ^ k / (↑k.factorial : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h4",
+                "type": {
+                  "printed": "reliable",
+                  "text": "((↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ)) ^ (2 : ℕ) ≤ (2 : ℝ) ^ k / (↑k.factorial : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h4",
+          "kind": "have",
+          "name": "h4",
+          "span": {
+            "end_line": 242,
+            "start_line": 242
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) ≤ (↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "positivity"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hρ0",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) ≤ (↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h_x3c10",
+          "kind": "have",
+          "name": "hρ0",
+          "span": {
+            "end_line": 244,
+            "start_line": 244
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ) ≤ √((2 : ℝ) ^ k / (↑k.factorial : ℝ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h5",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ) ≤ √((2 : ℝ) ^ k / (↑k.factorial : ℝ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h5",
+          "kind": "have",
+          "name": "h5",
+          "span": {
+            "end_line": 246,
+            "start_line": 245
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              },
+              {
+                "doc": "The square root of a real number.",
+                "name": "Real.sqrt",
+                "tags": []
+              },
+              {
+                "doc": "`Nat.factorial n` is the factorial of `n`.",
+                "name": "Nat.factorial",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Real.le_sqrt_of_sq_le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(↑bad.ncard : ℝ) * (2 : ℝ) ^ k.choose (2 : ℕ) ≤ (↑(n.choose k) : ℝ) * (↑M : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑bad.ncard : ℝ) * (2 : ℝ) ^ k.choose (2 : ℕ) ≤ (↑(n.choose k) : ℝ) * (↑M : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑bad.ncard : ℝ) ≤ (↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ) * (↑M : ℝ)",
+                  "truncated": false
+                }
+              },
+              "id": "s3.h6.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 248,
+                "start_line": 248
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The cardinality of `s : Set α` .",
+                    "name": "Set.ncard",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                    "name": "Nat.choose",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑bad.ncard : ℝ) ≤ (↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ) * (↑M : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h6",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑bad.ncard : ℝ) ≤ (↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ) * (↑M : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h6",
+          "kind": "have",
+          "name": "h6",
+          "span": {
+            "end_line": 250,
+            "start_line": 247
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The cardinality of `s : Set α` .",
+                "name": "Set.ncard",
+                "tags": []
+              },
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "div_mul_eq_mul_div",
+                "tags": []
+              },
+              {
+                "doc": "See `le_div_iff₀'` for a version with multiplication on the other side.",
+                "name": "le_div_iff₀",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑M : ℝ) ≤ (↑good.ncard : ℝ) + (↑bad.ncard : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h7",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑M : ℝ) ≤ (↑good.ncard : ℝ) + (↑bad.ncard : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h7",
+          "kind": "have",
+          "name": "h7",
+          "span": {
+            "end_line": 251,
+            "start_line": 251
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The cardinality of `s : Set α` .",
+                "name": "Set.ncard",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) < (↑M : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hMpos",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) < (↑M : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) ≤ (↑good.ncard : ℝ) / (↑M : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.hMpos",
+          "kind": "have",
+          "name": "hMpos",
+          "span": {
+            "end_line": 252,
+            "start_line": 252
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ) * (↑M : ℝ) ≤ √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) * (↑M : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h8",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑(n.choose k) : ℝ) / (2 : ℝ) ^ k.choose (2 : ℕ) * (↑M : ℝ) ≤ √((2 : ℝ) ^ k / (↑k.factorial : ℝ)) * (↑M : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "((1 : ℝ) - √((2 : ℝ) ^ k / (↑k.factorial : ℝ))) * (↑M : ℝ) ≤ (↑good.ncard : ℝ)",
+              "truncated": false
+            }
+          },
+          "id": "s3.h8",
+          "kind": "have",
+          "name": "h8",
+          "span": {
+            "end_line": 256,
+            "start_line": 254
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              },
+              {
+                "doc": "The square root of a real number.",
+                "name": "Real.sqrt",
+                "tags": []
+              },
+              {
+                "doc": "`Nat.factorial n` is the factorial of `n`.",
+                "name": "Nat.factorial",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "mul_le_mul_of_nonneg_right",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_of_lt`.",
+                "name": "LT.lt.le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ᶠ (b : ℕ) in atTop,\n  (1 : ℝ) -\n      √((2 : ℝ) ^ (⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑b : ℝ)⌋₊ + (1 : ℕ)) /\n          (↑(⌊(2 : ℝ) * Real.logb (2 : ℝ) (↑b : ℝ)⌋₊ + (1 : ℕ)).factorial : ℝ)) ≤\n    (↑{G : SimpleGraph (Fin b) |\n              ∀ (s : Finset (Fin b)),\n                G.IsIndepSet (↑s : Set (Fin b)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑b : ℝ)}.ncard :\n        ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin b))) : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 257,
+        "start_line": 207
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Filter.eventually_ge_atTop",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm in a given base.",
+            "name": "Real.logb",
+            "tags": []
+          },
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "An independent set in a graph is a set of vertices that are pairwise not adjacent.",
+            "name": "SimpleGraph.IsIndepSet",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": "See `le_div_iff₀'` for a version with multiplication on the other side.",
+            "name": "le_div_iff₀",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ᶠ (b : ℕ) in atTop,\n  (↑{G : SimpleGraph (Fin b) |\n              ∀ (s : Finset (Fin b)),\n                G.IsIndepSet (↑s : Set (Fin b)) → (↑s.card : ℝ) ≤ (2 : ℝ) * Real.logb (2 : ℝ) (↑b : ℝ)}.ncard :\n        ℝ) /\n      (↑(Nat.card (SimpleGraph (Fin b))) : ℝ) ≤\n    (1 : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 260,
+        "start_line": 258
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "div_le_one",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.ncard_le_card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-753"
+}
