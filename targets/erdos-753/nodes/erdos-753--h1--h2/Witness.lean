@@ -1,0 +1,6 @@
+import Mathlib
+import Defs.ListColouring
+import Defs.ChoiceNumber
+import Defs.CompleteMultipartite
+
+theorem witness : ∃ m r : ℕ, True := ⟨0, 0, trivial⟩
