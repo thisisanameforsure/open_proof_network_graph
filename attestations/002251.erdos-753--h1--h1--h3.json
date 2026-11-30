@@ -1,0 +1,138 @@
+{
+  "artifact_hash": "e505f83871dd2fc34c67004c04044671960204c4b0d4720ee0bdf7dfdf705c58",
+  "automation": {
+    "framework": "Claude Code (Claude Agent SDK)",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": {
+    "assembly": {
+      "artifact_hash": "6aa6cd7cd809e924a8a3b19260f1955cf9c18c960c1b5d5fb302051fc03efcad",
+      "path": "attempts/20261130T172536Z-alon753-up2-partial.lean"
+    },
+    "carried": {
+      "path": "attempts/20261130T172536Z-alon753-up2-partial.3.proof",
+      "sha256": "d2e51206955676f118fbb377fe0b48332cb8e5896c1ef0bdb7a11bd466fcac9a"
+    },
+    "node_id": "erdos-753--h1--h1"
+  },
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "19b46dae73f9464c5af03998e3fd116c96928958fd788dbcd1ac4cb12f734e3f",
+  "graph_commit": "65bde0e56ff7c77c1dd27368fbe57214213333ce",
+  "graph_id": "erdos-753",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "65bde0e56ff7c77c1dd27368fbe57214213333ce",
+  "model_and_tooling": "claude-fable-5-2 Claude Code (Claude Agent SDK)",
+  "network_commit": "0b54e7c6b224775cfffc1eb1bf9b6a8ba6a7d3e4",
+  "node_id": "erdos-753--h1--h1--h3",
+  "precheck_attestation": {
+    "hash": "687ee3d011c99a6d5125f554998ed7454dc5d956b4bb2e25fc87814dfe36dbfe",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "calibration",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-11-30T19:07:23Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQGU2qukK6S7wqg1smDeKSTmnlb7w+Z8rPhF+atKbDGI/WesbZG\nYNLfj3pIXwGtEsL44CBMojyvkMq9VsOLaqGAE=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "e2f1ff04276bcfff334a12883d2b4a567f5a4984da34f7a91377034f4294f6f4",
+  "steps": [
+    {
+      "diagnostic": null,
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "junk-value",
+              "location": "Real.log (↑r * ↑m)",
+              "message": "Real.log of a possibly-negative argument is a junk value (0)"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ m",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ r",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "3 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: junk-value at Real.log (↑r * ↑m): Real.log of a possibly-negative argument is a junk value (0)"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "alon753-up2",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code (Claude Agent SDK)",
+    "model": "claude-fable-5-2"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

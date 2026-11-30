@@ -1,0 +1,7 @@
+import Mathlib
+import Defs.ListColouring
+import Defs.ChoiceNumber
+import Defs.CompleteMultipartite
+
+theorem witness : ∃ m r r' k : ℕ, r ≤ r' ∧ Opn.IsChoosable (Opn.completeMultipartite m r') k :=
+  ⟨0, 0, 0, 0, le_refl 0, fun _ _ => ⟨fun _ => 0, fun v => v.1.elim0, fun v => v.1.elim0⟩⟩
