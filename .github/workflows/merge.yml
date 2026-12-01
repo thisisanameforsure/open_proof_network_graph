@@ -453,14 +453,37 @@ jobs:
               return targets.pop()
 
 
-          def stale_count(walk, lane):
+          def stale_count(walk, lane, spare=lambda path: False):
               """How many of main's commits since a pull request's merge base touched what it is
               gated against. `walk` is their changed paths, one list per commit on main's
               first-parent line, or None when it could not be read; then every commit counts, so
-              an unreadable history updates the branch rather than merging it behind (C7)."""
+              an unreadable history updates the branch rather than merging it behind (C7).
+              F07-T91: `spare` names the paths that reach the lane but cannot change this pull
+              request's verdict (`spared`)."""
               if walk is None:
                   return UNREADABLE
-              return sum(1 for paths in walk if any(gates_on(path, lane) for path in paths))
+              return sum(
+                  1 for paths in walk if any(gates_on(path, lane) and not spare(path) for path in paths)
+              )
+
+
+          # --- F07-T91: a lone proof is gated against its cone, not its whole target ----------------
+
+
+          def proof_node(paths):
+              """F07-T91: the node a pull request proves when its whole diff is one Proof.lean."""
+              return None
+
+
+          def cone_of(graph, node):
+              """F07-T91: the nodes a proof of `node` is gated against, read from the target's
+              rendered graph.json; None when it cannot be read."""
+              return None
+
+
+          def spared(path, lane, cone, known):
+              """F07-T91: whether a change to `path` on main leaves a lone proof's verdict as it was."""
+              return False
 
 
           def main_since(base, head, commit_of, limit=WALK_LIMIT):
