@@ -1,0 +1,715 @@
+{
+  "artifact": {
+    "hash": "d5f3d4603490010dd96433a1796ac6d4bd8d261ba8e7f075845fadb5f2bde86a",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node": "erdos-964--h1--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "m.Coprime p₁",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "c₁",
+                "type": {
+                  "printed": "reliable",
+                  "text": "m.Coprime p₁",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(m * (p₁ * p₂)).divisors.card = m.divisors.card * (4 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "key.c1",
+          "kind": "have",
+          "name": "c₁",
+          "span": {
+            "end_line": 56,
+            "start_line": 55
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`m` and `n` are coprime, or relatively prime, if their `gcd` is 1.",
+                "name": "Nat.Coprime",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.Prime.coprime_iff_not_dvd",
+                "tags": []
+              },
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.Coprime.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "m.Coprime p₂",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "c₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "m.Coprime p₂",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(m * (p₁ * p₂)).divisors.card = m.divisors.card * (4 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "key.c2",
+          "kind": "have",
+          "name": "c₂",
+          "span": {
+            "end_line": 58,
+            "start_line": 57
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`m` and `n` are coprime, or relatively prime, if their `gcd` is 1.",
+                "name": "Nat.Coprime",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.Prime.coprime_iff_not_dvd",
+                "tags": []
+              },
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.Coprime.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "p₁.Coprime p₂",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "c₁₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "p₁.Coprime p₂",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(m * (p₁ * p₂)).divisors.card = m.divisors.card * (4 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "key.c12",
+          "kind": "have",
+          "name": "c₁₂",
+          "span": {
+            "end_line": 59,
+            "start_line": 59
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`m` and `n` are coprime, or relatively prime, if their `gcd` is 1.",
+                "name": "Nat.Coprime",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.coprime_primes",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (m p₁ p₂ : ℕ),\n  (∀ (p : ℕ), Nat.Prime p → p ∣ m → p ≤ C) →\n    Nat.Prime p₁ → Nat.Prime p₂ → p₁ ≠ p₂ → C < p₁ → C < p₂ → (m * (p₁ * p₂)).divisors.card = m.divisors.card * (4 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "key",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m p₁ p₂ : ℕ),\n  (∀ (p : ℕ), Nat.Prime p → p ∣ m → p ≤ C) →\n    Nat.Prime p₁ → Nat.Prime p₂ → p₁ ≠ p₂ → C < p₁ → C < p₂ → (m * (p₁ * p₂)).divisors.card = m.divisors.card * (4 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(((∃ (p₁ : ℕ) (p₂ : ℕ),\n        Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n      ∃ (p₁ : ℕ) (p₂ : ℕ),\n        Nat.Prime p₁ ∧\n          Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n        (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)) ∧\n  (((∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n        (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) / (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)) ∧\n    (((∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n      (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n          (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n        (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ))",
+          "truncated": false
+        }
+      },
+      "id": "key",
+      "kind": "have",
+      "name": "key",
+      "span": {
+        "end_line": 62,
+        "start_line": 51
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.Coprime.card_divisors_mul",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.Coprime.mul_right",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.Prime.divisors",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of the reverse direction of `Finset.card_pair_eq_two_iff`.",
+            "name": "Finset.card_pair",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.Prime.ne_one",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Ne.symm",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (N D m m' p₁ p₂ q₁ q₂ : ℕ),\n  (∀ (p : ℕ), Nat.Prime p → p ∣ m → p ≤ C) →\n    (∀ (p : ℕ), Nat.Prime p → p ∣ m' → p ≤ C) →\n      Nat.Prime p₁ →\n        Nat.Prime p₂ →\n          p₁ ≠ p₂ →\n            C < p₁ →\n              C < p₂ →\n                Nat.Prime q₁ →\n                  Nat.Prime q₂ →\n                    q₁ ≠ q₂ →\n                      C < q₁ →\n                        C < q₂ →\n                          N = m * (p₁ * p₂) →\n                            D = m' * (q₁ * q₂) →\n                              (↑N.divisors.card : ℚ) / (↑D.divisors.card : ℚ) =\n                                (↑m.divisors.card : ℚ) / (↑m'.divisors.card : ℚ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "ratio",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (N D m m' p₁ p₂ q₁ q₂ : ℕ),\n  (∀ (p : ℕ), Nat.Prime p → p ∣ m → p ≤ C) →\n    (∀ (p : ℕ), Nat.Prime p → p ∣ m' → p ≤ C) →\n      Nat.Prime p₁ →\n        Nat.Prime p₂ →\n          p₁ ≠ p₂ →\n            C < p₁ →\n              C < p₂ →\n                Nat.Prime q₁ →\n                  Nat.Prime q₂ →\n                    q₁ ≠ q₂ →\n                      C < q₁ →\n                        C < q₂ →\n                          N = m * (p₁ * p₂) →\n                            D = m' * (q₁ * q₂) →\n                              (↑N.divisors.card : ℚ) / (↑D.divisors.card : ℚ) =\n                                (↑m.divisors.card : ℚ) / (↑m'.divisors.card : ℚ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(((∃ (p₁ : ℕ) (p₂ : ℕ),\n        Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n      ∃ (p₁ : ℕ) (p₂ : ℕ),\n        Nat.Prime p₁ ∧\n          Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n        (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)) ∧\n  (((∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n        (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) / (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)) ∧\n    (((∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n      (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n          (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n        (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ))",
+          "truncated": false
+        }
+      },
+      "id": "ratio",
+      "kind": "have",
+      "name": "ratio",
+      "span": {
+        "end_line": 74,
+        "start_line": 64
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "mul_div_mul_right",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (m : ℕ),\n  m ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ →\n    ∀ (p : ℕ), Nat.Prime p → p ∣ m → p ≤ C",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "sub",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m : ℕ),\n  m ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ →\n    ∀ (p : ℕ), Nat.Prime p → p ∣ m → p ≤ C",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(((∃ (p₁ : ℕ) (p₂ : ℕ),\n        Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n      ∃ (p₁ : ℕ) (p₂ : ℕ),\n        Nat.Prime p₁ ∧\n          Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n        (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)) ∧\n  (((∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n        (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) / (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)) ∧\n    (((∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n      (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n          (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n        (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ))",
+          "truncated": false
+        }
+      },
+      "id": "sub",
+      "kind": "have",
+      "name": "sub",
+      "span": {
+        "end_line": 78,
+        "start_line": 77
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `dvd_trans`.",
+            "name": "Dvd.dvd.trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ) = ((2 : ℕ) * b + (1 : ℕ)) * r₁ * (p₁ * p₂)",
+              "truncated": false
+            }
+          },
+          "id": "s4.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 88,
+            "start_line": 87
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_assoc",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) = (2 : ℕ) * b * r₂ * (q₁ * q₂)",
+              "truncated": false
+            }
+          },
+          "id": "s4.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 90,
+            "start_line": 89
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_assoc",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "((∃ (p₁ : ℕ) (p₂ : ℕ),\n      Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n    ∃ (p₁ : ℕ) (p₂ : ℕ),\n      Nat.Prime p₁ ∧\n        Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n  (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n      (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n    (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 90,
+        "start_line": 80
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ) = ((2 : ℕ) * b + (2 : ℕ)) * r₂ * (p₁ * p₂)",
+              "truncated": false
+            }
+          },
+          "id": "s5.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 98,
+            "start_line": 98
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_assoc",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) = ((2 : ℕ) * b + (1 : ℕ)) * r₃ * (q₁ * q₂)",
+              "truncated": false
+            }
+          },
+          "id": "s5.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 99,
+            "start_line": 99
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_assoc",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "((∃ (p₁ : ℕ) (p₂ : ℕ),\n      Nat.Prime p₁ ∧\n        Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) ∧\n    ∃ (p₁ : ℕ) (p₂ : ℕ),\n      Nat.Prime p₁ ∧\n        Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n  (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n    (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) / (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)",
+          "truncated": false
+        }
+      },
+      "id": "s5",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 99,
+        "start_line": 91
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ) = (b + (1 : ℕ)) * r₁ * (p₁ * p₂)",
+              "truncated": false
+            }
+          },
+          "id": "s6.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 107,
+            "start_line": 107
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_assoc",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) = b * r₃ * (q₁ * q₂)",
+              "truncated": false
+            }
+          },
+          "id": "s6.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 108,
+            "start_line": 108
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_assoc",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "((∃ (p₁ : ℕ) (p₂ : ℕ),\n      Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n    ∃ (p₁ : ℕ) (p₂ : ℕ),\n      Nat.Prime p₁ ∧\n        Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n  (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n      (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n    (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 108,
+        "start_line": 100
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-964"
+}
