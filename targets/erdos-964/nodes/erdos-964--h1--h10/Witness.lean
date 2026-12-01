@@ -1,0 +1,3 @@
+import Mathlib
+
+theorem witness : ∃ (q : ℚ), (0 : ℚ) < q := ⟨1, one_pos⟩

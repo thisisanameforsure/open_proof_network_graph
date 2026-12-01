@@ -1,0 +1,6 @@
+import Mathlib
+
+theorem witness : ∃ (N : List (ℕ × ℕ)) (D : List (ℕ × ℕ)),
+  (∀ z ∈ N, (0 : ℕ) < z.1 ∧ (0 : ℕ) < z.2) ∧ ∀ z ∈ D, (0 : ℕ) < z.1 ∧ (0 : ℕ) < z.2 :=
+  -- both lists empty (the value 1)
+  ⟨[], [], by simp, by simp⟩
