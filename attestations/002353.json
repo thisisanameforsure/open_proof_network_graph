@@ -1,0 +1,150 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code (Claude Agent SDK)",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "79e4265e485eabfe3215fa61322bb0cb397db2f09c83cb14455ac51b6f2ddd7c",
+  "graph_commit": "296e392b12a37e7269b16037ed5cc2a91f17e29c",
+  "graph_id": "erdos-964",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "296e392b12a37e7269b16037ed5cc2a91f17e29c",
+  "model_and_tooling": "claude-fable-5-2 Claude Code",
+  "network_commit": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node_id": "erdos-964--h1--h8",
+  "precheck_attestation": {
+    "hash": "843afd1d6ed16b6677bf889f6645327738800d48f63c4ec7cee11902d7607439",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "calibration",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-01T21:52:37Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQLykyPX7+yYdcRU9NaS86b6lKfCFi/0uocylvh+pUo3NJhmRSi\nv9usK11S93igKn9pqzoe6snFHL2ZYhqTYqUQo=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "780fe554a36251672463165884b3b0be82060f8f5efd6eacc481b5d386df4e63",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261201T213916Z-eberhard964-struct-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261201T213916Z-eberhard964-struct-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-reduction",
+        "details": {
+          "holes": [
+            "hP"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: erdos_964__h1__h8 declares ∀ (N D : List (ℕ × ℕ)),\n  (∀ z ∈ N, 0 < z.1 ∧ 0 < z.2) →\n    (∀ z ∈ D, 0 < z.1 ∧ 0 < z.2) →\n      {n |\n          0 < n ∧\n            ↑(n + 1).divisors.card / ↑n.divisors.card =\n              (List.map (fun z => (↑z.1 + 1) * (↑z.2 + 1) / (↑z.1 + ↑z.2 + 1)) N).prod /\n                (List.map (fun z => (↑z.1 + 1) * (↑z.2 + 1) / (↑z.1 + ↑z.2 + 1)) D).prod}.Infinite; 1 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "(List.map (fun z => (↑z.1 + 1) * (↑z.2 + 1) / (↑z.1 + ↑z.2 + 1)) N).prod /\n  (List.map (fun z => (↑z.1 + 1) * (↑z.2 + 1) / (↑z.1 + ↑z.2 + 1)) D).prod",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "(↑z.1 + 1) * (↑z.2 + 1) / (↑z.1 + ↑z.2 + 1)",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "↑(n + 1).divisors.card / ↑n.divisors.card",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "3 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at (List.map (fun z => (↑z.1 + 1) * (↑z.2 + 1) / (↑z.1 + ↑z.2 + 1)) N).prod /\n  (List.map (fun z => (↑z.1 + 1) * (↑z.2 + 1) / (↑z.1 + ↑z.2 + 1)) D).prod: division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "eberhard964-struct",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code",
+    "model": "claude-fable-5-2"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
