@@ -9,7 +9,8 @@
 # the sandbox gate, and step 9 where the pinned gate asks it (a proof that settles a root waits for
 # its reviewer exactly as before) — and, the ruleset being strict, a branch that is up to date.
 # It decides nothing about mathematics and reads nothing a contributor wrote: no checkout, no gate
-# code, no pull request content — only the host's own facts about a pull request.
+# code, no pull request content — only the host's own facts about a pull request, and (F07-T91) one
+# product the post-merge job renders, a target's graph.json at main's head.
 #
 # Said plainly, because the first draft of this comment claimed more: the token is the owner's,
 # the ruleset lets the repository's admin role bypass it (that is how a 27-target re-pin is pushed),
@@ -66,6 +67,20 @@
 # 20 to 50 minutes behind proofs being updated and re-gated on its target; in the replay of that
 # afternoon (F07-T82's evidence) the wait goes from a median of ten minutes to ten seconds. A pull
 # request in no lane still waits until it is first and closes every sub-lane.
+#
+# A lone proof is gated against its cone, not its whole target (F07-T91). Of the 65 times a merged
+# proof or proposal was updated and gated again in the 400 merges to 2026-11-30, 63 were for a merge
+# on a node it neither is nor rests on: on erdos-849 the holes --h4 to --h20 of one parent were each
+# gated two or three times because a sibling had merged. A pull request whose whole diff is one
+# node's Proof.lean reads, outside that node, only what it rests on and step 9's and shelving's
+# records, and a change elsewhere can only loosen those (a root proved, a node un-shelved); and a
+# proof can never give an unproved node a new ancestor, since no proof may rest on an unproved node.
+# So such a pull request is spared a commit whose every path is a node's own file, for a node outside
+# its cone (what it rests on and what rests on it, both ways and transitively) in the target's last
+# rendered graph.json, or a new hole whose parent is spared. A shelving record, a new node that is
+# not a hole, a target-level file and a shared input still count, as does everything for a partial,
+# an alternate, a witness or a proposal, which read every node's statement. A graph that cannot be
+# read spares nothing. The post-merge re-check on the merge commit stays the guard on the record.
 #
 # A lane holds (F07-T31). A pull request that is up to date and whose gate is running is next in
 # its sub-lane, and nothing in that sub-lane is merged past it: its target may not move under a gate
@@ -453,14 +468,122 @@ jobs:
               return targets.pop()
 
 
-          def stale_count(walk, lane):
+          def stale_count(walk, lane, spare=lambda path: False):
               """How many of main's commits since a pull request's merge base touched what it is
               gated against. `walk` is their changed paths, one list per commit on main's
               first-parent line, or None when it could not be read; then every commit counts, so
-              an unreadable history updates the branch rather than merging it behind (C7)."""
+              an unreadable history updates the branch rather than merging it behind (C7).
+              F07-T91: `spare` names the paths that reach the lane but cannot change this pull
+              request's verdict (`spared`)."""
               if walk is None:
                   return UNREADABLE
-              return sum(1 for paths in walk if any(gates_on(path, lane) for path in paths))
+              return sum(
+                  1 for paths in walk if any(gates_on(path, lane) and not spare(path) for path in paths)
+              )
+
+
+          # --- F07-T91: a lone proof is gated against its cone, not its whole target ----------------
+
+
+          #: F07-T91: a hole's id is its parent's and `--h<k>` (F07-T21); a revision's is `-v<n>` (D-8).
+          HOLE_ID_RE = re.compile(r"^(?P<parent>[a-z0-9][a-z0-9-]*)--h[0-9]+$")
+
+
+          def proof_node(paths):
+              """F07-T91: (target, node) when a pull request's whole diff is one node's Proof.lean,
+              else None. Only that shape is spared: a partial, an alternate, a witness and a
+              proposal read every node's statement and META (sibling and ancestor probes, hole
+              numbering, the declaration clash), so they keep the target-wide rule."""
+              if len(paths) != 1:
+                  return None
+              parts = paths[0].split("/")
+              if len(parts) != 5 or parts[0] != "targets" or parts[2] != "nodes" or parts[4] != "Proof.lean":
+                  return None
+              if not ID_RE.match(parts[1]) or not ID_RE.match(parts[3]):
+                  return None
+              return parts[1], parts[3]
+
+
+          def _edges(entry):
+              """What a node rests on, as graph/v16 publishes it: effective deps, lemma edges, use
+              lines, what its merged proofs used, its closure's inputs, its decompositions' holes.
+              Raises on any other shape, which `cone_of` reads as an unreadable graph."""
+              out = set(entry["deps"] or [])
+              out |= {lemma["node"] for lemma in entry.get("lemmas") or []}
+              out |= set(entry.get("uses") or [])
+              for proof in entry.get("proofs") or []:
+                  out |= set(proof.get("used") or [])
+              out |= set((entry.get("closure") or {}).get("inputs") or [])
+              for decomposition in entry.get("decompositions") or []:
+                  out |= {hole["node"] for hole in decomposition.get("holes") or [] if hole.get("node")}
+              if not all(isinstance(x, str) for x in out):
+                  raise TypeError("a node id that is not a string")
+              return out
+
+
+          def cone_of(graph, node):
+              """F07-T91: `node`, what it rests on and what rests on it, transitively, in the
+              target's rendered graph.json; None when the graph cannot be read or has not seen
+              `node`. Both ways: a dependency's proof, revision or META changes what the proof is
+              built against; an ancestor's records are where shelving and use-ancestor look."""
+              try:
+                  rests = {entry["node_id"]: _edges(entry) for entry in graph["nodes"]}
+              except (KeyError, TypeError, AttributeError):
+                  return None
+              if node not in rests:
+                  return None
+              under = {}
+              for parent, children in rests.items():
+                  for child in children:
+                      under.setdefault(child, set()).add(parent)
+              cone = {node}
+              for graph_edges in (rests, under):
+                  todo, seen = [node], {node}
+                  while todo:
+                      for nxt in graph_edges.get(todo.pop(), ()):
+                          if nxt not in seen:
+                              seen.add(nxt)
+                              todo.append(nxt)
+                  cone |= seen
+              return cone
+
+
+          def spared(path, lane, cone, known):
+              """F07-T91: whether a change to `path` on main leaves a lone proof's green verdict as it
+              was. Only a node's own files can be spared, and only when the node is outside the
+              proof's `cone` and the graph has seen it (`known`), or is a new hole whose parent is
+              spared (what the post-merge job writes for a partial elsewhere). A proof cannot give
+              an unproved node a new ancestor (dep-unproved, use-unproved), so only structure can,
+              and structure inside the cone counts. Never spared: a shelving record anywhere (it can
+              shelve the node), a new node that is not a hole (a proposal or a revision, which can
+              re-route an effective dependency), and every file that is not a node's (target.yaml,
+              review/, defs/, gate-spec.json, status/), which step 9 or every build reads."""
+              parts = path.split("/")
+              if len(parts) < 5 or parts[:3] != ["targets", lane, "nodes"] or parts[4] == "shelving":
+                  return False
+              node = parts[3]
+              while node not in known:
+                  hole = HOLE_ID_RE.match(node)
+                  if not hole:
+                      return False
+                  node = hole["parent"]
+              return node not in cone
+
+
+          def spare_for(files, graph_of):
+              """F07-T91: the `spare` for `stale_count`, for a pull request whose changed paths are
+              `files`; `graph_of(target)` reads that target's graph.json, or None. Nothing is
+              spared, and nothing is read, unless the pull request is a lone proof (C7)."""
+              located = proof_node(files or [])
+              if located is None:
+                  return lambda path: False
+              target, node = located
+              graph = graph_of(target)
+              cone = cone_of(graph, node) if graph is not None else None
+              if cone is None:
+                  return lambda path: False
+              known = {entry["node_id"] for entry in graph["nodes"]}
+              return lambda path: spared(path, target, cone, known)
 
 
           def main_since(base, head, commit_of, limit=WALK_LIMIT):
@@ -635,6 +758,16 @@ jobs:
               return json.loads(out.stdout)
 
 
+          def raw(path):
+              """F07-T91: a file's bytes as JSON. The contents route's default answer stops at 1 MB
+              and a graph.json passes that; the raw media type does not."""
+              out = subprocess.run(
+                  ["gh", "api", "-H", "Accept: application/vnd.github.raw+json", path],
+                  check=True, capture_output=True, text=True,
+              )
+              return json.loads(out.stdout)
+
+
           def open_pulls(repo, read=None):
               """F07-T62: every open pull request on main, a hundred to a page, oldest first. One page
               was read before, and the host lists newest first, so with a hundred and one open the
@@ -729,10 +862,24 @@ jobs:
                               walks[sha] = main_since(compare["merge_base_commit"]["sha"], main, commit_of)
                       return walks[sha]
 
+                  graphs = {}  # F07-T91: one read of a target's graph.json per decision
+
+                  def graph_of(target):
+                      # F07-T91: the one file the actor reads, a product the post-merge job renders,
+                      # at main's head; a failed read or a bad document spares nothing (C7)
+                      if target not in graphs:
+                          try:
+                              graphs[target] = raw(f"repos/{repo}/contents/targets/{target}/graph.json?ref={main}")
+                          except (subprocess.CalledProcessError, ValueError):
+                              graphs[target] = None
+                      return graphs[target]
+
                   def behind_of(sha):
                       if sha not in stale:
                           walk = walk_of(sha)
-                          stale[sha] = 0 if walk == [] else stale_count(walk, lane_of(number_of[sha]))
+                          number = number_of[sha]
+                          spare = spare_for(files_of(number), graph_of)  # F07-T91
+                          stale[sha] = 0 if walk == [] else stale_count(walk, lane_of(number), spare)
                       return stale[sha]
 
                   def words_moved(number):
