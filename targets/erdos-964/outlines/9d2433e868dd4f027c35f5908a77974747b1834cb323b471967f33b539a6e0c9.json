@@ -1,0 +1,744 @@
+{
+  "artifact": {
+    "hash": "9d2433e868dd4f027c35f5908a77974747b1834cb323b471967f33b539a6e0c9",
+    "kind": "partial",
+    "path": "attempts/20261201T213916Z-eberhard964-struct-partial.lean"
+  },
+  "gate": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node": "erdos-964--h1--h8",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": "erdos-964--h1--h7",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (k l : ℕ) (x y : Fin k → ℕ) (u v : Fin l → ℕ),\n  (∀ (i : Fin k), (0 : ℕ) < x i ∧ (0 : ℕ) < y i) →\n    (∀ (j : Fin l), (0 : ℕ) < u j ∧ (0 : ℕ) < v j) →\n      {n : ℕ |\n          (0 : ℕ) < n ∧\n            (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n              ((4 / 3 : ℚ) *\n                  ∏ i : Fin k,\n                    ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n                ∏ j : Fin l,\n                  ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) /\n                    (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hP",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (k l : ℕ) (x y : Fin k → ℕ) (u v : Fin l → ℕ),\n  (∀ (i : Fin k), (0 : ℕ) < x i ∧ (0 : ℕ) < y i) →\n    (∀ (j : Fin l), (0 : ℕ) < u j ∧ (0 : ℕ) < v j) →\n      {n : ℕ |\n          (0 : ℕ) < n ∧\n            (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n              ((4 / 3 : ℚ) *\n                  ∏ i : Fin k,\n                    ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n                ∏ j : Fin l,\n                  ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) /\n                    (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (N D : List (ℕ × ℕ)),\n  (∀ z ∈ N, (0 : ℕ) < z.1 ∧ (0 : ℕ) < z.2) →\n    (∀ z ∈ D, (0 : ℕ) < z.1 ∧ (0 : ℕ) < z.2) →\n      {n : ℕ |\n          (0 : ℕ) < n ∧\n            (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n              (List.map\n                    (fun (z : ℕ × ℕ) =>\n                      ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n                    N).prod /\n                (List.map\n                    (fun (z : ℕ × ℕ) =>\n                      ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n                    D).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hP",
+      "kind": "hole",
+      "name": "hP",
+      "span": {
+        "end_line": 34,
+        "start_line": 28
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "A set is infinite if it is not finite.",
+            "name": "Set.Infinite",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (D : List (ℕ × ℕ)), D = ((1 : ℕ), (1 : ℕ)) :: D0",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "D",
+            "type": {
+              "printed": "reliable",
+              "text": "List (ℕ × ℕ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hDdef",
+            "type": {
+              "printed": "reliable",
+              "text": "D = ((1 : ℕ), (1 : ℕ)) :: D0",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 38,
+        "start_line": 38
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Linked lists: ordered lists, in which each element has a reference to the next element.",
+            "name": "List",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < ((1 : ℕ), (1 : ℕ)).1 ∧ (0 : ℕ) < ((1 : ℕ), (1 : ℕ)).2",
+              "truncated": false
+            }
+          },
+          "id": "hD.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 43,
+            "start_line": 43
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `zero_lt_one`.",
+                "name": "one_pos",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hz",
+                "type": {
+                  "printed": "reliable",
+                  "text": "z ∈ D0",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < z.1 ∧ (0 : ℕ) < z.2",
+              "truncated": false
+            }
+          },
+          "id": "hD.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 44,
+            "start_line": 44
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ z ∈ D, (0 : ℕ) < z.1 ∧ (0 : ℕ) < z.2",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hD",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ z ∈ D, (0 : ℕ) < z.1 ∧ (0 : ℕ) < z.2",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hD",
+      "kind": "have",
+      "name": "hD",
+      "span": {
+        "end_line": 44,
+        "start_line": 39
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "List.mem_cons",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin N.length,\n              ((↑(N.get i).1 : ℚ) + (1 : ℚ)) * ((↑(N.get i).2 : ℚ) + (1 : ℚ)) /\n                ((↑(N.get i).1 : ℚ) + (↑(N.get i).2 : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin D.length,\n            ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n              (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ)))}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin N.length,\n              ((↑(N.get i).1 : ℚ) + (1 : ℚ)) * ((↑(N.get i).2 : ℚ) + (1 : ℚ)) /\n                ((↑(N.get i).1 : ℚ) + (↑(N.get i).2 : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin D.length,\n            ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n              (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ)))}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "h",
+      "kind": "have",
+      "name": "h",
+      "span": {
+        "end_line": 47,
+        "start_line": 45
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The length of a list.",
+            "name": "List.length",
+            "tags": []
+          },
+          {
+            "doc": "Returns the element at the provided index, counting from `0`.",
+            "name": "List.get",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "List.get_mem",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (L : List (ℕ × ℕ)) (g : ℕ × ℕ → ℚ), ∏ i : Fin L.length, g (L.get i) = (List.map g L).prod",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "aux",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (L : List (ℕ × ℕ)) (g : ℕ × ℕ → ℚ), ∏ i : Fin L.length, g (L.get i) = (List.map g L).prod",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "aux",
+      "kind": "have",
+      "name": "aux",
+      "span": {
+        "end_line": 53,
+        "start_line": 49
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Linked lists: ordered lists, in which each element has a reference to the next element.",
+            "name": "List",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "The length of a list.",
+            "name": "List.length",
+            "tags": []
+          },
+          {
+            "doc": "Returns the element at the provided index, counting from `0`.",
+            "name": "List.get",
+            "tags": []
+          },
+          {
+            "doc": "Applies a function to each element of the list, returning the resulting list of values.",
+            "name": "List.map",
+            "tags": []
+          },
+          {
+            "doc": "Computes the product of the elements of a list.",
+            "name": "List.prod",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "List.prod_ofFn",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "List.map_ofFn",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "List.ofFn_get",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∏ i : Fin N.length,\n    ((↑(N.get i).1 : ℚ) + (1 : ℚ)) * ((↑(N.get i).2 : ℚ) + (1 : ℚ)) /\n      ((↑(N.get i).1 : ℚ) + (↑(N.get i).2 : ℚ) + (1 : ℚ)) =\n  (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n      N).prod",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "e1",
+            "type": {
+              "printed": "reliable",
+              "text": "∏ i : Fin N.length,\n    ((↑(N.get i).1 : ℚ) + (1 : ℚ)) * ((↑(N.get i).2 : ℚ) + (1 : ℚ)) /\n      ((↑(N.get i).1 : ℚ) + (↑(N.get i).2 : ℚ) + (1 : ℚ)) =\n  (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n      N).prod",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "e1",
+      "kind": "have",
+      "name": "e1",
+      "span": {
+        "end_line": 57,
+        "start_line": 54
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "The length of a list.",
+            "name": "List.length",
+            "tags": []
+          },
+          {
+            "doc": "Returns the element at the provided index, counting from `0`.",
+            "name": "List.get",
+            "tags": []
+          },
+          {
+            "doc": "Applies a function to each element of the list, returning the resulting list of values.",
+            "name": "List.map",
+            "tags": []
+          },
+          {
+            "doc": "Computes the product of the elements of a list.",
+            "name": "List.prod",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (j : Fin D.length),\n  ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n      (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ))) =\n    ((fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        (D.get j))⁻¹",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (j : Fin D.length),\n  ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n      (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ))) =\n    ((fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        (D.get j))⁻¹",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∏ j : Fin D.length,\n    ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n      (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ))) =\n  (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        D).prod⁻¹",
+              "truncated": false
+            }
+          },
+          "id": "e2.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 65,
+            "start_line": 62
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Natural numbers less than some upper bound.",
+                "name": "Fin",
+                "tags": []
+              },
+              {
+                "doc": "The length of a list.",
+                "name": "List.length",
+                "tags": []
+              },
+              {
+                "doc": "Returns the element at the provided index, counting from `0`.",
+                "name": "List.get",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "inv_div",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∏ j : Fin D.length,\n    ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n      (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ))) =\n  (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        D).prod⁻¹",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "e2",
+            "type": {
+              "printed": "reliable",
+              "text": "∏ j : Fin D.length,\n    ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n      (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ))) =\n  (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        D).prod⁻¹",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "e2",
+      "kind": "have",
+      "name": "e2",
+      "span": {
+        "end_line": 67,
+        "start_line": 58
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "The length of a list.",
+            "name": "List.length",
+            "tags": []
+          },
+          {
+            "doc": "Returns the element at the provided index, counting from `0`.",
+            "name": "List.get",
+            "tags": []
+          },
+          {
+            "doc": "Applies a function to each element of the list, returning the resulting list of values.",
+            "name": "List.map",
+            "tags": []
+          },
+          {
+            "doc": "Computes the product of the elements of a list.",
+            "name": "List.prod",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.prod_congr",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.prod_inv_distrib",
+            "tags": []
+          },
+          {
+            "doc": "Congruence in the function argument: if `a₁ = a₂` then `f a₁ = f a₂` for any (nondependent) function `f`.",
+            "name": "congrArg",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "((4 / 3 : ℚ) *\n      ∏ i : Fin N.length,\n        ((↑(N.get i).1 : ℚ) + (1 : ℚ)) * ((↑(N.get i).2 : ℚ) + (1 : ℚ)) /\n          ((↑(N.get i).1 : ℚ) + (↑(N.get i).2 : ℚ) + (1 : ℚ))) *\n    ∏ j : Fin D.length,\n      ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n        (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ))) =\n  (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        N).prod /\n    (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        D0).prod",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "key",
+            "type": {
+              "printed": "reliable",
+              "text": "((4 / 3 : ℚ) *\n      ∏ i : Fin N.length,\n        ((↑(N.get i).1 : ℚ) + (1 : ℚ)) * ((↑(N.get i).2 : ℚ) + (1 : ℚ)) /\n          ((↑(N.get i).1 : ℚ) + (↑(N.get i).2 : ℚ) + (1 : ℚ))) *\n    ∏ j : Fin D.length,\n      ((↑(D.get j).1 : ℚ) + (↑(D.get j).2 : ℚ) + (1 : ℚ)) /\n        (((↑(D.get j).1 : ℚ) + (1 : ℚ)) * ((↑(D.get j).2 : ℚ) + (1 : ℚ))) =\n  (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        N).prod /\n    (List.map (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n        D0).prod",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "key",
+      "kind": "have",
+      "name": "key",
+      "span": {
+        "end_line": 77,
+        "start_line": 68
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "The length of a list.",
+            "name": "List.length",
+            "tags": []
+          },
+          {
+            "doc": "Returns the element at the provided index, counting from `0`.",
+            "name": "List.get",
+            "tags": []
+          },
+          {
+            "doc": "Applies a function to each element of the list, returning the resulting list of values.",
+            "name": "List.map",
+            "tags": []
+          },
+          {
+            "doc": "Computes the product of the elements of a list.",
+            "name": "List.prod",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "List.map_cons",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "List.prod_cons",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              N).prod /\n          (List.map\n              (fun (z : ℕ × ℕ) => ((↑z.1 : ℚ) + (1 : ℚ)) * ((↑z.2 : ℚ) + (1 : ℚ)) / ((↑z.1 : ℚ) + (↑z.2 : ℚ) + (1 : ℚ)))\n              D0).prod}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 79,
+        "start_line": 78
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-964"
+}
