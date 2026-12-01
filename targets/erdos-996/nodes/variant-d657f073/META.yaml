@@ -1,0 +1,34 @@
+schema: meta/v2
+id: variant-d657f073
+status: ready
+deps: []
+statement-hash: 7e508c857cfe8a856b9f43d4fca423db9fb22ea769712683ea1a2e38ee514050
+origin: variant
+provenance:
+  author: math-volunteer-bc355864
+  model: null
+  source: null
+  date: '2026-12-01'
+tutorial: false
+acknowledged_hazards:
+- checker: div-zero
+  justification: The averages are evaluated at natural times N tending to infinity.
+    Removing N=0 does not affect any frequent-event assertion.
+  location: (∑ k ∈ Finset.range N, ↑↑f (n k • x)) / ↑N
+- checker: div-zero
+  justification: The unchanged Fourier-tail condition is a Big-O assertion at infinity.
+    For sufficiently large k the triple logarithm and its real power are strictly
+    positive.
+  location: 1 / Real.log (Real.log (Real.log ↑k)) ^ C
+- checker: junk-value
+  justification: The iterated logarithms occur only in a Big-O estimate at infinity.
+    Their arguments are positive for all sufficiently large k.
+  location: Real.log (Real.log (Real.log ↑k))
+- checker: junk-value
+  justification: The iterated logarithms occur only in a Big-O estimate at infinity.
+    Their arguments are positive for all sufficiently large k.
+  location: Real.log (Real.log ↑k)
+- checker: off-by-one-range
+  justification: The sequence starts with a positive natural number. The inclusive
+    boundary allows its first term to equal one, as required by the doubling construction.
+  location: 1 ≤ n 0
