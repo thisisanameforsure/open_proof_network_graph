@@ -1,0 +1,1462 @@
+{
+  "artifact": {
+    "hash": "bcb8f9b4e5f36eded18fa53ae2edf7f10f13c4ee17764a8e9d666c08bb61836b",
+    "kind": "partial",
+    "path": "attempts/20261201T214631Z-eberhard964-product-partial.lean"
+  },
+  "gate": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node": "erdos-964--h1--h7",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": "erdos-964--h1--h5",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (b r₁ r₂ r₃ : ℕ),\n  (0 : ℕ) < b →\n    Odd r₁ →\n      Odd r₂ →\n        Odd r₃ →\n          r₁.Coprime r₂ →\n            r₁.Coprime r₃ →\n              r₂.Coprime r₃ →\n                r₁.Coprime ((2 : ℕ) * b) →\n                  r₂.Coprime ((2 : ℕ) * b + (1 : ℕ)) →\n                    r₃.Coprime ((2 : ℕ) * b + (2 : ℕ)) →\n                      {n : ℕ |\n                          (0 : ℕ) < n ∧\n                            (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) *\n                                    (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n                                  (↑(b * r₃).divisors.card : ℚ) /\n                                ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) *\n                                    (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n                                  (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ))}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hE",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (b r₁ r₂ r₃ : ℕ),\n  (0 : ℕ) < b →\n    Odd r₁ →\n      Odd r₂ →\n        Odd r₃ →\n          r₁.Coprime r₂ →\n            r₁.Coprime r₃ →\n              r₂.Coprime r₃ →\n                r₁.Coprime ((2 : ℕ) * b) →\n                  r₂.Coprime ((2 : ℕ) * b + (1 : ℕ)) →\n                    r₃.Coprime ((2 : ℕ) * b + (2 : ℕ)) →\n                      {n : ℕ |\n                          (0 : ℕ) < n ∧\n                            (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) *\n                                    (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n                                  (↑(b * r₃).divisors.card : ℚ) /\n                                ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) *\n                                    (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n                                  (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ))}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (k l : ℕ) (x y : Fin k → ℕ) (u v : Fin l → ℕ),\n  (∀ (i : Fin k), (0 : ℕ) < x i ∧ (0 : ℕ) < y i) →\n    (∀ (j : Fin l), (0 : ℕ) < u j ∧ (0 : ℕ) < v j) →\n      {n : ℕ |\n          (0 : ℕ) < n ∧\n            (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n              ((4 / 3 : ℚ) *\n                  ∏ i : Fin k,\n                    ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n                ∏ j : Fin l,\n                  ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) /\n                    (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hE",
+      "kind": "hole",
+      "name": "hE",
+      "span": {
+        "end_line": 33,
+        "start_line": 25
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "An element `a` of a semiring is odd if there exists `k` such `a = 2*k + 1`.",
+            "name": "Odd",
+            "tags": []
+          },
+          {
+            "doc": "`m` and `n` are coprime, or relatively prime, if their `gcd` is 1.",
+            "name": "Nat.Coprime",
+            "tags": []
+          },
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "A set is infinite if it is not finite.",
+            "name": "Set.Infinite",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": "erdos-964--h1--h6",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (k l : ℕ) (P : Fin k → ℕ) (Q : Fin l → ℕ) (x y : Fin k → ℕ) (u v : Fin l → ℕ),\n  (∀ (i : Fin k), Nat.Prime (P i) ∧ P i ≠ (2 : ℕ)) →\n    (∀ (j : Fin l), Nat.Prime (Q j) ∧ Q j ≠ (2 : ℕ)) →\n      Function.Injective P →\n        Function.Injective Q →\n          (∀ (i : Fin k) (j : Fin l), P i ≠ Q j) →\n            (∀ (i : Fin k), (0 : ℕ) < x i ∧ (0 : ℕ) < y i) →\n              (∀ (j : Fin l), (0 : ℕ) < u j ∧ (0 : ℕ) < v j) →\n                ∀ (b r₂ r₃ : ℕ),\n                  b = (2 : ℕ) * ((∏ i : Fin k, P i ^ x i) * ∏ j : Fin l, Q j ^ u j) →\n                    r₂ = ∏ i : Fin k, P i ^ y i →\n                      r₃ = ∏ j : Fin l, Q j ^ v j →\n                        (Odd r₂ ∧\n                            Odd r₃ ∧\n                              r₂.Coprime r₃ ∧ r₂.Coprime ((2 : ℕ) * b + (1 : ℕ)) ∧ r₃.Coprime ((2 : ℕ) * b + (2 : ℕ))) ∧\n                          (↑(((2 : ℕ) * b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ) *\n                                  (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n                                (↑(b * r₃).divisors.card : ℚ) /\n                              ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) *\n                                  (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n                                (↑((b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ)) =\n                            ((4 / 3 : ℚ) *\n                                ∏ i : Fin k,\n                                  ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) /\n                                    ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n                              ∏ j : Fin l,\n                                ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) /\n                                  (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hC",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (k l : ℕ) (P : Fin k → ℕ) (Q : Fin l → ℕ) (x y : Fin k → ℕ) (u v : Fin l → ℕ),\n  (∀ (i : Fin k), Nat.Prime (P i) ∧ P i ≠ (2 : ℕ)) →\n    (∀ (j : Fin l), Nat.Prime (Q j) ∧ Q j ≠ (2 : ℕ)) →\n      Function.Injective P →\n        Function.Injective Q →\n          (∀ (i : Fin k) (j : Fin l), P i ≠ Q j) →\n            (∀ (i : Fin k), (0 : ℕ) < x i ∧ (0 : ℕ) < y i) →\n              (∀ (j : Fin l), (0 : ℕ) < u j ∧ (0 : ℕ) < v j) →\n                ∀ (b r₂ r₃ : ℕ),\n                  b = (2 : ℕ) * ((∏ i : Fin k, P i ^ x i) * ∏ j : Fin l, Q j ^ u j) →\n                    r₂ = ∏ i : Fin k, P i ^ y i →\n                      r₃ = ∏ j : Fin l, Q j ^ v j →\n                        (Odd r₂ ∧\n                            Odd r₃ ∧\n                              r₂.Coprime r₃ ∧ r₂.Coprime ((2 : ℕ) * b + (1 : ℕ)) ∧ r₃.Coprime ((2 : ℕ) * b + (2 : ℕ))) ∧\n                          (↑(((2 : ℕ) * b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ) *\n                                  (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n                                (↑(b * r₃).divisors.card : ℚ) /\n                              ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) *\n                                  (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n                                (↑((b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ)) =\n                            ((4 / 3 : ℚ) *\n                                ∏ i : Fin k,\n                                  ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) /\n                                    ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n                              ∏ j : Fin l,\n                                ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) /\n                                  (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (k l : ℕ) (x y : Fin k → ℕ) (u v : Fin l → ℕ),\n  (∀ (i : Fin k), (0 : ℕ) < x i ∧ (0 : ℕ) < y i) →\n    (∀ (j : Fin l), (0 : ℕ) < u j ∧ (0 : ℕ) < v j) →\n      {n : ℕ |\n          (0 : ℕ) < n ∧\n            (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n              ((4 / 3 : ℚ) *\n                  ∏ i : Fin k,\n                    ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n                ∏ j : Fin l,\n                  ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) /\n                    (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hC",
+      "kind": "hole",
+      "name": "hC",
+      "span": {
+        "end_line": 54,
+        "start_line": 39
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "A function `f : α → β` is called injective if `f x = f y` implies `x = y`.",
+            "name": "Function.Injective",
+            "tags": []
+          },
+          {
+            "doc": "An element `a` of a semiring is odd if there exists `k` such `a = 2*k + 1`.",
+            "name": "Odd",
+            "tags": []
+          },
+          {
+            "doc": "`m` and `n` are coprime, or relatively prime, if their `gcd` is 1.",
+            "name": "Nat.Coprime",
+            "tags": []
+          },
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "StrictMono (Nat.nth Nat.Prime)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hmono",
+            "type": {
+              "printed": "reliable",
+              "text": "StrictMono (Nat.nth Nat.Prime)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hmono",
+      "kind": "have",
+      "name": "hmono",
+      "span": {
+        "end_line": 58,
+        "start_line": 58
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A function `f` is strictly monotone if `a < b` implies `f a < f b`.",
+            "name": "StrictMono",
+            "tags": []
+          },
+          {
+            "doc": "Find the `n`-th natural number satisfying `p` (indexed from `0`, so `nth p 0` is the first natural number satisfying `p`), or `0` if there is no such number.",
+            "name": "Nat.nth",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.nth_strictMono",
+            "tags": []
+          },
+          {
+            "doc": "A version of `Nat.exists_infinite_primes` using the `Set.Infinite` predicate.",
+            "name": "Nat.infinite_setOfPred_prime",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n : ℕ), Nat.Prime (Nat.nth Nat.Prime n)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hprime",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ), Nat.Prime (Nat.nth Nat.Prime n)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hprime",
+      "kind": "have",
+      "name": "hprime",
+      "span": {
+        "end_line": 59,
+        "start_line": 59
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Find the `n`-th natural number satisfying `p` (indexed from `0`, so `nth p 0` is the first natural number satisfying `p`), or `0` if there is no such number.",
+            "name": "Nat.nth",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.prime_nth_prime",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Nat.nth Nat.Prime (0 : ℕ) < Nat.nth Nat.Prime (n + (1 : ℕ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Nat.nth Nat.Prime (0 : ℕ) < Nat.nth Nat.Prime (n + (1 : ℕ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "Nat.nth Nat.Prime (n + (1 : ℕ)) ≠ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "hodd.h1",
+          "kind": "have",
+          "name": "h1",
+          "span": {
+            "end_line": 62,
+            "start_line": 62
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Find the `n`-th natural number satisfying `p` (indexed from `0`, so `nth p 0` is the first natural number satisfying `p`), or `0` if there is no such number.",
+                "name": "Nat.nth",
+                "tags": []
+              },
+              {
+                "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+                "name": "Nat.Prime",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.succ_pos",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(2 : ℕ) ≤ Nat.nth Nat.Prime (0 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) ≤ Nat.nth Nat.Prime (0 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "Nat.nth Nat.Prime (n + (1 : ℕ)) ≠ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "hodd.h2",
+          "kind": "have",
+          "name": "h2",
+          "span": {
+            "end_line": 63,
+            "start_line": 63
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Find the `n`-th natural number satisfying `p` (indexed from `0`, so `nth p 0` is the first natural number satisfying `p`), or `0` if there is no such number.",
+                "name": "Nat.nth",
+                "tags": []
+              },
+              {
+                "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+                "name": "Nat.Prime",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.Prime.two_le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n : ℕ), Nat.nth Nat.Prime (n + (1 : ℕ)) ≠ (2 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hodd",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ), Nat.nth Nat.Prime (n + (1 : ℕ)) ≠ (2 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hodd",
+      "kind": "have",
+      "name": "hodd",
+      "span": {
+        "end_line": 64,
+        "start_line": 60
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Find the `n`-th natural number satisfying `p` (indexed from `0`, so `nth p 0` is the first natural number satisfying `p`), or `0` if there is no such number.",
+            "name": "Nat.nth",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (P : Fin k → ℕ), ∀ (i : Fin k), P i = Nat.nth Nat.Prime ((↑i : ℕ) + (1 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "P",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin k → ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hPdef",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (i : Fin k), P i = Nat.nth Nat.Prime ((↑i : ℕ) + (1 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 65,
+        "start_line": 65
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "Find the `n`-th natural number satisfying `p` (indexed from `0`, so `nth p 0` is the first natural number satisfying `p`), or `0` if there is no such number.",
+            "name": "Nat.nth",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (Q : Fin l → ℕ), ∀ (j : Fin l), Q j = Nat.nth Nat.Prime (k + (↑j : ℕ) + (1 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "Q",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin l → ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hQdef",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (j : Fin l), Q j = Nat.nth Nat.Prime (k + (↑j : ℕ) + (1 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s7",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 67,
+        "start_line": 66
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "Find the `n`-th natural number satisfying `p` (indexed from `0`, so `nth p 0` is the first natural number satisfying `p`), or `0` if there is no such number.",
+            "name": "Nat.nth",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (i : Fin k), Nat.Prime (P i) ∧ P i ≠ (2 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hP",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (i : Fin k), Nat.Prime (P i) ∧ P i ≠ (2 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hP",
+      "kind": "have",
+      "name": "hP",
+      "span": {
+        "end_line": 69,
+        "start_line": 68
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (j : Fin l), Nat.Prime (Q j) ∧ Q j ≠ (2 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hQ",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (j : Fin l), Nat.Prime (Q j) ∧ Q j ≠ (2 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hQ",
+      "kind": "have",
+      "name": "hQ",
+      "span": {
+        "end_line": 71,
+        "start_line": 70
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑i : ℕ) + (1 : ℕ) = (↑i' : ℕ) + (1 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑i : ℕ) + (1 : ℕ) = (↑i' : ℕ) + (1 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "i = i'",
+              "truncated": false
+            }
+          },
+          "id": "hPinj.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 75,
+            "start_line": 75
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "StrictMono.injective",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Function.Injective P",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hPinj",
+            "type": {
+              "printed": "reliable",
+              "text": "Function.Injective P",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hPinj",
+      "kind": "have",
+      "name": "hPinj",
+      "span": {
+        "end_line": 76,
+        "start_line": 72
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A function `f : α → β` is called injective if `f x = f y` implies `x = y`.",
+            "name": "Function.Injective",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fin.ext",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "k + (↑j : ℕ) + (1 : ℕ) = k + (↑j' : ℕ) + (1 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "k + (↑j : ℕ) + (1 : ℕ) = k + (↑j' : ℕ) + (1 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "j = j'",
+              "truncated": false
+            }
+          },
+          "id": "hQinj.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 80,
+            "start_line": 80
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "StrictMono.injective",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Function.Injective Q",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hQinj",
+            "type": {
+              "printed": "reliable",
+              "text": "Function.Injective Q",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hQinj",
+      "kind": "have",
+      "name": "hQinj",
+      "span": {
+        "end_line": 81,
+        "start_line": 77
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A function `f : α → β` is called injective if `f x = f y` implies `x = y`.",
+            "name": "Function.Injective",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fin.ext",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑i : ℕ) + (1 : ℕ) = k + (↑j : ℕ) + (1 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑i : ℕ) + (1 : ℕ) = k + (↑j : ℕ) + (1 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "hPQ.s1",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 85,
+            "start_line": 85
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "StrictMono.injective",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑i : ℕ) < k",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑i : ℕ) < k",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "hPQ.s2",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 86,
+            "start_line": 86
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (i : Fin k) (j : Fin l), P i ≠ Q j",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hPQ",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (i : Fin k) (j : Fin l), P i ≠ Q j",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hPQ",
+      "kind": "have",
+      "name": "hPQ",
+      "span": {
+        "end_line": 87,
+        "start_line": 82
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (b : ℕ), b = (2 : ℕ) * ((∏ i : Fin k, P i ^ x i) * ∏ j : Fin l, Q j ^ u j)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "b",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hb",
+            "type": {
+              "printed": "reliable",
+              "text": "b = (2 : ℕ) * ((∏ i : Fin k, P i ^ x i) * ∏ j : Fin l, Q j ^ u j)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s13",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 90,
+        "start_line": 90
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (r₂ : ℕ), r₂ = ∏ i : Fin k, P i ^ y i",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "r₂",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hr₂",
+            "type": {
+              "printed": "reliable",
+              "text": "r₂ = ∏ i : Fin k, P i ^ y i",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s14",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 91,
+        "start_line": 91
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (r₃ : ℕ), r₃ = ∏ j : Fin l, Q j ^ v j",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "r₃",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hr₃",
+            "type": {
+              "printed": "reliable",
+              "text": "r₃ = ∏ j : Fin l, Q j ^ v j",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s15",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 92,
+        "start_line": 92
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℕ) < b",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hbpos",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < b",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hbpos",
+      "kind": "have",
+      "name": "hbpos",
+      "span": {
+        "end_line": 97,
+        "start_line": 93
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Nat.mul_pos",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `zero_lt_two`.",
+            "name": "two_pos",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.prod_pos",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "pow_pos",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.Prime.pos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(Odd r₂ ∧ Odd r₃ ∧ r₂.Coprime r₃ ∧ r₂.Coprime ((2 : ℕ) * b + (1 : ℕ)) ∧ r₃.Coprime ((2 : ℕ) * b + (2 : ℕ))) ∧\n  (↑(((2 : ℕ) * b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n        (↑(b * r₃).divisors.card : ℚ) /\n      ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n        (↑((b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ)) =\n    ((4 / 3 : ℚ) *\n        ∏ i : Fin k, ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n      ∏ j : Fin l, ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hid",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑(((2 : ℕ) * b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n      (↑(b * r₃).divisors.card : ℚ) /\n    ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n      (↑((b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ)) =\n  ((4 / 3 : ℚ) *\n      ∏ i : Fin k, ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n    ∏ j : Fin l, ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))",
+              "truncated": false
+            }
+          },
+          {
+            "name": "o₂",
+            "type": {
+              "printed": "reliable",
+              "text": "Odd r₂",
+              "truncated": false
+            }
+          },
+          {
+            "name": "o₃",
+            "type": {
+              "printed": "reliable",
+              "text": "Odd r₃",
+              "truncated": false
+            }
+          },
+          {
+            "name": "c₂₃",
+            "type": {
+              "printed": "reliable",
+              "text": "r₂.Coprime r₃",
+              "truncated": false
+            }
+          },
+          {
+            "name": "c₂",
+            "type": {
+              "printed": "reliable",
+              "text": "r₂.Coprime ((2 : ℕ) * b + (1 : ℕ))",
+              "truncated": false
+            }
+          },
+          {
+            "name": "c₃",
+            "type": {
+              "printed": "reliable",
+              "text": "r₃.Coprime ((2 : ℕ) * b + (2 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s17",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 100,
+        "start_line": 99
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (↑(((2 : ℕ) * b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n            (↑(b * r₃).divisors.card : ℚ) /\n          ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n            (↑((b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ))}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hR",
+            "type": {
+              "printed": "reliable",
+              "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        (↑(((2 : ℕ) * b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) *\n            (↑(b * r₃).divisors.card : ℚ) /\n          ((↑((2 : ℕ) * b * r₂).divisors.card : ℚ) * (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ) *\n            (↑((b + (1 : ℕ)) * (1 : ℕ)).divisors.card : ℚ))}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hR",
+      "kind": "have",
+      "name": "hR",
+      "span": {
+        "end_line": 103,
+        "start_line": 102
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "odd_one",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.coprime_one_left",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{n : ℕ |\n    (0 : ℕ) < n ∧\n      (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n        ((4 / 3 : ℚ) *\n            ∏ i : Fin k,\n              ((↑(x i) : ℚ) + (1 : ℚ)) * ((↑(y i) : ℚ) + (1 : ℚ)) / ((↑(x i) : ℚ) + (↑(y i) : ℚ) + (1 : ℚ))) *\n          ∏ j : Fin l,\n            ((↑(u j) : ℚ) + (↑(v j) : ℚ) + (1 : ℚ)) / (((↑(u j) : ℚ) + (1 : ℚ)) * ((↑(v j) : ℚ) + (1 : ℚ)))}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 106,
+        "start_line": 105
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-964"
+}
