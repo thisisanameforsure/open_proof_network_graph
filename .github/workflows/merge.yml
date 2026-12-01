@@ -486,6 +486,12 @@ jobs:
               return False
 
 
+          def spare_for(files, graph_of):
+              """F07-T91: the `spare` for `stale_count`, for a pull request whose changed paths are
+              `files`; `graph_of(target)` reads that target's graph.json, or None."""
+              return lambda path: False
+
+
           def main_since(base, head, commit_of, limit=WALK_LIMIT):
               """The changed paths of each commit on main's first-parent line from `head` back to
               `base`, newest first; None past `limit` commits or if the line never reaches `base`.
