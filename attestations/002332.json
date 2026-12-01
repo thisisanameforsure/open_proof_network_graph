@@ -1,0 +1,128 @@
+{
+  "artifact_hash": "f581520c31ff4151bc8958bdc495e0c943fa69f7efd6bc5c6c4521c7a2a5b91c",
+  "automation": {
+    "framework": "OpenAI Codex desktop",
+    "method": "autonomous",
+    "models": [
+      "GPT-6.2 Astra"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": [
+      "erdos-1050--h1-v2--h3",
+      "erdos-1050--h1-v2--h4"
+    ]
+  },
+  "gate_spec_hash": "e850b6c7695859c67c69b5c3a0b715411f5a1199db25c0400c0d8ebf318f4bdb",
+  "graph_commit": "1ada71faab6775443de24b55041ac85d36e59ba4",
+  "graph_id": "erdos-1050",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "1ada71faab6775443de24b55041ac85d36e59ba4",
+  "model_and_tooling": "GPT-6.2 Astra OpenAI Codex desktop, denominator argument from merged OPN estimates",
+  "network_commit": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node_id": "erdos-1050--h1-v2--h1",
+  "precheck_attestation": {
+    "hash": "6bffe80d36f5c1e59de3928ce76b1f99ee7a2e4345ee97d9fe66b3f6d2423185",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "calibration",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-01T17:29:02Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQPDFlebeEz+ducblecUJD0UMSaLejNET8BAy9Qi40smQURGELE\nXl4f0RdriVLVye/+3K7YufF0u+c/juAGUe7QU=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "d213eca70958b38863a41cab1df234430dd3907b92acb6963e95862e25e97b1d",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "1 / (2 ^ (n + 3) - 3)",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            }
+          ],
+          "origin": "skeleton-hole"
+        },
+        "message": "1 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at 1 / (2 ^ (n + 3) - 3): division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "math-volunteer-bc355864",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex desktop, denominator argument from merged OPN estimates",
+    "model": "GPT-6.2 Astra"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
