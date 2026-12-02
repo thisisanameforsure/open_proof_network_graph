@@ -1,0 +1,24 @@
+schema: meta/v2
+id: bloch-constant-exact-value
+status: ready
+deps: []
+statement-hash: a199cfa323de7771fca2863d59a076a2d20f01a077abc5deb86b51b0826c767a
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: div-zero
+  location: Real.Gamma (1 / 3) * Real.Gamma (11 / 12) / (Real.Gamma (1 / 4) * √(1
+    + √3))
+  justification: The denominator Real.Gamma (1/4) * √(1 + √3) is positive, because
+    the Gamma function is positive on the positive reals (1/4 > 0) and √(1 + √3) >
+    0; the quotient is the Ahlfors–Grunsky closed form the registry states for the
+    Bloch constant, with no zero divisor.
+- checker: junk-value
+  location: √(1 + √3)
+  justification: The argument 1 + √3 is positive (√3 ≥ 0), so Real.sqrt is read on
+    its true domain; this is the Ahlfors–Grunsky conjectured value Γ(1/3)Γ(11/12)/(Γ(1/4)√(1+√3))
+    as the docstring states.
