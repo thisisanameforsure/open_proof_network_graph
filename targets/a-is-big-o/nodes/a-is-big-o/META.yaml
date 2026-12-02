@@ -1,0 +1,17 @@
+schema: meta/v2
+id: a-is-big-o
+status: ready
+deps: []
+statement-hash: ab2d4d2560e6c1700ebde420262b6fb0547f62c3889220099871d91f4b8ddbcd
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: junk-value
+  location: Real.log (Real.log ↑n)
+  justification: 'Real.log (Real.log n) is junk only while log n ≤ 1, i.e. n ≤ 2;
+    the claim is an =O[atTop] bound, which constrains n only eventually, where log
+    log n > 0, matching the docstring ''Conjecture: a(n) = O(log(n) log(log(n)))''.'
