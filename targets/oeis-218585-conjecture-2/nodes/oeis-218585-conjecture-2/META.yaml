@@ -1,0 +1,20 @@
+schema: meta/v2
+id: oeis-218585-conjecture-2
+status: ready
+deps: []
+statement-hash: 36b6bef406b21b91ad5c59e64691004d0c59751bcf8227924066e630909f64e2
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: nat-sub
+  location: n - x
+  justification: 'n - x cannot truncate: the conjunct 3 * x < n gives x < n, so n
+    - x ≥ 1 is the true value in nx + (n − x)^2.'
+- checker: off-by-one-range
+  location: 12 < n
+  justification: '12 < n is exclusive as the source says: ''The number of primes of
+    the form nx + (n − x)^2 with 0 < x < n/3 is positive for n > 12.'''
