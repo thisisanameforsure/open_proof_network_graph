@@ -2230,9 +2230,28 @@
       "cause": null,
       "claim": "\\forall c>0\\ \\exists K\\ \\forall n,k:\\ 0<k,\\ k^3\\le n,\\ \\exp(c\\log^2 k)<n,\\ \\operatorname{lpf}\\binom nk>\\lfloor n/k\\rfloor,\\ \\bigl(\\forall p \\text{ prime},\\ k<p\\le\\lfloor n/k\\rfloor,\\ \\forall m\\in(n-k,n],\\ p\\nmid m\\bigr),\\ \\prod_{m=n-k+1}^{n} s_k(m) = k!,\\ \\bigl(\\forall m\\in(n-k,n]:\\ s_k(m)=m \\text{ or } s_k(m)<k\\bigr),\\ \\lfloor n/k\\rfloor\\mid\\binom{k-1}{n \\bmod k},\\ n<k\\,2^{k-1}+k,\\ \\bigl(\\exists x\\in(n-k,n]:\\ x\\ne k\\lfloor n/k\\rfloor,\\ s_k(x)=x\\bigr),\\ (n-k)^2<k\\prod_{p\\le k \\text{ prime}}p^{\\lfloor\\log_p k\\rfloor} \\Rightarrow k\\le K",
       "closure": null,
-      "decompositions": [],
+      "decompositions": [
+        {
+          "annex": null,
+          "approach": "Split on whether the window has at least k^(1/10) k-smooth elements. If so, any r of them have product at most lcm(1..k)·k^(r(r−1)/2). If not, run certificates (T1) make k^0.9 moduli of (k,2k] divide smooth elements, each with under k^0.8 such divisors, so log n·(loglog k)⁶ > c₁·log⁴k.",
+          "holes": [
+            {
+              "name": "h_many",
+              "node": "erdos-1094--h2--h2--h5--h2--h2--h1--h1--h1"
+            },
+            {
+              "name": "h_few",
+              "node": "erdos-1094--h2--h2--h5--h2--h2--h1--h1--h2"
+            }
+          ],
+          "partial": "attempts/20261203T132804Z-t1203r2-k-partial.lean"
+        }
+      ],
       "defect_claims": [],
-      "deps": [],
+      "deps": [
+        "erdos-1094--h2--h2--h5--h2--h2--h1--h1--h1",
+        "erdos-1094--h2--h2--h5--h2--h2--h1--h1--h2"
+      ],
       "label": "core with a second k-smooth element, n below √(k·lcm(1..k))",
       "label_source": "gloss",
       "lemmas": [],
@@ -2252,6 +2271,60 @@
       "relevance": null,
       "shelved": null,
       "statement_hash": "806da9b894507377234c8d8358a355a24d645051d0974cc10c691c8dd214d298",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\forall c>0\\ \\exists K\\ \\forall n,k:\\ 0<k,\\ k^3\\le n,\\ \\exp(c\\log^2 k)<n,\\ \\operatorname{lpf}\\binom nk>\\lfloor n/k\\rfloor,\\ \\bigl(\\forall p \\text{ prime},\\ k<p\\le\\lfloor n/k\\rfloor,\\ \\forall m\\in(n-k,n],\\ p\\nmid m\\bigr),\\ \\prod_{m=n-k+1}^{n} s_k(m) = k!,\\ \\bigl(\\forall m\\in(n-k,n]:\\ s_k(m)=m \\text{ or } s_k(m)<k\\bigr),\\ \\lfloor n/k\\rfloor\\mid\\binom{k-1}{n \\bmod k},\\ n<k\\,2^{k-1}+k,\\ \\bigl(\\exists x\\in(n-k,n]:\\ x\\ne k\\lfloor n/k\\rfloor,\\ s_k(x)=x\\bigr),\\ (n-k)^2<k\\prod_{p\\le k \\text{ prime}}p^{\\lfloor\\log_p k\\rfloor},\\ k\\le N^{10},\\ \\bigl(\\forall r\\le N:\\ (n-k)^r\\le k^{r(r-1)/2}\\prod_{p\\le k \\text{ prime}}p^{\\lfloor\\log_p k\\rfloor}\\bigr) \\Rightarrow k\\le K,\\quad N=\\#\\{x\\in(n-k,n]:\\ s_k(x)=x\\}",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "at least k^0.1 smooth elements, r-fold lcm bound",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-1094--h2--h2--h5--h2--h2--h1--h1--h1",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "967fece8aff364d64cfeb09555cdba8729799a2d239d767e02e632d5f2284c8c",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\forall c>0\\ \\forall c_1>0\\ \\exists K\\ \\forall n,k:\\ 0<k,\\ k^3\\le n,\\ \\exp(c\\log^2 k)<n,\\ \\operatorname{lpf}\\binom nk>\\lfloor n/k\\rfloor,\\ \\bigl(\\forall p \\text{ prime},\\ k<p\\le\\lfloor n/k\\rfloor,\\ \\forall m\\in(n-k,n],\\ p\\nmid m\\bigr),\\ \\prod_{m=n-k+1}^{n} s_k(m) = k!,\\ \\bigl(\\forall m\\in(n-k,n]:\\ s_k(m)=m \\text{ or } s_k(m)<k\\bigr),\\ \\lfloor n/k\\rfloor\\mid\\binom{k-1}{n \\bmod k},\\ n<k\\,2^{k-1}+k,\\ \\bigl(\\exists x\\in(n-k,n]:\\ x\\ne k\\lfloor n/k\\rfloor,\\ s_k(x)=x\\bigr),\\ (n-k)^2<k\\prod_{p\\le k \\text{ prime}}p^{\\lfloor\\log_p k\\rfloor},\\ N^{10}<k,\\ c_1\\log^4 k<\\log n\\,(\\log\\log k)^6 \\Rightarrow k\\le K,\\quad N=\\#\\{x\\in(n-k,n]:\\ s_k(x)=x\\}",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "under k^0.1 smooth elements, log n above log⁴k/(loglog k)⁶",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-1094--h2--h2--h5--h2--h2--h1--h1--h2",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "a850ee3ea8b3dd5832e07587ad385849e92b6193ae5b24a5f857ff2fb9800cfa",
       "status": "ready",
       "trust_base": null,
       "tutorial": false,
@@ -4333,7 +4406,7 @@
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "d37ea9945bbfe21572c6cfbdd5f55b6521d959fd",
+  "rendered_from": "954acdfc292d4f47f0aafc675a51003987bdb98d",
   "review": {
     "candidates": 1,
     "clusters": 1,
