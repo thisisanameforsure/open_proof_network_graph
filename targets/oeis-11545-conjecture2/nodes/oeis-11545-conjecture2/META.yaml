@@ -1,0 +1,21 @@
+schema: meta/v2
+id: oeis-11545-conjecture2
+status: ready
+deps: []
+statement-hash: edf0419ff60949e1cf0b7d234d8339e7418c6c9dc37ff3cf55e787ff0ee0e5cb
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: div-zero
+  location: 1 / 10 ^ ↑n
+  justification: 'the divisor is (10:ℝ)^n, which is ≥ 1 for every n : ℕ, so it is
+    never 0.'
+- checker: div-zero
+  location: π / Real.arctan (1 / 10 ^ ↑n)
+  justification: the divisor is arctan(1/10^n) with 1/10^n > 0, and arctan is strictly
+    positive on positive reals, so it is never 0; this is the interval (mπ, π/arctan(1/m))
+    for m = 10^n of the docstring.
