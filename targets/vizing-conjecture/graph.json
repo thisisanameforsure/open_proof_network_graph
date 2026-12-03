@@ -2,19 +2,82 @@
   "nodes": [
     {
       "cause": null,
-      "claim": null,
+      "claim": "\\gamma(G)\\,\\gamma(H) \\;\\le\\; \\gamma(G \\,\\square\\, H) \\qquad \\text{for all finite simple graphs } G, H",
       "closure": null,
-      "decompositions": [],
+      "decompositions": [
+        {
+          "annex": "15b276a5855ebaafc32b665d1007de9266a1e203bb1d9ff9b48a6958bd52e025",
+          "approach": "prove the relative statement (dominate only the cylinder over a vertex set S, with dominators from anywhere in G) by induction on S; S equal to all of G is the conjecture, and the relative statement is equivalent to the conjecture but, unlike it, passes to subsets of S",
+          "holes": [
+            {
+              "name": "cluster",
+              "node": "vizing-conjecture--h1"
+            },
+            {
+              "name": "small",
+              "node": "vizing-conjecture--h2"
+            },
+            {
+              "name": "core",
+              "node": "vizing-conjecture--h3"
+            }
+          ],
+          "partial": "attempts/20261203T075521Z-fable-1203-vizing-partial.lean"
+        }
+      ],
       "defect_claims": [],
-      "deps": [],
+      "deps": [
+        "vizing-conjecture--h1",
+        "vizing-conjecture--h2",
+        "vizing-conjecture--h3"
+      ],
       "label": "Vizing's conjecture (1968)",
       "label_source": "target",
       "lemmas": [],
       "literature": null,
-      "literature_proposed": null,
+      "literature_proposed": {
+        "contributor": "fable-1203-vizing",
+        "record": "literature/20261203T084406Z-fable-1203-vizing.yaml",
+        "status": "open"
+      },
       "node_id": "vizing-conjecture",
       "origin": "authored",
-      "outline": null,
+      "outline": {
+        "annex": "15b276a5855ebaafc32b665d1007de9266a1e203bb1d9ff9b48a6958bd52e025",
+        "partial": "attempts/20261203T075521Z-fable-1203-vizing-partial.lean",
+        "steps": [
+          {
+            "node": "vizing-conjecture--h1",
+            "status": "ready",
+            "step": "cluster",
+            "summary": "Route A: the relative bound when G[S] is a disjoint union of cliques (proved by hand in section 2; contains the independent case)."
+          },
+          {
+            "node": "vizing-conjecture--h2",
+            "status": "ready",
+            "step": "small",
+            "summary": "Route A: the relative bound when S needs at most two dominators; for two it says a set dominating S x V(H) has at least 2 gamma(H) vertices when no single vertex dominates S (open)."
+          },
+          {
+            "node": "vizing-conjecture--h3",
+            "status": "ready",
+            "step": "core",
+            "summary": "Route A, open core: the relative bound for critical S with gamma_G(S) at least 3 that contains an induced path on three vertices and does not split into two parts at distance at least three."
+          },
+          {
+            "node": null,
+            "status": null,
+            "step": "cert",
+            "summary": "Route B: the weighted catching certificate bound, (sum of w(T)) gamma(H) <= N gamma(G box H) (provable; proof in section 3)."
+          },
+          {
+            "node": null,
+            "status": null,
+            "step": "residual",
+            "summary": "Route B, open core: pairs of graphs, each edge-maximal for its domination number, neither of which has a certificate of value its domination number."
+          }
+        ]
+      },
       "proof_commit": null,
       "proofs": [],
       "proposed_for": null,
@@ -26,11 +89,92 @@
       "trust_base": null,
       "tutorial": false,
       "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "|D| \\ge \\gamma_G(S)\\,\\gamma(H) \\text{ for every } D \\text{ dominating } S \\times V(H) \\text{ in } G \\,\\square\\, H, \\text{ when } G[S] \\text{ is a disjoint union of cliques}",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "target set inducing disjoint cliques",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "vizing-conjecture--h1",
+      "origin": "skeleton-hole",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "af1c0b9bd520ebca4e6c0145717584626d962823e4e48fd51f592fa5df97ad38",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "|D| \\ge k\\,\\gamma(H) \\text{ for every } D \\text{ dominating } S \\times V(H) \\text{ in } G \\,\\square\\, H, \\text{ when } k \\le 2 \\text{ and } k \\le \\gamma_G(S)",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "target set needing at most two dominators",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "vizing-conjecture--h2",
+      "origin": "skeleton-hole",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "51a719dd29d8bea9d51c37dbf89ca62f689fb18d4a117dd86d289dfd59ef245f",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "|D| \\ge \\gamma_G(S)\\,\\gamma(H) \\text{ for every } D \\text{ dominating } S \\times V(H) \\text{ in } G \\,\\square\\, H, \\text{ when } \\gamma_G(S) \\ge 3,\\ \\gamma_G(S \\setminus \\{s\\}) < \\gamma_G(S) \\text{ for every } s \\in S,\\ G[S] \\text{ has an induced path on three vertices, and } S \\text{ is connected at distance at most } 2 \\text{ in } G",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "critical connected target sets",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "vizing-conjecture--h3",
+      "origin": "skeleton-hole",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "a57776e9e13e6d4ae60146d29e7ba37f3eb67437e75abb7c5ac916d994abf481",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
     }
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "bdf46ca7c2de045996a50508e060861cee535461",
+  "rendered_from": "716cf5d3be9155bcee3bc2f229e4029df878651a",
   "review": {
     "candidates": 0,
     "clusters": 0,
