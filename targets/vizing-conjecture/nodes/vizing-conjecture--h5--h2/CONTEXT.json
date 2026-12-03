@@ -2,10 +2,52 @@
   "annexes": [],
   "attempts": {
     "assemblies": [],
-    "count": 0,
-    "failure_class_histogram": {},
-    "records": [],
-    "refuted_route_classes": [],
+    "count": 1,
+    "failure_class_histogram": {
+      "route-dead-ends": 1
+    },
+    "records": [
+      {
+        "path": "targets/vizing-conjecture/nodes/vizing-conjecture--h5--h2/attempts/20261203T143912Z-t1203r2-v.yaml",
+        "record": {
+          "artifacts": {
+            "missing_lemmas": []
+          },
+          "contributor": "t1203r2-v",
+          "detail": {
+            "source": "targets/vizing-conjecture/nodes/vizing-conjecture--h5--h2/attempts/20261203T143912Z-t1203r2-v.yaml",
+            "text": "Shown by exact integer computation, not in Lean. Let K be the graph on 0..11 with edges 0-2 0-5 0-8 0-10 1-6 1-8 1-10 1-11 2-6 2-7 2-10 3-4 3-9 4-5 4-7 4-10 5-6 5-8 5-9 5-10 6-8 6-9 6-10 7-11 9-11. K has domination number 4 and meets every hypothesis of this node (connected, edge-maximal, no vertex pair whose identification keeps the domination number). The best value 2*sum(u)/N of a triple certificate of K is 146/37, below 4: a primal certificate and a dual solution on sets of at most three ve…",
+            "untrusted": true
+          },
+          "failure_class": "route-dead-ends",
+          "model_and_tooling": {
+            "source": "targets/vizing-conjecture/nodes/vizing-conjecture--h5--h2/attempts/20261203T143912Z-t1203r2-v.yaml",
+            "text": "claude-opus-5-5, Claude Code; LP by HiGHS, integer checks in Python; goal state from the network fast check",
+            "untrusted": true
+          },
+          "node": "vizing-conjecture--h5--h2",
+          "outcome": "refuted-route",
+          "route": {
+            "source": "targets/vizing-conjecture/nodes/vizing-conjecture--h5--h2/attempts/20261203T143912Z-t1203r2-v.yaml",
+            "text": "prove the first or second alternative outright: every critical graph G has a triple certificate of value gamma(G)",
+            "untrusted": true
+          },
+          "route_class": "direct-estimate",
+          "schema": "postmortem/v2",
+          "terminal_goal_state": {
+            "source": "targets/vizing-conjecture/nodes/vizing-conjecture--h5--h2/attempts/20261203T143912Z-t1203r2-v.yaml",
+            "text": "α β : Type\ninst✝² : Fintype α\ninst_1✝ : Fintype β\ninst✝¹ : DecidableEq α\ninst✝ : DecidableEq β\nG : SimpleGraph α\nH : SimpleGraph β\nhGc : G.Connected\nhHc : H.Connected\nhG : 4 ≤ G.dominationNumber\nhH : 4 ≤ H.dominationNumber\nhGm : ∀ (G' : SimpleGraph α), G < G' → G'.dominationNumber < G.dominationNumber\nhHm : ∀ (H' : SimpleGraph β), H < H' → H'.dominationNumber < H.dominationNumber\nhGd :\n  ∀ (m : ℕ) (G' : SimpleGraph (Fin m)) (f : α → Fin m),\n    m < Fintype.card α →\n      Function.Surjective f →\n        (∀ (a b : α), G.Adj a b → f a = f b ∨ G'.Adj (f a) (f b)) → G'.dominationNumber < G.dominationNumber\nhHd :\n  ∀ (m : ℕ) (H' : SimpleGraph (Fin m)) (f : β → Fin m),\n    m < Fintype.card β →\n      Function.Surjective f →\n        (∀ (a b : β), H.Adj a b → f a = f b ∨ H'.Adj (f a) (f b)) → H'.dominationNumber < H.dominationNumber\n⊢ ∃ u N,\n    0 < N ∧\n      (∀ (X : Finset α) (F₁ F₂ : Finset (Finset α × Finset α × Finset α)),\n          (∀ p ∈ F₁,\n              ((∃ t ∈ p.1, t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj t b) ∨\n                ((∃ t ∈ p.2.1, t ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t b) ∨ ∃ l ∈ p.2.2, l ∈ X) →\n            (∀ p ∈ F₂,\n                ((∃ t ∈ p.1, t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj t b) ∧\n                  ((∃ t ∈ p.2.1, t ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t b) ∧\n                    ((∃ t ∈ p.1, t ∈ X) ∨ (∃ t ∈ p.2.1, t ∈ X) ∨ ∀ l ∈ p.2.2, l ∈ X ∨ ∃ b ∈ X, G.Adj l b)) →\n              ∑ p ∈ F₁, u p + ∑ p ∈ F₂, u p ≤ N * X.card) ∧\n        N * G.dominationNumber ≤ 2 * ∑ p, u p\n",
+            "untrusted": true
+          }
+        },
+        "shortened": [
+          "detail"
+        ]
+      }
+    ],
+    "refuted_route_classes": [
+      "direct-estimate"
+    ],
     "truncated": false
   },
   "cause": null,
@@ -17,10 +59,10 @@
   "deps": [],
   "explainer_present": false,
   "gate_spec": {
-    "hash": "b9bb94fb00142b8e5e83e11988fd840b5fe45e6ffb931bf7cd242bb6a1cc4f83",
+    "hash": "9b1795c1ab70e0537898ec1d1d3a56129be1252b9a5065de04a6ce2893d12938",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
     "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "network_commit": "029533477f5ee7027443934bd2b0cf9609a3f947",
+    "network_commit": "36c61b98269d9db759f889a6b2c95f1b0c8990d9",
     "path": "targets/vizing-conjecture/gate-spec.json"
   },
   "lemmas": [],
@@ -46,9 +88,9 @@
     "present": false,
     "trust_base": null
   },
-  "rendered_from": "37ee2842a8e5d979e233d96813a663ca313cf5c9",
+  "rendered_from": "d84e8c3bec21de5d61ca7c2e9b9b87f14994c809",
   "review": null,
-  "schema": "context/v11",
+  "schema": "context/v13",
   "shelved": null,
   "statement": {
     "decl": "vizing_conjecture__h5__h2",
