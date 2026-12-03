@@ -1,0 +1,995 @@
+schema: grouping/v2
+target: erdos-753
+title: Alon's "Choice numbers of graphs; a probabilistic approach" and the Lean of
+  Erdős problem 753
+summary: 'The Lean proves all six numbered results of the paper: Theorem 1.1, Corollaries
+  1.2 and 1.3, Propositions 2.1 and 3.1, and Lemma 3.2. Corollary 1.2 is stated for
+  $n\ge2$. The proofs follow the paper, counting where it uses probability. The two
+  random-graph facts Corollary 1.3 needs are proved as well, with the chromatic number
+  bounded by $O(n/\log n)$ in place of Bollobás''s theorem.'
+leads: erdos-753--h1
+documents:
+- id: alon-1992
+  title: Choice numbers of graphs; a probabilistic approach
+  authors:
+  - Noga Alon
+  url: https://doi.org/10.1017/S0963548300000122
+  source: 125da80fad6b8fa6c17f5fe2920fbc062e0ac880a12bfd7f992c04641b14eab8
+groups:
+- id: choosability
+  title: k-choosable graphs
+  short: The definition every Lean statement here is written over
+  summary: A graph is $k$-choosable when every assignment of lists of exactly $k$
+    colours to its vertices admits a proper colouring from the lists. The Lean definition
+    is `Opn.IsChoosable`, with colours taken from the natural numbers.
+  kind: definitions
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 62
+    - 65
+    quote: where $|S(v)|=k$ for all
+  coverage: full
+  covered_by: choice-number
+  why: A definition file (defs/ListColouring.lean) is not a node of the target; the
+    choice-number node is stated over it.
+  route: null
+  basis: read
+- id: choice-number
+  title: The choice number
+  short: $\mathrm{ch}(G)\le k$ exactly when $G$ is $k$-choosable
+  summary: '$ch(G)$ is the least $k$ for which $G$ is $k$-choosable. The Lean proves
+    that its $ch$ satisfies: $ch(G)\le k$ exactly when $G$ is $k$-choosable.'
+  kind: definitions
+  parent: null
+  members:
+  - node: variant-f5d79df0
+  anchor:
+    document: alon-1992
+    lines:
+    - 65
+    - 67
+    quote: is the minimum integer $k$ so that
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: chromatic-bound
+  title: ch(G) is at least the chromatic number
+  short: null
+  summary: The paper notes the obvious inequality $ch(G)\ge\chi(G)$.
+  kind: statement
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 67
+    - 68
+  coverage: none
+  covered_by: null
+  why: Not stated in the Lean; no proof of the paper's results uses it.
+  route: null
+  basis: read
+- id: multipartite-graph
+  title: The graph $K_{m*r}$
+  short: null
+  summary: The complete $r$-partite graph with $m$ vertices in each class, written
+    in Lean on the pairs (class, position), two vertices being adjacent exactly when
+    their classes differ.
+  kind: definitions
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 78
+    - 80
+  coverage: full
+  covered_by: theorem-1-1
+  why: A definition file (defs/CompleteMultipartite.lean) is not a node of the target;
+    Theorem 1.1 and its parts are stated over it.
+  route: null
+  basis: read
+- id: extreme-cases
+  title: The cases $r=1$ and $m=1$
+  short: $\mathrm{ch}(K_{m*1})=1$ and $\mathrm{ch}(K_{1*r})=r$
+  summary: $ch(K_{m*1})=1$ for all $m\ge 1$ and $ch(K_{1*r})=r$ for all $r$, which
+    the paper calls trivial.
+  kind: statement
+  parent: null
+  members:
+  - node: variant-c4814dac
+  - external: Finset.all_card_le_biUnion_card_iff_exists_injective
+  anchor:
+    document: alon-1992
+    lines:
+    - 81
+    - 83
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: two-per-class
+  title: $\mathrm{ch}(K_{2*r})=r$
+  short: null
+  summary: The theorem of Erdős, Rubin and Taylor on classes of two vertices, cited
+    by the paper as the remaining small case.
+  kind: cited-result
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 84
+    - 84
+  coverage: none
+  covered_by: null
+  why: Cited in the paper as background; no proof of the paper uses it and the Lean
+    does not prove it.
+  route: null
+  basis: read
+- id: theorem-1-1
+  title: Theorem 1.1
+  short: $c_1r\log m\le\mathrm{ch}(K_{m*r})\le c_2r\log m$ for all $m,r\ge2$
+  summary: 'The main theorem: there are positive constants $c_1,c_2$ with $c_1 r\log
+    m\le ch(K_{m*r})\le c_2 r\log m$ for all $m\ge2$ and $r\ge2$. In Lean, as in the
+    paper, it is Propositions 2.1 and 3.1 put together.'
+  kind: statement
+  parent: null
+  members:
+  - node: variant-04caad57
+  anchor:
+    document: alon-1992
+    label: t11
+    lines:
+    - 88
+    - 95
+    quote: c_1 r \log m \leq ch(K_{m*r}) \leq c_2 r \log m.
+    proof_lines:
+    - 137
+    - 450
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: corollary-1-2
+  title: Corollary 1.2
+  short: An $n$-vertex graph with $\mathrm{ch}(G)+\mathrm{ch}(G^c)\le b\sqrt{n}\sqrt{\log
+    n}$, for $n\ge2$
+  summary: There is $b>0$ so that for every $n\ge2$ some graph $G$ on $n$ vertices
+    has $ch(G)+ch(G^c)\le b\,n^{1/2}(\log n)^{1/2}$.
+  kind: statement
+  parent: null
+  members:
+  - node: erdos-753--h1
+  anchor:
+    document: alon-1992
+    label: c11
+    lines:
+    - 97
+    - 105
+    quote: ch(G)+ch(G^c) \leq b n^{1/2} (\log n)^{1/2},
+    proof_lines:
+    - 457
+    - 469
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: ac-complement
+  title: The complement of $K_{m*r}$
+  short: null
+  summary: The complement is $r$ disjoint cliques of $m$ vertices each, so lists of
+    $m$ colours suffice.
+  kind: proof-step
+  parent: corollary-1-2
+  members:
+  - node: erdos-753--h1--h2
+  - external: Finset.all_card_le_biUnion_card_iff_exists_injective
+  anchor:
+    document: alon-1992
+    lines:
+    - 460
+    - 463
+    quote: of $r$ cliques of size $m$ each
+  coverage: part
+  covered_by: null
+  why: The paper states equality, ch(Gᶜ) = m; the Lean proves the upper bound, the
+    half the corollary uses.
+  route: null
+  basis: read
+- id: ac-sizes
+  title: Exactly n vertices
+  short: null
+  summary: For $n\le rm$, some graph on $n$ vertices inherits the list sizes of $K_{m*r}$
+    and its complement does too. This is where the Lean deals with the rounding of
+    $m$ and $r$.
+  kind: proof-step
+  parent: corollary-1-2
+  members:
+  - node: erdos-753--h1--h3
+  anchor:
+    document: alon-1992
+    lines:
+    - 458
+    - 460
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: corollary-1-3
+  title: Corollary 1.3
+  short: $\mathrm{ch}(G_{n,1/2})\le c\,n\log\log n/\log n$ with probability tending
+    to 1
+  summary: There is $c>0$ such that the random graph $G_{n,1/2}$ has $ch\le c\,n\log\log
+    n/\log n$ with probability tending to $1$.
+  kind: statement
+  parent: null
+  members:
+  - node: variant-3475cf1e
+  anchor:
+    document: alon-1992
+    label: c12
+    lines:
+    - 106
+    - 119
+    quote: $ch(G_{n,1/2}) \leq c n \frac{\log \log n }{\log n}$ tends
+    proof_lines:
+    - 471
+    - 489
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: other-models
+  title: Other models of random graphs
+  short: null
+  summary: The paper remarks that similar results are not too difficult to obtain
+    for other models.
+  kind: statement
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 111
+    - 112
+  coverage: none
+  covered_by: null
+  why: A remark without a stated result; the Lean treats edge probability 1/2 only.
+  route: null
+  basis: read
+- id: little-o
+  title: Almost all graphs have $\mathrm{ch}(G)=o(n)$
+  short: null
+  summary: The consequence of Corollary 1.3 that answers a question of Erdős, Rubin
+    and Taylor.
+  kind: statement
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 121
+    - 123
+  coverage: none
+  covered_by: null
+  why: Not stated separately in the Lean; it follows from Corollary 1.3 because log
+    log n / log n tends to 0.
+  route: null
+  basis: read
+- id: ert-question
+  title: The Erdős–Rubin–Taylor question
+  short: 'Erdős problem 753: no exponent above $1/2$ works'
+  summary: Is there $\epsilon>0$ with $ch(G)+ch(G^c)>n^{1/2+\epsilon}$ for every $n$-vertex
+    $G$? Corollary 1.2 settles it. The answer, no, is Erdős problem 753 and the network's
+    root statement, proved from Corollary 1.2.
+  kind: statement
+  parent: null
+  members:
+  - node: erdos-753
+  - external: Real.log_le_rpow_div
+  anchor:
+    document: alon-1992
+    lines:
+    - 123
+    - 126
+    quote: $ch(G)+ch(G^c) >n^{1/2 + \epsilon}$.
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: proposition-2-1
+  title: Proposition 2.1
+  short: $\mathrm{ch}(K_{m*r})\le c\,r\log m$ for all $m\ge2$, $r\ge1$
+  summary: 'The upper bound: $ch(K_{m*r})\le c\,r\log m$ for all $m\ge2$ and all $r\ge1$.
+    The Lean follows the paper''s two cases, counting maps and sets where the paper
+    speaks of probability, with the explicit constant $c=432000$, not optimised.'
+  kind: statement
+  parent: null
+  members:
+  - node: erdos-753--h1--h1
+  anchor:
+    document: alon-1992
+    label: p21
+    lines:
+    - 146
+    - 150
+    quote: integers $m \geq 2$ and $r$, $ch(K_{m*r}) \leq c r \log m$.
+    proof_lines:
+    - 151
+    - 319
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: p21-trivial
+  title: The trivial bound
+  short: null
+  summary: $K_{m*r}$ is $rm$-choosable, which settles the proposition for small $m$.
+  kind: proof-step
+  parent: proposition-2-1
+  members:
+  - node: erdos-753--h1--h1--h1
+  - external: Finset.all_card_le_biUnion_card_iff_exists_injective
+  anchor:
+    document: alon-1992
+    lines:
+    - 152
+    - 156
+    quote: Since $rm$ is a trivial upper bound for $ch(K_{m*r})$
+  coverage: full
+  covered_by: null
+  why: null
+  route: The paper calls the bound trivial and gives no argument; the Lean chooses
+    distinct colours for all the vertices by Hall's theorem.
+  basis: read
+- id: p21-monotone
+  title: Monotone in the number of classes
+  short: null
+  summary: $ch(K_{m*r})$ does not decrease with $r$, so $r$ may be taken to be a power
+    of $2$.
+  kind: proof-step
+  parent: proposition-2-1
+  members:
+  - node: erdos-753--h1--h1--h2
+  anchor:
+    document: alon-1992
+    lines:
+    - 162
+    - 163
+    quote: is a non-decreasing function of $r$
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: p21-case-1
+  title: 'Case 1: $r\le m$'
+  short: null
+  summary: Send each colour to one of the $r$ classes at random; with long enough
+    lists, every vertex keeps a colour sent to its own class. The Lean counts the
+    maps that fail.
+  kind: proof-step
+  parent: proposition-2-1
+  members:
+  - node: erdos-753--h1--h1--h3
+  anchor:
+    document: alon-1992
+    lines:
+    - 167
+    - 195
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: p21-halving
+  title: 'Case 2: one halving step'
+  short: null
+  summary: Split the colours in two at random, one part for each half of the classes;
+    every vertex keeps at least $\frac12s-\frac12s^{2/3}$ of its $s$ colours. This
+    reduces $K_{m*2r}$ to $K_{m*r}$.
+  kind: proof-step
+  parent: proposition-2-1
+  members:
+  - node: erdos-753--h1--h1--h4
+  anchor:
+    document: alon-1992
+    label: e21
+    lines:
+    - 198
+    - 257
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: p21-tail
+  title: The binomial tail estimate
+  short: null
+  summary: The estimate $\Pr\bigl(|S^1(v)|<\frac12s_0-\frac12s_0^{2/3}\bigr)\le e^{-s_0^{1/3}/2}$,
+    which the paper cites as standard.
+  kind: cited-result
+  parent: p21-halving
+  members:
+  - external: Real.cosh_le_exp_half_sq
+  anchor:
+    document: alon-1992
+    lines:
+    - 231
+    - 238
+  coverage: full
+  covered_by: p21-halving
+  why: It has no node of its own; it is proved inside the proof of the halving step.
+  route: The paper cites the estimate; the Lean proves it by counting subsets with
+    exponential weights and $\cosh x\le e^{x^2/2}$.
+  basis: read
+- id: p21-recurrence
+  title: 'Case 2: the recurrence (2) to (3)'
+  short: null
+  summary: From $s_{i+1}\ge\frac12s_i-\frac12s_i^{2/3}$ to a lower bound for $s_j$
+    after $j$ halvings, through $z_i=s_i^{1/3}$. The Lean allows a further loss of
+    $1$ at each step and obtains $8$ where the paper has $4$.
+  kind: proof-step
+  parent: proposition-2-1
+  members:
+  - node: erdos-753--h1--h1--h5
+  anchor:
+    document: alon-1992
+    label: e23
+    lines:
+    - 259
+    - 303
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: p21-end
+  title: 'Case 2: the end of the iteration'
+  short: null
+  summary: When the number of classes has dropped to at most $m$ the lists are still
+    long enough for Case 1.
+  kind: proof-step
+  parent: proposition-2-1
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 304
+    - 319
+  coverage: part
+  covered_by: proposition-2-1
+  why: It is carried out inside the proof of Proposition 2.1, with $s_j\ge s_0/2^{j+3}$
+    in place of the paper's $s_j\ge s_0/2^{j+1}$.
+  route: null
+  basis: read
+- id: proposition-3-1
+  title: Proposition 3.1
+  short: $\mathrm{ch}(K_{m*r})>d\,r\log m$ for all $m\ge1$, $r\ge2$
+  summary: 'The lower bound: $ch(K_{m*r})>d\,r\log m$ for all $m\ge1$ and $r\ge2$,
+    with $d=c/20$ and $c$ from Lemma 3.2, as in the paper.'
+  kind: statement
+  parent: null
+  members:
+  - node: spec-f32e48f6
+  anchor:
+    document: alon-1992
+    label: p31
+    lines:
+    - 325
+    - 329
+    quote: ch(K_{m*r}) > d r \log m$.
+    proof_lines:
+    - 420
+    - 450
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: property-b
+  title: The case $r=2$ through property B
+  short: null
+  summary: The paper notes that the case $r=2$ was derived by Erdős, Rubin and Taylor
+    from estimates on hypergraphs without property B.
+  kind: cited-result
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 330
+    - 335
+  coverage: part
+  covered_by: proposition-3-1
+  why: The bound for r = 2 is the instance r = 2 of Proposition 3.1; the derivation
+    through property B is not in the Lean.
+  route: null
+  basis: read
+- id: lemma-3-2
+  title: Lemma 3.2
+  short: $m$ large subsets of $S$ that no small set meets all of
+  summary: 'A set $S$ of $c\,r\log m$ points with $m$ large subsets that no set of
+    at most $c\log m$ points meets all of: each subset has at least $|S|/20$ points,
+    and at least $|S|/10$ when $m\ge r$.'
+  kind: statement
+  parent: null
+  members:
+  - node: spec-f32e48f6--h1
+  anchor:
+    document: alon-1992
+    label: l32
+    lines:
+    - 338
+    - 349
+    quote: that intersects each member of ${\cal F}$.
+    proof_lines:
+    - 350
+    - 418
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: l32-random
+  title: Lemma 3.2, the case $m\ge r$
+  short: null
+  summary: 'The random family: $m$ subsets of a tenth of the points. The Lean counts
+    families where the paper computes a probability, takes $c=1/16$, and uses a cruder
+    bound for a set $X$ to miss a member.'
+  kind: proof-step
+  parent: lemma-3-2
+  members:
+  - node: spec-f32e48f6--h1--h1
+  anchor:
+    document: alon-1992
+    lines:
+    - 351
+    - 395
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: l32-blow-up
+  title: Lemma 3.2, the case r > m
+  short: null
+  summary: Replace each point of the ground set for $r=m$ by a block of points. The
+    smallness of $X$ carries over, and the factor $1/10$ becomes $1/20$.
+  kind: proof-step
+  parent: lemma-3-2
+  members:
+  - node: spec-f32e48f6--h1--h2
+  anchor:
+    document: alon-1992
+    lines:
+    - 397
+    - 418
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: p31-pigeonhole
+  title: From the family to the lower bound
+  short: null
+  summary: Give the $j$-th vertex of every class the list $F_j$. In a proper colouring
+    the classes use disjoint sets of colours, so one class uses at most $|S|/r$ colours,
+    and these would meet every $F_j$.
+  kind: proof-step
+  parent: proposition-3-1
+  members:
+  - node: spec-f32e48f6--h2
+  anchor:
+    document: alon-1992
+    lines:
+    - 423
+    - 450
+  coverage: full
+  covered_by: null
+  why: null
+  route: null
+  basis: read
+- id: cited-chromatic
+  title: Bollobás's theorem on the chromatic number
+  short: null
+  summary: Almost surely $\chi(G_{n,1/2})=(1+o(1))\,n/(2\log_2n)$, the theorem the
+    proof of Corollary 1.3 cites first.
+  kind: cited-result
+  parent: corollary-1-3
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 473
+    - 477
+    quote: has chromatic number
+  coverage: part
+  covered_by: chromatic-estimate
+  why: The Lean proves only the O(n/log n) upper bound, which the paper itself says
+    suffices.
+  route: null
+  basis: read
+- id: chromatic-estimate
+  title: The O(n/log n) estimate
+  short: $\chi(G_{n,1/2})=O(n/\log n)$ with probability tending to 1, proved in the
+    Lean
+  summary: The weaker bound $\chi(G_{n,1/2})=O(n/\log n)$, which the paper notes suffices
+    for Corollary 1.3. The Lean proof of the corollary uses it.
+  kind: cited-result
+  parent: corollary-1-3
+  members:
+  - node: variant-3475cf1e--h2
+  anchor:
+    document: alon-1992
+    lines:
+    - 491
+    - 495
+    quote: $O(n/\log n)$ estimate (cf., e.g., \cite{Bo1}, \cite{AS}) suffices
+  coverage: full
+  covered_by: null
+  why: null
+  route: The paper cites it; the Lean shows that almost every graph has no large clique,
+    finds independent sets by the Erdős–Szekeres bound, and colours greedily.
+  basis: read
+- id: independence
+  title: No independent set above $2\log_2n$
+  short: With probability tending to 1, no independent set of more than $2\log_2n$
+    vertices, proved in the Lean
+  summary: Almost surely $G_{n,1/2}$ has no independent set of more than $2\log_2n$
+    vertices, cited as known and easy.
+  kind: cited-result
+  parent: corollary-1-3
+  members:
+  - node: variant-3475cf1e--h3
+  anchor:
+    document: alon-1992
+    lines:
+    - 478
+    - 481
+    quote: greater than $2 \log_2 n$
+  coverage: full
+  covered_by: null
+  why: null
+  route: The paper cites it; the Lean proves it by the first-moment method, written
+    as a count of graphs.
+  basis: read
+- id: closing-question
+  title: The closing question
+  short: null
+  summary: 'The order of magnitude of $ch(G_{n,1/2})$: is it nearer the chromatic
+    number $\Theta(n/\log n)$, an obvious lower bound, or the upper bound of Corollary
+    1.3?'
+  kind: statement
+  parent: null
+  members: []
+  anchor:
+    document: alon-1992
+    lines:
+    - 495
+    - 499
+  coverage: none
+  covered_by: null
+  why: Posed in the paper as an open question; the Lean has no statement of it, and
+    no lower bound for the random graph.
+  route: null
+  basis: read
+comparisons:
+- group: choosability
+  member: null
+  document_says: Every family of sets $S(v)$ with $|S(v)|=k$ admits a proper colouring
+    with each vertex coloured from its own set. The colours may be any objects.
+  lean_says: The same, with the colours taken to be natural numbers and each list
+    a finite set of exactly $k$ of them.
+  relation: equal
+  material: false
+  cost: On a finite graph the colours used can be renamed as natural numbers, so nothing
+    is lost.
+- group: choice-number
+  member:
+    node: variant-f5d79df0
+  document_says: Results are stated with $ch(G)$, the minimum $k$ for which $G$ is
+    $k$-choosable.
+  lean_says: No other statement of the target mentions $ch$. "$ch(G)\le x$" is written
+    "$G$ is $k$-choosable for some natural $k\le x$", and "$ch(G)>x$" as "every $k$
+    for which $G$ is $k$-choosable exceeds $x$". This node proves that the defined
+    $ch$ agrees with that reading. The defined $ch$ is $\infty$ when no $k$ works,
+    which cannot happen on a finite graph.
+  relation: different-definition
+  material: false
+  cost: 'None for finite graphs, the only graphs in the paper: the two ways of speaking
+    are proved to agree.'
+- group: multipartite-graph
+  member: null
+  document_says: For positive integers $m$ and $r$, $K_{m*r}$ is the complete $r$-partite
+    graph with $m$ vertices in each vertex class.
+  lean_says: The same graph, with the same order of arguments ($m$ first). It is also
+    defined when $m$ or $r$ is $0$, where it has no vertices; each theorem says where
+    it starts.
+  relation: equal
+  material: false
+  cost: null
+- group: extreme-cases
+  member:
+    node: variant-c4814dac
+  document_says: $ch(K_{m*1})=1$ for all $m$, and $ch(K_{1*r})=r$ for all $r$, with
+    $m$ and $r$ positive.
+  lean_says: For $m\ge1$ the graph $K_{m*1}$ is $1$-choosable and not $0$-choosable.
+    For every $r$ the graph $K_{1*r}$ is $r$-choosable and not $k$-choosable for any
+    $k<r$.
+  relation: equal
+  material: false
+  cost: null
+- group: theorem-1-1
+  member:
+    node: variant-04caad57
+  document_says: There are positive $c_1,c_2$ such that for every $m\ge2$ and $r\ge2$,
+    $c_1r\log m\le ch(K_{m*r})\le c_2r\log m$.
+  lean_says: 'The same constants, ranges and natural logarithm. Lower half: every
+    $k$ for which $K_{m*r}$ is $k$-choosable is at least $c_1r\log m$. Upper half:
+    $K_{m*r}$ is $k$-choosable for some natural $k\le c_2r\log m$.'
+  relation: equal
+  material: false
+  cost: null
+- group: corollary-1-2
+  member:
+    node: erdos-753--h1
+  document_says: The bound is stated for every $n$.
+  lean_says: The bound is proved for every $n\ge2$, with one constant $b$, the natural
+    logarithm, $G$ on exactly $n$ vertices, and $ch$ read through choosability.
+  relation: weaker
+  material: true
+  cost: Only $n=1$ is set aside (and $n=0$). There the right side is $0$, since $\log1=0$,
+    and the left side is $2$, so the statement needs $n\ge2$. Nothing in the argument
+    or its uses is affected.
+- group: ac-complement
+  member:
+    node: erdos-753--h1--h2
+  document_says: $ch(G^c)=m$ for $G=K_{m*r}$.
+  lean_says: The complement of $K_{m*r}$ is $m$-choosable, for all $m$ and $r$.
+  relation: weaker
+  material: false
+  cost: 'None: the corollary uses only $ch(G^c)\le m$.'
+- group: ac-sizes
+  member:
+    node: erdos-753--h1--h3
+  document_says: $m=\sqrt n\sqrt{\log n}$, $r=n/m$ and $G=K_{m*r}$, with floors and
+    ceilings omitted by the paper's convention.
+  lean_says: 'For all $m,r,n,k,l$ with $n\le rm$: if $K_{m*r}$ is $k$-choosable and
+    its complement $l$-choosable, the same holds of some graph on exactly $n$ vertices
+    and its complement. The corollary''s proof takes $m=\lceil\sqrt n\sqrt{\log n}\rceil$,
+    $r=\lceil n/m\rceil$ and an induced subgraph, with $b=2c+2$.'
+  relation: more-general
+  material: false
+  cost: 'None: this writes out the rounding.'
+- group: corollary-1-3
+  member:
+    node: variant-3475cf1e
+  document_says: $\Pr\bigl(ch(G_{n,1/2})\le c\,n\log\log n/\log n\bigr)\to1$, where
+    each pair is an edge independently with probability $1/2$.
+  lean_says: The proportion of the graphs on $n$ labelled vertices that are $k$-choosable
+    for some $k\le c\,n\log\log n/\log n$ tends to $1$.
+  relation: equal
+  material: false
+  cost: $G_{n,1/2}$ is the uniform distribution on labelled graphs, so the probability
+    is this proportion.
+- group: ert-question
+  member:
+    node: erdos-753
+  document_says: Corollary 1.2 settles the question whether some $\epsilon>0$ has
+    $ch(G)+ch(G^c)>n^{1/2+\epsilon}$ for every $n$-vertex graph $G$.
+  lean_says: For every $\epsilon>0$ there is $N$ such that for every $n\ge N$ some
+    graph $G$ on $n$ vertices is $k$-choosable with $G^c$ $l$-choosable and $k+l\le
+    n^{1/2+\epsilon}$.
+  relation: stronger
+  material: true
+  cost: 'It gives more than the bare negation, which asks for one $n$ and one $G$
+    for each $\epsilon$. It is less than Corollary 1.2: the bound is $n^{1/2+\epsilon}$,
+    not $b\sqrt{n\log n}$, and $n$ must be large in terms of $\epsilon$. Corollary
+    1.2 is proved as a separate node, which leads this page.'
+- group: proposition-2-1
+  member:
+    node: erdos-753--h1--h1
+  document_says: There is a positive $c$ with $ch(K_{m*r})\le c\,r\log m$ for all
+    positive integers $m\ge2$ and $r$.
+  lean_says: There is a real $c>0$ such that for all $m\ge2$ and $r\ge1$, $K_{m*r}$
+    is $k$-choosable for some natural $k\le c\,r\log m$.
+  relation: equal
+  material: false
+  cost: null
+- group: p21-trivial
+  member:
+    node: erdos-753--h1--h1--h1
+  document_says: $rm$ is an upper bound for $ch(K_{m*r})$.
+  lean_says: $K_{m*r}$ is $rm$-choosable, for all $m$ and $r$.
+  relation: equal
+  material: false
+  cost: null
+- group: p21-monotone
+  member:
+    node: erdos-753--h1--h1--h2
+  document_says: $ch(K_{m*r})$ is a non-decreasing function of $r$.
+  lean_says: If $r\le r'$ and $K_{m*r'}$ is $k$-choosable, then $K_{m*r}$ is $k$-choosable.
+  relation: equal
+  material: false
+  cost: null
+- group: p21-case-1
+  member:
+    node: erdos-753--h1--h1--h3
+  document_says: For $r\le m$ and $c\ge4$, lists of at least $c\,r\log m$ colours
+    suffice.
+  lean_says: For all $m,r\ge1$, with no condition $r\le m$, lists of $k>r\log(rm)$
+    colours suffice. The assembly applies this with $r\le m$, where $r\log(rm)\le2r\log
+    m$.
+  relation: more-general
+  material: false
+  cost: 'None: the condition is the one the paper''s union bound uses, stated before
+    $r\le m$ is applied.'
+- group: p21-halving
+  member:
+    node: erdos-753--h1--h1--h4
+  document_says: For $c$ sufficiently large and $r>m>c$, with high probability (1),
+    that is $|S^1(v)|\ge\frac12s_0-\frac12s_0^{2/3}$, holds for all vertices, which
+    reduces $K_{m*r}$ with lists of size $s_0$ to $K_{m*(r/2)}$ with lists of size
+    $s_1$.
+  lean_says: 'For all $m,r,s,s''$: if $2rm\,e^{-s^{1/3}/2}<1$ and $s''\le\frac12s-\frac12s^{2/3}$,
+    and $K_{m*r}$ is $s''$-choosable, then $K_{m*2r}$ is $s$-choosable. The assembly
+    checks the numerical condition at every step of the iteration.'
+  relation: more-general
+  material: false
+  cost: 'None: the requirement on $c$ becomes an explicit condition.'
+- group: p21-tail
+  member:
+    node: erdos-753--h1--h1--h4
+  document_says: For each vertex the probability is at most $e^{-\frac12c^{1/3}r^{1/3}(\log
+    m)^{1/3}}$, that is, $e^{-s_0^{1/3}/2}$.
+  lean_says: 'Inside this node''s proof: at most the fraction $e^{-s^{1/3}/2}$ of
+    all subsets of the colours leaves a given vertex with no more than $\frac12s-\frac12s^{2/3}$
+    colours.'
+  relation: equal
+  material: false
+  cost: null
+- group: p21-recurrence
+  member:
+    node: erdos-753--h1--h1--h5
+  document_says: 'From $s_{i+1}\ge\frac12s_i-\frac12s_i^{2/3}$: $s_j\ge\bigl((s_0/2^j)^{1/3}-4\bigr)^3$.'
+  lean_says: 'For non-negative reals with $s_{i+1}\ge\frac12s_i-\frac12s_i^{2/3}-1$
+    for $0\le i<j$: $s_j\ge\bigl((s_0/2^j)^{1/3}-8\bigr)^3$.'
+  relation: weaker
+  material: false
+  cost: None for the proposition. The hypothesis is weaker and so is the conclusion.
+    The $-1$ arises because the Lean rounds each new list size down. In the paper
+    $s_{i+1}$ is the smallest size of a set, already an integer satisfying (2), so
+    (2) needs no rounding.
+- group: p21-recurrence
+  member:
+    node: erdos-753--h1--h1--h5
+  document_says: The display uses $\frac12(z^3-z^2)\ge\frac12(z-1)^3$, then takes
+    cube roots to get $z_{i+1}\ge(z_i-1)/2^{1/3}$.
+  lean_says: With its extra $-1$ the Lean uses $\frac12(z^3-z^2)-1\ge\frac12(z-2)^3$
+    for $z>2$ only; for $z\le2$ the conclusion $z_{i+1}\ge(z_i-2)/2^{1/3}$ is immediate.
+  relation: partial
+  material: false
+  cost: None. As an inequality in a real $z\ge0$ the paper's display needs $z\le\frac12$
+    or $z\ge1$. Here $s_0$ is large and later $s_i$ are set sizes, so $z_i=0$ or $z_i\ge1$
+    and it holds. The conclusion $z_{i+1}\ge(z_i-1)/2^{1/3}$ holds for every real
+    $z_i\ge0$.
+- group: p21-end
+  member:
+    node: erdos-753--h1--h1
+  document_says: For $c$ sufficiently large, $s_j\ge s_0/2^{j+1}$, and Case 1 applies.
+  lean_says: 'Inside the proof of this node: $s_j\ge s_0/2^{j+3}$ for $m\ge216000$,
+    and Case 1 applies.'
+  relation: weaker
+  material: false
+  cost: Only the size of the constant in Proposition 2.1 changes.
+- group: proposition-3-1
+  member:
+    node: spec-f32e48f6
+  document_says: There is a positive $d$ with $ch(K_{m*r})>d\,r\log m$ for all integers
+    $m$ and $r\ge2$, where $K_{m*r}$ is defined for positive $m$.
+  lean_says: There is $d>0$ such that for all $m\ge1$ and $r\ge2$, every $k$ for which
+    $K_{m*r}$ is $k$-choosable satisfies $k>d\,r\log m$. The inequality is strict,
+    as in the paper.
+  relation: equal
+  material: false
+  cost: null
+- group: lemma-3-2
+  member:
+    node: spec-f32e48f6--h1
+  document_says: For all integers $m$ and $r\ge2$ there are a set $S$ with $|S|=c\,r\log
+    m$ and a family of $m$ subsets, each of size at least $|S|/20$, such that no $X\subset
+    S$ with $|X|\le c\log m$ meets every member; when $m\ge r$ the sizes can be at
+    least $|S|/10$.
+  lean_says: The same for all $m\ge1$ and $r\ge2$, with $|S|=\lfloor c\,r\log m\rfloor$
+    and a family $F_1,\dots,F_m$ in which repetitions are allowed, as in the paper's
+    random choice. The sizes are relative to the rounded $|S|$, and $c\log m$ is not
+    rounded.
+  relation: equal
+  material: false
+  cost: null
+- group: l32-random
+  member:
+    node: spec-f32e48f6--h1--h1
+  document_says: For $m\ge r$ and $c$ sufficiently small, some family of $m$ subsets
+    of size $\frac1{10}|S|$ is such that no $X$ with $|X|\le c\log m$ meets every
+    member.
+  lean_says: For some $c>0$ and all $2\le r\le m$ the same, with $|S|=\lfloor c\,r\log
+    m\rfloor$ and members of size at least $|S|/10$. When $c\log m<1$ only $X=\emptyset$
+    is possible, and the proof treats that case separately.
+  relation: equal
+  material: false
+  cost: null
+- group: l32-blow-up
+  member:
+    node: spec-f32e48f6--h1--h2
+  document_says: From $|T|=c\,m\log m$ to $|S|=c\,r\log m$, with blocks of sizes between
+    $\lfloor r/m\rfloor$ and $\lceil r/m\rceil$.
+  lean_says: From any ground set of size $t\ge1$ to any of size $s\ge t$, for any
+    bound $b$ on $|X|$; block sizes are $\lfloor s/t\rfloor$ or one more.
+  relation: more-general
+  material: false
+  cost: None. With both sizes rounded, blocks of the paper's exact sizes may not fill
+    $S$; blocks governed by $s/t$ do. The proof of the lemma also treats small $m$
+    directly, including $m=1$, where the case $r=m$ would fall outside $r\ge2$ and
+    the lemma is immediate.
+- group: p31-pigeonhole
+  member:
+    node: spec-f32e48f6--h2
+  document_says: With the family of Lemma 3.2 as lists there is no proper colouring,
+    so $ch(K_{m*r})>d\,r\log m$.
+  lean_says: 'For any $m$ subsets, each of size at least $k$, of a set of $s$ points,
+    and any $r\ge1$: if no $X$ with $|X|\,r\le s$ meets all of them, then $K_{m*r}$
+    is not $k$-choosable. The lists are first cut down to exactly $k$ colours.'
+  relation: more-general
+  material: false
+  cost: None.
+- group: cited-chromatic
+  member:
+    node: variant-3475cf1e--h2
+  document_says: Almost surely $\chi(G_{n,1/2})=(1+o(1))\,n/(2\log_2n)$, cited from
+    Bollobás.
+  lean_says: For some $C>0$ the proportion of graphs on $n$ labelled vertices with
+    $\chi\le Cn/\log n$ tends to $1$ (proved with $C=64$).
+  relation: weaker
+  material: true
+  cost: Bollobás's theorem is neither proved nor assumed in the Lean. Corollary 1.3
+    does not need it, as the paper's closing paragraph notes; only the constant $c$
+    is affected.
+- group: chromatic-estimate
+  member:
+    node: variant-3475cf1e--h2
+  document_says: The well-known estimate $O(n/\log n)$ for the chromatic number of
+    the random graph suffices.
+  lean_says: For some $C>0$ the proportion of graphs on $n$ labelled vertices that
+    can be properly coloured with $\lfloor Cn/\log n\rfloor$ colours tends to $1$.
+  relation: equal
+  material: false
+  cost: null
+- group: independence
+  member:
+    node: variant-3475cf1e--h3
+  document_says: Almost surely $G_{n,1/2}$ contains no independent set of size greater
+    than $2\log_2n$.
+  lean_says: The proportion of graphs on $n$ labelled vertices in which every independent
+    set has at most $2\log_2n$ vertices tends to $1$.
+  relation: equal
+  material: false
+  cost: null
+author: opn-studio
+drafted_with: claude-opus-5-5
+date: '2026-12-03'
+supersedes: null
