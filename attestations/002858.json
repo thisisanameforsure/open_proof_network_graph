@@ -1,0 +1,178 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code (agent K2 of the 2026-12-03 run 2, erdos-1094 team K)",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-1",
+      "claude-opus-5-5"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "fc544b47defa1d3fb914e88b19aeb082fba318adfbc3e6aad666b963ed15d888",
+  "graph_commit": "f5e3e8f95fc859d5cae83f0af9944937bf689cef",
+  "graph_id": "erdos-1094",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "f5e3e8f95fc859d5cae83f0af9944937bf689cef",
+  "model_and_tooling": "claude-fable-5-1, claude-opus-5-5 claude-code; agent K2, 2026-12-03 run 2 (t1203r2-k); includes Lean by agents K1 and K3 and by t1203-a, t1203-b, t1203-c",
+  "network_commit": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node_id": "erdos-1094--h2--h2--h5--h2--h2--h1--h1--h2",
+  "precheck_attestation": {
+    "hash": "eef90f53564045f1158e252cf5564cc9c12ce1b232b18674a045f967c1045ca5",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T14:21:29Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQDSTWVuItWUWcF6n8cN900oc8fKjW3o/2akoRLqMaoIHy4ui+B\ndTgGqQgTSGHFJJJtWciDiUE/h+hyiuNHhOJAU=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "a850ee3ea8b3dd5832e07587ad385849e92b6193ae5b24a5f857ff2fb9800cfa",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261203T140457Z-t1203r2-k-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261203T140457Z-t1203r2-k-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-reduction",
+        "details": {
+          "holes": [
+            "h_few7"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: erdos_1094__h2__h2__h5__h2__h2__h1__h1__h2 declares ∀ (c : ℝ),\n  0 < c →\n    ∀ (c₁ : ℝ),\n      0 < c₁ →\n        ∃ K,\n          ∀ (n k : ℕ),\n            0 < k →\n              k * k * k ≤ n →\n                Real.exp (c * Real.log ↑k ^ 2) < ↑n →\n                  (n.choose k).minFac > n / k →\n                    (∀ (p : ℕ), Nat.Prime p → k < p → p ≤ n / k → ∀ (m : ℕ), n - k < m → m ≤ n → ¬p ∣ m) →\n                      ∏ m ∈ Finset.Ioc (n - k) n, ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ m.factorization p =\n                          k.factorial →\n                        (∀ (m : ℕ),\n                            n - k < m →\n                              m ≤ n →\n                                ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ m.factorization p = m ∨\n                                  ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ m.factorization p < k) →\n                          n / k ∣ (k - 1).choose (n % k) →\n                            n < k * 2 ^ (k - 1) + k →\n                              (∃ x,\n                                  n - k < x ∧\n                                    x ≤ n ∧\n                                      x ≠ k * (n / k) ∧\n                                        ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ x.factorization p = x) →\n                                (n - k) * (n - k) < k * ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ Nat.log p k →\n                                  (∑ x ∈ Finset.Ioc (n - k) n with\n                                          ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ x.factorization p = x, 1) ^\n                                        10 <\n                                      k →\n                                    c₁ * Real.log ↑k ^ 4 < Real.log ↑n * Real.log (Real.log ↑k) ^ 6 → k ≤ K; 1 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "n % k",
+              "message": "modulo by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "n / k",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "junk-value",
+              "location": "Real.log (Real.log ↑k)",
+              "message": "Real.log of a possibly-negative argument is a junk value (0)"
+            },
+            {
+              "checker": "nat-sub",
+              "location": "k - 1",
+              "message": "subtraction on ℕ truncates at 0: a - b is 0 whenever b ≥ a"
+            },
+            {
+              "checker": "nat-sub",
+              "location": "n - k",
+              "message": "subtraction on ℕ truncates at 0: a - b is 0 whenever b ≥ a"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "Finset.Icc 1 k",
+              "message": "Finset.Icc with a literal-adjusted bound: check whether the endpoint is included"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "6 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at n % k: modulo by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "h_few7",
+              "path": "attempts/20261203T140457Z-t1203r2-k-partial.1.witness",
+              "sha256": "9e5540b515fbfc5467521422d687f5e17377b370fe4fbea8d049b361ad2c8967"
+            }
+          ]
+        },
+        "message": "1 of 1 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "t1203r2-k",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "claude-code; agent K2, 2026-12-03 run 2 (t1203r2-k); includes Lean by agents K1 and K3 and by t1203-a, t1203-b, t1203-c",
+    "model": "claude-fable-5-1, claude-opus-5-5"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
