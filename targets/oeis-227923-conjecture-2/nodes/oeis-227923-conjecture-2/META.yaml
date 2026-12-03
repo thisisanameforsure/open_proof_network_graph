@@ -1,0 +1,33 @@
+schema: meta/v2
+id: oeis-227923-conjecture-2
+status: ready
+deps: []
+statement-hash: 1fcd9b56071dee2d3ef185408e49e442f06c554de9685058d6dd69a55bc838c1
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: nat-sub
+  location: 12 * x - 1
+  justification: 'cannot truncate: 1 < x gives 12x ≥ 24.'
+- checker: nat-sub
+  location: 6 * x - 1
+  justification: 'cannot truncate: 1 < x gives 6x ≥ 12.'
+- checker: nat-sub
+  location: 6 * y - 1
+  justification: 'cannot truncate: 1 < y gives 6y ≥ 12.'
+- checker: off-by-one-range
+  location: 1 < x
+  justification: 'from the docstring: ''with x and y distinct and greater than 1''
+    (strict).'
+- checker: off-by-one-range
+  location: 1 < y
+  justification: 'from the docstring: ''with x and y distinct and greater than 1''
+    (strict).'
+- checker: off-by-one-range
+  location: n > 4
+  justification: 'verbatim from the docstring: ''Any integer n > 4 not equal to 13
+    can be written as x + y'' (n = 13 excluded by h13).'
