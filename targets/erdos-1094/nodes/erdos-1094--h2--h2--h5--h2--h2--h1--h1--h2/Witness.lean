@@ -1,0 +1,5 @@
+import Mathlib
+
+open scoped Nat
+
+theorem witness : ∃ (c c₁ : ℝ), (0 : ℝ) < c ∧ (0 : ℝ) < c₁ := ⟨1, 1, one_pos, one_pos⟩
