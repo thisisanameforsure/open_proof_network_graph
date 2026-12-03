@@ -1,0 +1,159 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code (agent V1 of the 2026-12-03 run 2, shifts 1 and 2; holes, certificates and quotient assembly by V2, amplification by V1, max-cut argument and review by V3; lead-directed)",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-1",
+      "claude-opus-5-5"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "9b1795c1ab70e0537898ec1d1d3a56129be1252b9a5065de04a6ce2893d12938",
+  "graph_commit": "f9a549400e9b2af6f6a709f9e507695fe3933009",
+  "graph_id": "vizing-conjecture",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "f9a549400e9b2af6f6a709f9e507695fe3933009",
+  "model_and_tooling": "claude-opus-5-5 and claude-fable-5-1 Claude Code (agent V1, 2026-12-03 run 2)",
+  "network_commit": "36c61b98269d9db759f889a6b2c95f1b0c8990d9",
+  "node_id": "vizing-conjecture--h3",
+  "precheck_attestation": {
+    "hash": "0f58a65e602f2405b6594cd5d9621a9d182386e63a30775bfc9907040d804dc4",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T14:59:46Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQL5Kz60PjbRJKExNbNzmbN2Xv9VSCTGFiHfrSNa8MHtmuqWiUc\nr9lDlJzD9tpuKJ5V1Wy/UhOvNu6aG9/yJATQ4=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "a57776e9e13e6d4ae60146d29e7ba37f3eb67437e75abb7c5ac916d994abf481",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261203T143116Z-t1203r2-v-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261203T143116Z-t1203r2-v-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-partial",
+        "details": {
+          "holes": [
+            "sun",
+            "critical"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: vizing_conjecture__h3 declares ∀ {α β : Type} [Fintype α] [Fintype β] [inst : DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β)\n  (S : Finset α) (k : ℕ) (D : Finset (α × β)),\n  3 ≤ k →\n    (∀ (X : Finset α), (∀ s ∈ S, s ∈ X ∨ ∃ x ∈ X, G.Adj s x) → k ≤ X.card) →\n      (∀ s ∈ S, ∃ X, (∀ t ∈ S.erase s, t ∈ X ∨ ∃ x ∈ X, G.Adj t x) ∧ X.card < k) →\n        (∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, G.Adj a b ∧ G.Adj b c ∧ a ≠ c ∧ ¬G.Adj a c) →\n          (∀ (S₁ S₂ : Finset α),\n              S₁.Nonempty →\n                S₂.Nonempty →\n                  S₁ ∪ S₂ = S →\n                    Disjoint S₁ S₂ → ∃ s₁ ∈ S₁, ∃ s₂ ∈ S₂, ∃ x, (x = s₁ ∨ G.Adj s₁ x) ∧ (x = s₂ ∨ G.Adj s₂ x)) →\n            (∀ s ∈ S, ∀ (b : β), (s, b) ∈ D ∨ ∃ p ∈ D, (G □ H).Adj (s, b) p) → k * H.dominationNumber ≤ D.card; 2 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "off-by-one-range",
+              "location": "3 ≤ k",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "skeleton-hole"
+        },
+        "message": "1 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: off-by-one-range at 3 ≤ k: comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "sun",
+              "path": "attempts/20261203T143116Z-t1203r2-v-partial.1.witness",
+              "sha256": "e3229fc0d45ff817266608ba81be96354ad33ecb069a507c30139491c0fa6c04"
+            },
+            {
+              "hole": "critical",
+              "path": "attempts/20261203T143116Z-t1203r2-v-partial.2.witness",
+              "sha256": "0bce578a0f6686a3730a19f268ccdd0850e28022beccb093b95ae07a17a6eb8e"
+            }
+          ]
+        },
+        "message": "2 of 2 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "t1203r2-v",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code (agent V1, 2026-12-03 run 2)",
+    "model": "claude-opus-5-5 and claude-fable-5-1"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
