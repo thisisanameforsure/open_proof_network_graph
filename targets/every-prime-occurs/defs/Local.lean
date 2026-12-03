@@ -1,0 +1,57 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+/-! Ported mechanically from `FormalConjectures/OEIS/945.lean` at registry commit d8d031d4998c78575159ccab9a7a9e95ce043883 (google-deepmind/formal-conjectures, Apache-2.0) by gate/tools/wave.py (F14-T19): the file's own definitions, without the conjectures it states and their tests. The module syntax is stripped so the gate elaborates it under `import Mathlib`; nothing else is changed. -/
+
+/-!
+# Euclid-Mullin sequence
+
+The Euclid-Mullin sequence starts with $a(1) = 2$. Each subsequent term is the smallest prime
+factor of one plus the product of all preceding terms. We extend the sequence by $a(0) = 1$ and
+write $b(n)$ for the product of the first $n$ official terms.
+
+*References:*
+- [A000945](https://oeis.org/A000945)
+- [Mullin63] A. A. Mullin,
+  ["Research Problem 8 (ii)"](https://doi.org/10.1090/S0002-9904-1963-11017-4),
+  *Bull. Amer. Math. Soc.* **69** (1963), p. 737.
+- [Wagstaff93] S. S. Wagstaff, Jr.,
+  ["Computing Euclid's primes"](https://oeis.org/A000945/a000945_4.pdf),
+  *Bull. Institute Combin. Applications* **8** (1993), pp. 23-32.
+- [CrandallPomerance01] R. Crandall and C. Pomerance,
+  *Prime Numbers: A Computational Perspective*, Springer (2001), p. 6.
+- A. R. Booker, "A variant of the Euclid-Mullin sequence containing every prime,"
+  [arXiv:1605.08929](https://arxiv.org/abs/1605.08929), *Journal of Integer Sequences* **19**
+  (2016), Article 16.6.4.
+-/
+
+section
+
+namespace OeisA945
+
+/-- `b n` is the product of the first `n` terms of the Euclid-Mullin sequence. -/
+def b : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => b n * Nat.minFac (b n + 1)
+
+/-- The Euclid-Mullin sequence, extended by `a 0 = 1`. -/
+def a : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => Nat.minFac (b n + 1)
+
+end OeisA945
