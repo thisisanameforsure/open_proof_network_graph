@@ -1,0 +1,48 @@
+artifacts:
+  missing_lemmas: []
+contributor: t1203r2-v
+detail: 'Shown by exact integer computation, not in Lean. Let K be the graph on 0..11
+  with edges 0-2 0-5 0-8 0-10 1-6 1-8 1-10 1-11 2-6 2-7 2-10 3-4 3-9 4-5 4-7 4-10
+  5-6 5-8 5-9 5-10 6-8 6-9 6-10 7-11 9-11. K has domination number 4 and meets every
+  hypothesis of this node (connected, edge-maximal, no vertex pair whose identification
+  keeps the domination number). The best value 2*sum(u)/N of a triple certificate
+  of K is 146/37, below 4: a primal certificate and a dual solution on sets of at
+  most three vertices agree, both checked in integers. So with G = H = K neither certificate
+  alternative holds, and a proof of this node must prove the product inequality itself
+  for some pairs. The inequality does hold for K against every H with domination number
+  at most 36, by a finer certificate of value 147/37 whose costs also look at the
+  neighbouring layers (checked in integers, its lemma proved on paper and not in Lean):
+  147/37 gamma(H) is more than 4 gamma(H) - 1 there. The same route with one set fails
+  on 8 vertices and with pairs of sets on 10. The annex on the root vizing-conjecture
+  of the same day has the lemma, the table and the certificates.
+
+  '
+failure_class: route-dead-ends
+model_and_tooling: claude-opus-5-5, Claude Code; LP by HiGHS, integer checks in Python;
+  goal state from the network fast check
+node: vizing-conjecture--h5--h2
+outcome: refuted-route
+route: 'prove the first or second alternative outright: every critical graph G has
+  a triple certificate of value gamma(G)'
+route_class: direct-estimate
+schema: postmortem/v2
+terminal_goal_state: "α β : Type\ninst✝² : Fintype α\ninst_1✝ : Fintype β\ninst✝¹\
+  \ : DecidableEq α\ninst✝ : DecidableEq β\nG : SimpleGraph α\nH : SimpleGraph β\n\
+  hGc : G.Connected\nhHc : H.Connected\nhG : 4 ≤ G.dominationNumber\nhH : 4 ≤ H.dominationNumber\n\
+  hGm : ∀ (G' : SimpleGraph α), G < G' → G'.dominationNumber < G.dominationNumber\n\
+  hHm : ∀ (H' : SimpleGraph β), H < H' → H'.dominationNumber < H.dominationNumber\n\
+  hGd :\n  ∀ (m : ℕ) (G' : SimpleGraph (Fin m)) (f : α → Fin m),\n    m < Fintype.card\
+  \ α →\n      Function.Surjective f →\n        (∀ (a b : α), G.Adj a b → f a = f\
+  \ b ∨ G'.Adj (f a) (f b)) → G'.dominationNumber < G.dominationNumber\nhHd :\n  ∀\
+  \ (m : ℕ) (H' : SimpleGraph (Fin m)) (f : β → Fin m),\n    m < Fintype.card β →\n\
+  \      Function.Surjective f →\n        (∀ (a b : β), H.Adj a b → f a = f b ∨ H'.Adj\
+  \ (f a) (f b)) → H'.dominationNumber < H.dominationNumber\n⊢ ∃ u N,\n    0 < N ∧\n\
+  \      (∀ (X : Finset α) (F₁ F₂ : Finset (Finset α × Finset α × Finset α)),\n  \
+  \        (∀ p ∈ F₁,\n              ((∃ t ∈ p.1, t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj\
+  \ t b) ∨\n                ((∃ t ∈ p.2.1, t ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t\
+  \ b) ∨ ∃ l ∈ p.2.2, l ∈ X) →\n            (∀ p ∈ F₂,\n                ((∃ t ∈ p.1,\
+  \ t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj t b) ∧\n                  ((∃ t ∈ p.2.1, t\
+  \ ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t b) ∧\n                    ((∃ t ∈ p.1, t\
+  \ ∈ X) ∨ (∃ t ∈ p.2.1, t ∈ X) ∨ ∀ l ∈ p.2.2, l ∈ X ∨ ∃ b ∈ X, G.Adj l b)) →\n  \
+  \            ∑ p ∈ F₁, u p + ∑ p ∈ F₂, u p ≤ N * X.card) ∧\n        N * G.dominationNumber\
+  \ ≤ 2 * ∑ p, u p\n"
