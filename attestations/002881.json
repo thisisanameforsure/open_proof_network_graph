@@ -1,0 +1,120 @@
+{
+  "artifact_hash": "bd757c150b4c6f071ef19a8e6f92f9f0cc6c7b4dad00a1b29f55da65a9eaae82",
+  "automation": {
+    "framework": "Claude Code (claude-code), agent E3 of the 2026-12-03 run 2",
+    "method": "agent",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "tool_setup": "agent E3: convergent-reciprocal case; the argument is the one W. K. Cook prints in Reciprocal Mersenne Subseries (github.com/wcook04/plectis-erdos), with finite averages; Lean written independently by the agent on the fast check"
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "aab41299015cfc71128eb3f552c8f8f543d9cd9b717f8d33a1e926e22fe06625",
+  "graph_commit": "975969fcf86b6251590a89bc91cb8ed5c1540095",
+  "graph_id": "erdos-257",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "975969fcf86b6251590a89bc91cb8ed5c1540095",
+  "model_and_tooling": "claude-opus-5-5 claude-code",
+  "network_commit": "36c61b98269d9db759f889a6b2c95f1b0c8990d9",
+  "node_id": "variant-1188eb44",
+  "precheck_attestation": {
+    "hash": "66128e69204666a182ded63f1f031d087e71433299ec07ef385c35859e01188e",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T14:50:46Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQA8teD6n1A3p3J+qQdefoR96UOKsNrqhnVxKeCyFeXmjWY/eGB\nO/FR9ShDf38SbTMX+AZISoWqJ8WO4B3ZTg1gg=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "a3bcad462811ba62317c4ecb818d3dc90c45277535619767375037f21df79e16",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "div-zero",
+              "justification": "Real division; the divisor 2^n - 1 is zero only at n = 0, where Lean's junk value makes the term 0, so the sum is the sum over the positive elements, exactly as in the root's acknowledged division.",
+              "location": "1 / (2 ^ ↑n - 1)"
+            },
+            {
+              "checker": "div-zero",
+              "justification": "Real division by n; at n = 0 Lean's junk value makes the term 0, so an element 0 of A changes neither sum.",
+              "location": "1 / ↑↑n"
+            }
+          ]
+        },
+        "message": "2 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "t1203r2-e",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
