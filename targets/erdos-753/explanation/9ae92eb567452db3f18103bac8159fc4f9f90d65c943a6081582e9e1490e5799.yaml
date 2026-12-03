@@ -1,0 +1,420 @@
+schema: explanation/v1
+target: erdos-753
+supersedes: 3fd9c8682e59ea05ed2dfb9d09949dabd617fd7ed734bfc419a2ee04d21c0284
+author: opn-studio
+drafted_with: claude-opus-5-5 through opn-studio
+date: '2026-12-03'
+licence: CC-BY-4.0
+read_at: 52bf26d89b94f291d9e0363b057537fdbf616f5e
+title: 'Erdős problem 753: Alon''s graphs whose two choice numbers are both small'
+voice:
+  provider: polly-neural
+  voice_id: Matthew
+  rate: 86
+row_pause: 1.0
+media:
+  video: f882c8e8bd9e23fa760684c6b87c011b0dd87e1a22944e46a0cce623f3aa9e9f
+  manifest: e6b747344ad05e03f8a8c0c61660b1ae15e18403324c7ea7e9da2edea47f5ac9
+  captions: 83680ae4b6c7c69ee22436169cc4bb4ef39b4f3d11460d7279d4a0fb37dbf659
+  seconds: 427.767
+parts:
+- id: p1
+  title: Lists instead of colours
+  says: Defines choosability, shows why lists differ from colours, and states the question of Erdős, Rubin
+    and Taylor.
+  kind: part
+  statements:
+  - id: erdos-753
+    hash: 89d28fb6cf0fb3415aa30ea59691c511fb9940a5f8768b23da8496dfaf2ea62c
+  rows:
+  - id: p1r1
+    narration: A graph is k-choosable if, whatever list of k colours each vertex is given, some proper
+      colouring takes every vertex's colour from its own list.
+    screen: Title 'k-choosable'. A five-vertex graph; beside each vertex a small box holding a list of
+      colours. One colour per vertex is circled in turn, and each edge turns green when its ends differ.
+    context: false
+    speaks_formula: false
+  - id: p1r2
+    narration: Lists can defeat what two colours handle. On this complete bipartite graph, these three
+      lists of two colours on each side admit no proper choice.
+    screen: K_{3,3} drawn as two columns of three vertices. Lists {1,2}, {1,3}, {2,3} appear on both sides.
+      Attempted choices are tried; each attempt ends with a red edge whose ends share a colour.
+    context: true
+    speaks_formula: false
+  - id: p1r3
+    narration: The choice number is the least such k. The example shows it can exceed the chromatic number,
+      which for this bipartite graph is two.
+    screen: Same K_{3,3}, now properly two-coloured with plain colours on the left, beside the failed
+      list attempt on the right. Label ch(G) under a number line, with a marker moving from 2 to 3.
+    context: true
+    speaks_formula: false
+  - id: p1r4
+    narration: Erdős, Rubin and Taylor asked in 1979 whether a graph and its complement must have choice
+      numbers summing to a fixed power of n above the square root.
+    screen: 'A graph G and its complement side by side, sharing the same vertex set. Below, the question:
+      is there $c>0$ with $\mathrm{ch}(G)+\mathrm{ch}(\overline G)>n^{1/2+c}$ for every G on n vertices?
+      A plot of the curve $n^{1/2+c}$ above $n^{1/2}$.'
+    context: false
+    speaks_formula: false
+  - id: p1r5
+    narration: For ordinary colourings, the sum over a graph and its complement is at least of the order
+      on screen. The question asks whether lists force a polynomially larger sum.
+    screen: 'Same plot. A lower curve labelled ''chromatic numbers: about $\sqrt n$'' is drawn first;
+      then the higher curve from the question appears with a gap shaded between them.'
+    context: true
+    speaks_formula: false
+- id: p2
+  title: The answer and the map
+  says: States Alon's negative answer, names the complete multipartite graph that gives it, and lays out
+    the four steps of the proof.
+  kind: part
+  statements:
+  - id: erdos-753--h1
+    hash: 2b03e1fcebbcb2819068605799f35ee55c6e3d6079b4251bb8a4eb952a38cae4
+  rows:
+  - id: p2r1
+    narration: The answer is no. For every number of vertices from two on, some graph has choice numbers
+      summing to order the square root, up to a logarithmic factor.
+    screen: 'Statement of Corollary 1.2 in a box: $\exists b>0\ \forall n\ge2\ \exists G:\ \mathrm{ch}(G)+\mathrm{ch}(\overline
+      G)\le b\sqrt n\sqrt{\log n}$.'
+    context: false
+    speaks_formula: false
+  - id: p2r2
+    narration: 'The graph is complete multipartite: classes of equal size, edges exactly between different
+      classes. Its complement is a disjoint union of cliques, one per class.'
+    screen: 'r blobs of m dots each, every pair of dots in different blobs joined. The edges then fade
+      out and each blob fills in with its own internal edges: the complement, r separate cliques.'
+    context: false
+    speaks_formula: false
+  - id: p2r3
+    narration: The complement costs the class size. The graph itself costs the class count times a logarithmic
+      factor in the class size. Balancing these two prices gives the bound.
+    screen: 'A balance scale. Left pan: ''complement: m''. Right pan: ''graph: about $r\log m$''. A slider
+      for the class size moves until the pans level, with $rm=n$ fixed.'
+    context: false
+    speaks_formula: false
+  - id: p2r4
+    narration: Four steps. First, the complement. Second, the upper bound for the multipartite graph.
+      Third, fitting it to exactly n vertices. Fourth, comparing with the power of n.
+    screen: 'A map of four boxes in a row: ''complement is m-choosable'', ''Prop 2.1: $\mathrm{ch}(K_{m*r})\le
+      c\,r\log m$'' (drawn largest, split into Case 1 and halving), ''Cor 1.2: n vertices'', ''root: $n^{1/2+\varepsilon}$''.
+      Arrows join them.'
+    context: false
+    speaks_formula: false
+  - id: p2r5
+    narration: The key idea is to deal colours out to the classes at random, so each class gets colours
+      that only it may use. That is the step to watch.
+    screen: The map again with the Prop 2.1 box highlighted. Inside it, a pile of colour cards being dealt
+      into the r blobs.
+    context: false
+    speaks_formula: false
+- id: p3
+  title: The complement is cheap
+  says: The complement of the multipartite graph is m-choosable, by Hall's theorem on each clique.
+  kind: part
+  statements:
+  - id: erdos-753--h1--h2
+    hash: 057d97e1ca563ab673512b8d546b6a3b35b0e924912b23a01a99b61a4d487eaa
+  rows:
+  - id: p3r1
+    narration: 'First box on the map: the complement. It is the easy half, and it fixes the price there
+      at the class size.'
+    screen: 'The four-box map, first box lit. Beside it the complement picture from before: r separate
+      cliques of m vertices.'
+    context: false
+    speaks_formula: false
+  - id: p3r2
+    narration: Different cliques are not joined, so each clique can be coloured on its own, ignoring all
+      the others.
+    screen: The r cliques; one is enlarged while the rest grey out. Lists of m colours appear beside its
+      m vertices.
+    context: false
+    speaks_formula: false
+  - id: p3r3
+    narration: Inside one clique there are m vertices, each with m colours. Hall's condition holds at
+      once, so the lists have distinct representatives.
+    screen: 'Bipartite picture: m vertices on the left, the union of their lists on the right. A matching
+      is drawn edge by edge, each vertex to a distinct colour in its list.'
+    context: false
+    speaks_formula: false
+  - id: p3r4
+    narration: 'Established: distinct colours inside each clique and no edges between cliques make a proper
+      colouring. The complement is m-choosable.'
+    screen: All r cliques coloured, each internally with distinct colours, colours repeating freely across
+      cliques. A tick appears on the first map box.
+    context: false
+    speaks_formula: false
+- id: p4
+  title: 'Few classes: deal the colours out'
+  says: When lists exceed the number of classes times the log of the vertex count, a random assignment
+    of colours to classes, counted rather than sampled in Lean, gives a list colouring.
+  kind: part
+  statements:
+  - id: erdos-753--h1--h1--h3
+    hash: e2f1ff04276bcfff334a12883d2b4a567f5a4984da34f7a91377034f4294f6f4
+  rows:
+  - id: p4r1
+    narration: 'Second box, the core: bounding the choice number of the multipartite graph. We start with
+      the case where the classes are not too many.'
+    screen: Map with the Prop 2.1 box lit, its 'Case 1' half highlighted. The r blobs of m dots, every
+      vertex carrying a list of k colours.
+    context: false
+    speaks_formula: false
+  - id: p4r2
+    narration: Vertices in one class are not adjacent, so they may share colours. The only danger is a
+      colour used in two different classes.
+    screen: 'Two blobs. Two vertices in the same blob both take red: no warning. A vertex in another blob
+      takes red: the edge between them flashes.'
+    context: false
+    speaks_formula: false
+  - id: p4r3
+    narration: So deal every colour to one class, and allow a colour only in its own class. Any choice
+      from the allowed colours is then automatically proper.
+    screen: Colour cards fly into the blobs. Each vertex's list dims all colours dealt elsewhere; one
+      remaining colour per vertex is circled. All cross edges turn green.
+    context: false
+    speaks_formula: false
+  - id: p4r4
+    narration: A vertex fails if none of its colours lands in its own class. That chance decays exponentially
+      in the list length divided by the number of classes.
+    screen: 'One vertex with its list of k cards; each card shows a spinner with r sectors, one sector
+      its own class. A bar labelled ''chance all miss'' shrinks as k grows: $(1-\tfrac1r)^k\le e^{-k/r}$.'
+    context: false
+    speaks_formula: false
+  - id: p4r5
+    narration: 'Established: once lists are longer than the threshold on screen, a union bound leaves
+      a good dealing. Lean counts maps instead of using probability.'
+    screen: 'Threshold at the top: $r\log(rm)<k$. A row of $r^n$ boxes, one per dealing. Bad dealings
+      for each vertex are shaded; even stacked, the shaded boxes do not cover the row. One unshaded box
+      is picked: $rm\,(r-1)^k<r^k$.'
+    context: false
+    speaks_formula: false
+- id: p5
+  title: 'Many classes: one halving step'
+  says: Case 1 is too costly when classes outnumber the class size; splitting the classes and the colours
+    into two halves, with a tail bound proved by counting, reduces to a graph with half the classes.
+  kind: part
+  statements:
+  - id: erdos-753--h1--h1--h4
+    hash: 771bf4863f907377a95fd1338b07a20336f9da0ff425193ce2ee79e95ebde3fd
+  rows:
+  - id: p5r1
+    narration: Case one pays a logarithm in the total vertex count. With far more classes than the class
+      size, that logarithm is driven by the class count, which costs too much.
+    screen: 'Plot against the number of classes: the Case 1 cost $r\log(rm)$ and the target $r\log m$.
+      The curves separate once r passes m; the gap is shaded.'
+    context: false
+    speaks_formula: false
+  - id: p5r2
+    narration: So split. Divide the classes into two halves, and divide the colours into two parts, one
+      part reserved for each half.
+    screen: The 2r blobs drawn in two rows, a dividing line between them. Colour cards are tossed onto
+      the left or the right; each vertex's list splits into kept and lost cards.
+    context: false
+    speaks_formula: false
+  - id: p5r3
+    narration: Each vertex should keep nearly half its list on its own side, losing at most a two-thirds
+      power of the list length beyond half.
+    screen: One vertex's list of s cards as a bar. A marker at half, and a slightly lower marker labelled
+      $s'\le \frac s2-\frac{s^{2/3}}2$. The kept portion fills past the lower marker.
+    context: false
+    speaks_formula: false
+  - id: p5r4
+    narration: A random split fails for one vertex with chance exponentially small in a fractional power
+      of the list length. The step's hypothesis makes the union bound work.
+    screen: 'Row of $2^{|U|}$ boxes, one per split. Bad splits for each vertex form a thin shaded strip
+      of relative size $e^{-s^{1/3}/2}$; $2rm$ strips together still leave boxes free. Lean label: tail
+      bound proved by counting with exponential weights.'
+    context: false
+    speaks_formula: false
+  - id: p5r5
+    narration: 'Established: each half is a smaller multipartite graph with shorter lists, and colours
+      on the two sides never clash. Choosability passes from half the classes to all of them.'
+    screen: The two rows coloured separately from their kept colours; edges between rows turn green because
+      one colour is in the left part, the other in the right.
+    context: false
+    speaks_formula: false
+- id: p6
+  title: Repeating the halving
+  says: Iterating the halving down to Case 1 loses only a constant factor in list length; rounding, monotonicity
+    and a trivial bound complete Proposition 2.1.
+  kind: part
+  statements:
+  - id: erdos-753--h1--h1--h5
+    hash: 0297260d93f58bd32a466047c325896acfba71432d2a277264f53feeb923c765
+  - id: erdos-753--h1--h1
+    hash: db966417d4124190c3ed8c45983182e3029750da3d9f882f1b428cc4a9c2bee5
+  - id: erdos-753--h1--h1--h1
+    hash: 43acfb0c6fa2ddc214006012e6424297351397493633e7cd7a6025c7f9e07fb5
+  - id: erdos-753--h1--h1--h2
+    hash: abe3c82ec487fdbc4e7493989cd0c341cb66a95f799913cbb253a09dbcb97b53
+  rows:
+  - id: p6r1
+    narration: Halve repeatedly until the classes number about the class size, then finish with case one.
+      The question is how much list length the repeated losses eat.
+    screen: 'A binary tree: the full graph at the root, halves below, down to leaves with about m classes
+      each. Beside each level, the list length $s_i$ as a bar, roughly halving per level.'
+    context: false
+    speaks_formula: false
+  - id: p6r2
+    narration: In cube-root terms, each halving subtracts only a bounded amount, and these losses add
+      up to a constant. So the final lists keep a fixed fraction of their ideal length.
+    screen: Same tree. Next to each level, a thin red sliver shows the loss below exact halving. The slivers
+      sum to a short red bar compared with the bar for $s_0/2^j$.
+    context: false
+    speaks_formula: false
+  - id: p6r3
+    narration: The paper's next list size is the smallest one left, already a whole number. Lean rounds
+      a threshold down instead, losing up to one each step; its constant is eight.
+    screen: 'Left: four vertices'' remaining lists as rows of unit squares, a dashed line at the threshold
+      $\frac s2-\frac{s^{2/3}}2$; the shortest row is outlined and labelled ''paper: smallest list'',
+      and a second line moves left from the threshold to a whole number, labelled ''Lean: rounds down''.
+      Right: the paper''s $s_j\ge((s_0/2^j)^{1/3}-4)^3$; under it the Lean''s recurrence with an extra
+      $-1$ and $s_j\ge((s_0/2^j)^{1/3}-8)^3$.'
+    context: false
+    speaks_formula: false
+  - id: p6r4
+    narration: 'At every level the halving condition holds: lists stay long enough that the exponential
+      beats the vertex count. The paper leaves this comparison to the reader.'
+    screen: Plot of the vertex count, polynomial in the cube root u, against an exponential in u; the
+      exponential overtakes from u at least 120 on. A tick appears at each tree level.
+    context: false
+    speaks_formula: false
+  - id: p6r5
+    narration: 'Removing classes cannot hurt, so the class count rounds up to a power of two; small classes
+      use the trivial bound. Established: Proposition 2.1, with a large explicit constant.'
+    screen: 'The Prop 2.1 box on the map gets its tick: $\mathrm{ch}(K_{m*r})\le c\,r\log m$. Small inset:
+      extra classes added to reach $2^a$, then greyed out.'
+    context: false
+    speaks_formula: false
+- id: p7
+  title: Fitting the graph to n vertices
+  says: Choosing integer class size and class count, and passing to an induced subgraph, gives Corollary
+    1.2 for every n at least two.
+  kind: part
+  statements:
+  - id: erdos-753--h1
+    hash: 2b03e1fcebbcb2819068605799f35ee55c6e3d6079b4251bb8a4eb952a38cae4
+  - id: erdos-753--h1--h3
+    hash: b46c528e5fbebb504ca2de8adbb05890954f15db4a631a3d2a9cd6b9a69f15ee
+  rows:
+  - id: p7r1
+    narration: 'Third box: the sizes. Take the class size shown on screen, rounded up, and just enough
+      classes to hold n vertices.'
+    screen: Map, third box lit. The balance scale from before, now with $m=\lceil\sqrt n\sqrt{\log n}\rceil$
+      and $r=\lceil n/m\rceil$ written on the slider.
+    context: false
+    speaks_formula: false
+  - id: p7r2
+    narration: Then the complement's price and the graph's price come out of the same order, so their
+      sum is a constant multiple of the target size.
+    screen: 'Two bars: ''complement: m'' and ''graph: $c\,r\log m$'', both under one dashed line labelled
+      $O(\sqrt n\sqrt{\log n})$. Stacked, they stay under $(2c+2)\sqrt n\sqrt{\log n}$.'
+    context: false
+    speaks_formula: false
+  - id: p7r3
+    narration: 'The paper omits rounding, as it says it will. Lean writes it out: keep any n vertices
+      of the larger graph, an induced subgraph, which inherits both list sizes.'
+    screen: The r blobs, slightly over-full; n dots are selected and the rest grey out. The induced edges
+      stay; the same picture for the complement, with its cliques cut down.
+    context: false
+    speaks_formula: false
+  - id: p7r4
+    narration: 'Proposition 2.1 has no restriction on the number of classes, so the rounding needs no
+      case check. Established: Corollary 1.2, for every n from two on.'
+    screen: 'Third map box ticked. Note on screen: n starts at 2 since $\log 1=0$.'
+    context: false
+    speaks_formula: false
+- id: p8
+  title: From the corollary to the question
+  says: A threshold beyond which the constant and the square-root-of-log factor are absorbed into any
+    extra power of n gives the root statement.
+  kind: part
+  statements:
+  - id: erdos-753
+    hash: 89d28fb6cf0fb3415aa30ea59691c511fb9940a5f8768b23da8496dfaf2ea62c
+  rows:
+  - id: p8r1
+    narration: 'Last box: the question''s own form. The logarithmic factor and the constant must disappear
+      into any small extra power of n.'
+    screen: Map, fourth box lit. Plot of the corollary's bound and of $n^{1/2+\varepsilon}$ for a small
+      epsilon; at first the bound lies above.
+    context: false
+    speaks_formula: false
+  - id: p8r2
+    narration: The logarithm grows slower than any power. Lean uses the library bound comparing it with
+      a small power, then takes square roots.
+    screen: 'Same plot with an inset: $\log n$ against $n^{\varepsilon}/\varepsilon$, the power staying
+      above. The square-root bar shrinks to $n^{\varepsilon/2}/\sqrt\varepsilon$.'
+    context: false
+    speaks_formula: false
+  - id: p8r3
+    narration: The constant is absorbed the same way, past an explicit threshold. The paper treats this
+      as evident; Lean writes the threshold down.
+    screen: The two curves in the main plot cross; a vertical line marks $N=\max(2,\lceil K^{2/\varepsilon}\rceil)$,
+      and to its right the bound stays below.
+    context: false
+    speaks_formula: false
+  - id: p8r4
+    narration: 'Established: for every positive epsilon and all large n, some graph has choice numbers
+      summing below any power of n exceeding the square root.'
+    screen: 'Fourth map box ticked. The root statement in a box: $\forall\varepsilon>0\ \exists N\ \forall
+      n\ge N\ \exists G,k,l$ with G k-choosable, complement l-choosable, $k+l\le n^{1/2+\varepsilon}$.'
+    context: false
+    speaks_formula: false
+- id: p9
+  title: What was checked
+  says: Summarises what Lean verified and where the formal statements differ from or sharpen Alon's paper.
+  kind: part
+  statements:
+  - id: erdos-753
+    hash: 89d28fb6cf0fb3415aa30ea59691c511fb9940a5f8768b23da8496dfaf2ea62c
+  - id: erdos-753--h1
+    hash: 2b03e1fcebbcb2819068605799f35ee55c6e3d6079b4251bb8a4eb952a38cae4
+  - id: erdos-753--h1--h1
+    hash: db966417d4124190c3ed8c45983182e3029750da3d9f882f1b428cc4a9c2bee5
+  - id: erdos-753--h1--h1--h3
+    hash: e2f1ff04276bcfff334a12883d2b4a567f5a4984da34f7a91377034f4294f6f4
+  - id: erdos-753--h1--h1--h4
+    hash: 771bf4863f907377a95fd1338b07a20336f9da0ff425193ce2ee79e95ebde3fd
+  - id: erdos-753--h1--h1--h5
+    hash: 0297260d93f58bd32a466047c325896acfba71432d2a277264f53feeb923c765
+  - id: erdos-753--h1--h3
+    hash: b46c528e5fbebb504ca2de8adbb05890954f15db4a631a3d2a9cd6b9a69f15ee
+  rows:
+  - id: p9r1
+    narration: 'Checked in Lean: the whole chain, from Hall''s theorem and the two counting arguments
+      up to the negative answer. The definitions of lists and choosability are the project''s own.'
+    screen: 'The four-box map, all ticked, with the leaf nodes underneath: trivial bound, monotonicity,
+      Case 1, halving step, recurrence, complement, induced subgraph.'
+    context: false
+    speaks_formula: false
+  - id: p9r2
+    narration: Lean says choosable for some k below the bound, instead of speaking of the least such k.
+      It is the same claim without an infimum.
+    screen: 'Two lines side by side: paper ''$\mathrm{ch}(G)\le x$'', Lean ''$G$ is $k$-choosable for
+      some $k\le x$'', joined by an equals sign.'
+    context: false
+    speaks_formula: false
+  - id: p9r3
+    narration: Probability is replaced by counting maps and subsets, and the binomial tail estimate the
+      paper quotes is proved here.
+    screen: The row of boxes from the union bounds, now labelled 'count' instead of 'probability'; the
+      tail-bound strip gets a 'proved' stamp.
+    context: false
+    speaks_formula: false
+  - id: p9r4
+    narration: Lean starts Corollary 1.2 at two vertices, since at one the bound is zero. Its recurrence
+      has eight for the paper's four; constants are explicit; case one allows many classes.
+    screen: 'A checklist with four items ticking in turn, each with the paper''s version beside it in
+      grey: Corollary 1.2 for $n\ge2$ (paper: every $n$); recurrence constant 8 (paper: 4); explicit $c$
+      and $N$ (paper: c large enough); Case 1 needs only $r\log(rm)<k$ (paper: $r\le m$).'
+    context: false
+    speaks_formula: false
+  - id: p9r5
+    narration: Only the upper bound for the multipartite graph is used in this answer. Alon's matching
+      lower bound, which completes Theorem 1.1, is also proved in Lean on this record.
+    screen: Theorem 1.1 drawn as two halves; the upper half, Proposition 2.1, is lit and ticked; then
+      the lower half, Proposition 3.1, is ticked too, with the note 'proved, not needed here'.
+    context: false
+    speaks_formula: false
