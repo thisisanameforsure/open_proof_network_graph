@@ -1,0 +1,1847 @@
+{
+  "artifact": {
+    "hash": "fca74ec351d5c6124c53af39e6c85332dcd932cfc56dac253b89bfe218cd794b",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node": "vizing-conjecture--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (D : Finset β), IsNDominatingSet H.dominationNumber D",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "V'",
+            "type": {
+              "printed": "reliable",
+              "text": "Finset β",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hVd",
+            "type": {
+              "printed": "reliable",
+              "text": "H.IsDominating (↑V' : Set β)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hVc",
+            "type": {
+              "printed": "reliable",
+              "text": "V'.card = H.dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 178,
+        "start_line": 178
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.exists_isNDominatingSet_dominationNumber"
+        ],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "h ∈ (↑V' : Set β)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ w ∈ V', h = w ∨ H.Adj h w",
+              "truncated": false
+            }
+          },
+          "id": "hex.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 183,
+            "start_line": 183
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_coe",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              },
+              {
+                "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                "name": "Or.inl",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "w",
+                "type": {
+                  "printed": "reliable",
+                  "text": "β",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hw",
+                "type": {
+                  "printed": "reliable",
+                  "text": "w ∈ (↑V' : Set β)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hadj",
+                "type": {
+                  "printed": "reliable",
+                  "text": "H.Adj h w",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ w ∈ V', h = w ∨ H.Adj h w",
+              "truncated": false
+            }
+          },
+          "id": "hex.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 184,
+            "start_line": 184
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_coe",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              },
+              {
+                "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                "name": "Or.inr",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (h : β), ∃ w ∈ V', h = w ∨ H.Adj h w",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hex",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (h : β), ∃ w ∈ V', h = w ∨ H.Adj h w",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hex",
+      "kind": "have",
+      "name": "hex",
+      "span": {
+        "end_line": 184,
+        "start_line": 180
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The adjacency relation of a simple graph.",
+            "name": "SimpleGraph.Adj",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "k ≤ ∅.card",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hk0",
+                "type": {
+                  "printed": "unreliable",
+                  "text": "k ≤ ∅.card",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "k * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s3.hk0",
+          "kind": "have",
+          "name": "hk0",
+          "span": {
+            "end_line": 187,
+            "start_line": 187
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hS",
+            "type": {
+              "printed": "reliable",
+              "text": "S = ∅",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 189,
+        "start_line": 187
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.card_empty",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.le_zero",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (u w : α), w ∈ cl u ↔ w ∈ S ∧ (w = u ∨ G.Adj u w)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcl",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (u w : α), w ∈ cl u ↔ w ∈ S ∧ (w = u ∨ G.Adj u w)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hcl",
+      "kind": "have",
+      "name": "hcl",
+      "span": {
+        "end_line": 193,
+        "start_line": 192
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The adjacency relation of a simple graph.",
+            "name": "SimpleGraph.Adj",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (C : Finset α), C ∈ Cs ↔ ∃ u ∈ S, cl u = C",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hCs",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (C : Finset α), C ∈ Cs ↔ ∃ u ∈ S, cl u = C",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hCs",
+      "kind": "have",
+      "name": "hCs",
+      "span": {
+        "end_line": 196,
+        "start_line": 195
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (C : Finset α) (q : α × β), q ∈ Dc C ↔ q ∈ D ∧ q.1 ∈ C",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hDc",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (C : Finset α) (q : α × β), q ∈ Dc C ↔ q ∈ D ∧ q.1 ∈ C",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hDc",
+      "kind": "have",
+      "name": "hDc",
+      "span": {
+        "end_line": 199,
+        "start_line": 198
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(∃ (a : α × β), (a ∈ D ∧ a.1 ∈ C) ∧ a.2 = h) → ∃ u ∈ C, (u, h) ∈ D",
+              "truncated": false
+            }
+          },
+          "id": "hPc.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 206,
+            "start_line": 205
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(∃ u ∈ C, (u, h) ∈ D) → ∃ (a : α × β), (a ∈ D ∧ a.1 ∈ C) ∧ a.2 = h",
+              "truncated": false
+            }
+          },
+          "id": "hPc.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 208,
+            "start_line": 207
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (C : Finset α) (h : β), h ∈ Pc C ↔ ∃ u ∈ C, (u, h) ∈ D",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hPc",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (C : Finset α) (h : β), h ∈ Pc C ↔ ∃ u ∈ C, (u, h) ∈ D",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hPc",
+      "kind": "have",
+      "name": "hPc",
+      "span": {
+        "end_line": 208,
+        "start_line": 201
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.mem_image",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ u ∈ S, cl u = C",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "u",
+                "type": {
+                  "printed": "reliable",
+                  "text": "α",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hu",
+                "type": {
+                  "printed": "reliable",
+                  "text": "u ∈ S",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hC",
+                "type": {
+                  "printed": "reliable",
+                  "text": "cl u ∈ Cs",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "rep (cl u) ∈ cl u",
+              "truncated": false
+            }
+          },
+          "id": "hrep.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 212,
+            "start_line": 212
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(cl u).Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hne",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(cl u).Nonempty",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "rep (cl u) ∈ cl u",
+              "truncated": false
+            }
+          },
+          "id": "hrep.hne",
+          "kind": "have",
+          "name": "hne",
+          "span": {
+            "end_line": 213,
+            "start_line": 213
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+                "name": "Finset.Nonempty",
+                "tags": []
+              },
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              },
+              {
+                "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                "name": "Or.inl",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ C ∈ Cs, rep C ∈ C",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hrep",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ C ∈ Cs, rep C ∈ C",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hrep",
+      "kind": "have",
+      "name": "hrep",
+      "span": {
+        "end_line": 215,
+        "start_line": 210
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "dif_pos",
+            "tags": []
+          },
+          {
+            "doc": "Show that an element extracted from `P : ∃ a, p a` using `P.choose` satisfies `p`.",
+            "name": "Exists.choose_spec",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (v : β) (q : α × β), q ∈ Dout v ↔ q ∈ D ∧ q.1 ∉ S ∧ f q.2 = v",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hDout",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v : β) (q : α × β), q ∈ Dout v ↔ q ∈ D ∧ q.1 ∉ S ∧ f q.2 = v",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hDout",
+      "kind": "have",
+      "name": "hDout",
+      "span": {
+        "end_line": 219,
+        "start_line": 218
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(∃ (a : α × β), (a ∈ D ∧ a.1 ∉ S ∧ f a.2 = v) ∧ a.1 = u') → ∃ (h : β), f h = v ∧ u' ∉ S ∧ (u', h) ∈ D",
+                  "truncated": false
+                }
+              },
+              "id": "hXdom.s1.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 233,
+                "start_line": 232
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(∃ (h : β), f h = v ∧ u' ∉ S ∧ (u', h) ∈ D) → ∃ (a : α × β), (a ∈ D ∧ a.1 ∉ S ∧ f a.2 = v) ∧ a.1 = u'",
+                  "truncated": false
+                }
+              },
+              "id": "hXdom.s1.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 235,
+                "start_line": 234
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                    "name": "And.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                    "name": "rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (u' : α), u' ∈ Finset.image Prod.fst (Dout v) ↔ ∃ (h : β), f h = v ∧ u' ∉ S ∧ (u', h) ∈ D",
+              "truncated": false
+            }
+          },
+          "id": "hXdom.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 235,
+            "start_line": 229
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.mem_image",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(∃ (a : Finset α), (a ∈ Cs ∧ ∀ (h : β), f h = v → h ∈ Pc a ∨ ∃ h' ∈ Pc a, H.Adj h h') ∧ rep a = u') →\n  ∃ C ∈ Cs, (∀ (h : β), f h = v → h ∈ Pc C ∨ ∃ h' ∈ Pc C, H.Adj h h') ∧ rep C = u'",
+                  "truncated": false
+                }
+              },
+              "id": "hXdom.s2.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 240,
+                "start_line": 239
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                    "name": "rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(∃ C ∈ Cs, (∀ (h : β), f h = v → h ∈ Pc C ∨ ∃ h' ∈ Pc C, H.Adj h h') ∧ rep C = u') →\n  ∃ (a : Finset α), (a ∈ Cs ∧ ∀ (h : β), f h = v → h ∈ Pc a ∨ ∃ h' ∈ Pc a, H.Adj h h') ∧ rep a = u'",
+                  "truncated": false
+                }
+              },
+              "id": "hXdom.s2.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 242,
+                "start_line": 241
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                    "name": "And.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                    "name": "rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (u' : α),\n  u' ∈ Finset.image rep ({C ∈ Cs | cov C v}) ↔\n    ∃ C ∈ Cs, (∀ (h : β), f h = v → h ∈ Pc C ∨ ∃ h' ∈ Pc C, H.Adj h h') ∧ rep C = u'",
+              "truncated": false
+            }
+          },
+          "id": "hXdom.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 242,
+            "start_line": 236
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.mem_image",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_filter",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (v : β), ∀ s ∈ S, s ∈ X v ∨ ∃ x ∈ X v, G.Adj s x",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hXdom",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v : β), ∀ s ∈ S, s ∈ X v ∨ ∃ x ∈ X v, G.Adj s x",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hXdom",
+      "kind": "have",
+      "name": "hXdom",
+      "span": {
+        "end_line": 242,
+        "start_line": 225
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The adjacency relation of a simple graph.",
+            "name": "SimpleGraph.Adj",
+            "tags": []
+          },
+          {
+            "doc": "`image f s` is the forward image of `s` under `f`.",
+            "name": "Finset.image",
+            "tags": []
+          },
+          {
+            "doc": "The first element of a pair.",
+            "name": "Prod.fst",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ v ∈ V', k ≤ (X v).card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hk",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ v ∈ V', k ≤ (X v).card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hk",
+      "kind": "have",
+      "name": "hk",
+      "span": {
+        "end_line": 243,
+        "start_line": 243
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (v : β), (X v).card ≤ (Dout v).card + {C ∈ Cs | cov C v}.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hXcard",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (v : β), (X v).card ≤ (Dout v).card + {C ∈ Cs | cov C v}.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hXcard",
+      "kind": "have",
+      "name": "hXcard",
+      "span": {
+        "end_line": 246,
+        "start_line": 244
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.card_union_le",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.add_le_add",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.card_image_le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ v ∈ V', (Dout v).card = {q ∈ D | q.1 ∉ S}.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsum1",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ v ∈ V', (Dout v).card = {q ∈ D | q.1 ∉ S}.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hsum1",
+      "kind": "have",
+      "name": "hsum1",
+      "span": {
+        "end_line": 249,
+        "start_line": 248
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ v ∈ V', {C ∈ Cs | cov C v}.card = ∑ C ∈ Cs, {v ∈ V' | cov C v}.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsum2",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ v ∈ V', {C ∈ Cs | cov C v}.card = ∑ C ∈ Cs, {v ∈ V' | cov C v}.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hsum2",
+      "kind": "have",
+      "name": "hsum2",
+      "span": {
+        "end_line": 252,
+        "start_line": 250
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (v : β), cov C v → ∀ (h : β), f h = v → h ∈ Pc C ∨ ∃ h' ∈ Pc C, H.Adj h h'",
+              "truncated": false
+            }
+          },
+          "id": "hsum3.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 258,
+            "start_line": 257
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(Pc C).card ≤ (Dc C).card",
+              "truncated": false
+            }
+          },
+          "id": "hsum3.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 260,
+            "start_line": 259
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.card_image_le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ C ∈ Cs, {v ∈ V' | cov C v}.card ≤ (Dc C).card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsum3",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ C ∈ Cs, {v ∈ V' | cov C v}.card ≤ (Dc C).card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hsum3",
+      "kind": "have",
+      "name": "hsum3",
+      "span": {
+        "end_line": 260,
+        "start_line": 254
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ C ∈ Cs, (Dc C).card = {q ∈ D | q.1 ∈ S}.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsum4",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ C ∈ Cs, (Dc C).card = {q ∈ D | q.1 ∈ S}.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hsum4",
+      "kind": "have",
+      "name": "hsum4",
+      "span": {
+        "end_line": 262,
+        "start_line": 261
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{q ∈ D | q.1 ∈ S}.card + {a ∈ D | a.1 ∉ S}.card = D.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsplit",
+            "type": {
+              "printed": "reliable",
+              "text": "{q ∈ D | q.1 ∈ S}.card + {a ∈ D | a.1 ∉ S}.card = D.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hsplit",
+      "kind": "have",
+      "name": "hsplit",
+      "span": {
+        "end_line": 263,
+        "start_line": 263
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.card_filter_add_card_filter_not",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ i ∈ Cs, {v ∈ V' | cov i v}.card ≤ ∑ i ∈ Cs, (Dc i).card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsum3'",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ i ∈ Cs, {v ∈ V' | cov i v}.card ≤ ∑ i ∈ Cs, (Dc i).card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hsum3'",
+      "kind": "have",
+      "name": "hsum3'",
+      "span": {
+        "end_line": 264,
+        "start_line": 264
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+            "name": "Finset.sum_le_sum",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "k * H.dominationNumber = ∑ _v ∈ V', k",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s19",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 266,
+        "start_line": 265
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.sum_const",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "smul_eq_mul",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "mul_comm",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ _v ∈ V', k ≤ ∑ v ∈ V', (X v).card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s20",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 267,
+        "start_line": 267
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+            "name": "Finset.sum_le_sum",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "unreliable",
+        "text": "∑ v ∈ V', (X v).card ≤ ∑ v ∈ V', ((Dout v).card + {C ∈ Cs | cov C v}.card)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s21",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 269,
+        "start_line": 268
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+            "name": "Finset.sum_le_sum",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "unreliable",
+        "text": "∑ v ∈ V', ((Dout v).card + {C ∈ Cs | cov C v}.card) = ∑ v ∈ V', (Dout v).card + ∑ v ∈ V', {C ∈ Cs | cov C v}.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s22",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 271,
+        "start_line": 270
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.sum_add_distrib",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "omega"
+        ]
+      },
+      "goal": null,
+      "id": "s23",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 272,
+        "start_line": 272
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "vizing-conjecture"
+}

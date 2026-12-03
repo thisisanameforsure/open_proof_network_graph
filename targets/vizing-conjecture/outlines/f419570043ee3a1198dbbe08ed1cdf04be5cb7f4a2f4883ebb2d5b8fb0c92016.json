@@ -1,0 +1,2013 @@
+{
+  "artifact": {
+    "hash": "f419570043ee3a1198dbbe08ed1cdf04be5cb7f4a2f4883ebb2d5b8fb0c92016",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node": "vizing-conjecture--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ h : β, {p ∈ D | p.2 = h}.card = D.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hrows",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ h : β, {p ∈ D | p.2 = h}.card = D.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hrows",
+      "kind": "have",
+      "name": "hrows",
+      "span": {
+        "end_line": 187,
+        "start_line": 186
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.card_eq_sum_card_fiberwise",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_univ",
+            "tags": []
+          },
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "unreliable",
+        "text": "∀ T ⊆ S, H.dominationNumber ≤ {h : β | ctch h T}.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hdom",
+            "type": {
+              "printed": "unreliable",
+              "text": "∀ T ⊆ S, H.dominationNumber ≤ {h : β | ctch h T}.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hdom",
+      "kind": "have",
+      "name": "hdom",
+      "span": {
+        "end_line": 195,
+        "start_line": 191
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "`univ` is the universal finite set of type `Finset α` implied from the assumption `Fintype α`.",
+            "name": "Finset.univ",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "simp"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hk",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) ≤ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hLB",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (X : Finset α), (∀ s ∈ S, s ∈ X ∨ ∃ x ∈ X, G.Adj s x) → (0 : ℕ) ≤ X.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(0 : ℕ) * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 197,
+        "start_line": 197
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "unreliable",
+                "text": "(1 : ℕ) ≤ ∅.card",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "unreliable",
+                      "text": "(1 : ℕ) ≤ ∅.card",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s4.hSne.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 202,
+                "start_line": 202
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "S.Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hSne",
+                "type": {
+                  "printed": "reliable",
+                  "text": "S.Nonempty",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s4.hSne",
+          "kind": "have",
+          "name": "hSne",
+          "span": {
+            "end_line": 203,
+            "start_line": 199
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+                "name": "Finset.Nonempty",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.not_nonempty_iff_eq_empty",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(1 : ℕ) * H.dominationNumber = H.dominationNumber",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s4.s2",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 204,
+            "start_line": 204
+          },
+          "uses": {
+            "defs": [
+              "SimpleGraph.dominationNumber"
+            ],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "one_mul",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "H.dominationNumber ≤ {h : β | ctch h S}.card",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s4.s3",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 205,
+            "start_line": 205
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`univ` is the universal finite set of type `Finset α` implied from the assumption `Fintype α`.",
+                "name": "Finset.univ",
+                "tags": []
+              },
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": "A version of `le_refl` where the argument is implicit",
+                "name": "le_rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "{h : β | ctch h S}.card = ∑ h : β, if ctch h S then (1 : ℕ) else (0 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s4.s4",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 206,
+            "start_line": 206
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.card_filter",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hc",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ctch h S",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) ≤ {p ∈ D | p.2 = h}.card",
+                  "truncated": false
+                }
+              },
+              "id": "s4.s5.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 211,
+                "start_line": 211
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hc",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬ctch h S",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(0 : ℕ) ≤ {p ∈ D | p.2 = h}.card",
+                  "truncated": false
+                }
+              },
+              "id": "s4.s5.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 212,
+                "start_line": 212
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Nat.zero_le",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s4.s5",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 212,
+            "start_line": 207
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+                "name": "Finset.sum_le_sum",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "∑ h : β, {p ∈ D | p.2 = h}.card = D.card",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s4.s6",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 213,
+            "start_line": 213
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hk",
+            "type": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) ≤ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hLB",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (X : Finset α), (∀ s ∈ S, s ∈ X ∨ ∃ x ∈ X, G.Adj s x) → (1 : ℕ) ≤ X.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(1 : ℕ) * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 213,
+        "start_line": 198
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": null,
+                  "closed_by": {
+                    "kind": "steps",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "h",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "s = b",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "unreliable",
+                      "text": "s ∈ {b} ∨ ∃ x ∈ {b}, G.Adj s x",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s5.hno.this.s1",
+                  "kind": "case",
+                  "name": null,
+                  "span": {
+                    "end_line": 219,
+                    "start_line": 219
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                        "name": "Or.inl",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Finset.mem_singleton_self",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": null,
+                  "closed_by": {
+                    "kind": "steps",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "h",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "G.Adj s b",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "unreliable",
+                      "text": "s ∈ {b} ∨ ∃ x ∈ {b}, G.Adj s x",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s5.hno.this.s2",
+                  "kind": "case",
+                  "name": null,
+                  "span": {
+                    "end_line": 220,
+                    "start_line": 220
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                        "name": "Or.inr",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Existential introduction.",
+                        "name": "Exists.intro",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Finset.mem_singleton_self",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "unreliable",
+                "text": "(2 : ℕ) ≤ {b}.card",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "unreliable",
+                      "text": "(2 : ℕ) ≤ {b}.card",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hno.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 220,
+                "start_line": 217
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (b : α), ¬∀ s ∈ S, s = b ∨ G.Adj s b",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hno",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (b : α), ¬∀ s ∈ S, s = b ∨ G.Adj s b",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s5.hno",
+          "kind": "have",
+          "name": "hno",
+          "span": {
+            "end_line": 221,
+            "start_line": 215
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The adjacency relation of a simple graph.",
+                "name": "SimpleGraph.Adj",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "unreliable",
+                "text": "(2 : ℕ) ≤ ∅.card",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "unreliable",
+                      "text": "(2 : ℕ) ≤ ∅.card",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hSne.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 225,
+                "start_line": 225
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "S.Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hSne",
+                "type": {
+                  "printed": "reliable",
+                  "text": "S.Nonempty",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s5.hSne",
+          "kind": "have",
+          "name": "hSne",
+          "span": {
+            "end_line": 226,
+            "start_line": 222
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+                "name": "Finset.Nonempty",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.not_nonempty_iff_eq_empty",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hts",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "t = s",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "t = s ∨ G.Adj t s",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hS.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 234,
+                "start_line": 234
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                    "name": "Or.inl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hts",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬t = s",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "t = s ∨ G.Adj t s",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hS.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 235,
+                "start_line": 235
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                    "name": "Or.inr",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "SimpleGraph.Adj.symm",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ s ∈ S, ∃ t ∈ S, t ≠ s ∧ ¬G.Adj s t",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hS",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ s ∈ S, ∃ t ∈ S, t ≠ s ∧ ¬G.Adj s t",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s5.hS",
+          "kind": "have",
+          "name": "hS",
+          "span": {
+            "end_line": 235,
+            "start_line": 227
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The adjacency relation of a simple graph.",
+                "name": "SimpleGraph.Adj",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ T ⊆ S, (∀ v ∈ T, ∃ u ∈ S, u ∉ T ∧ ¬G.Adj v u) ∧ ∀ v ∈ S, v ∉ T → ∃ u ∈ T, ¬G.Adj v u",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "T",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Finset α",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hTS",
+                "type": {
+                  "printed": "reliable",
+                  "text": "T ⊆ S",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hT1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ v ∈ T, ∃ u ∈ S, u ∉ T ∧ ¬G.Adj v u",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hT2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ v ∈ S, v ∉ T → ∃ u ∈ T, ¬G.Adj v u",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s5.s4",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 236,
+            "start_line": 236
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "S.Nonempty",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "s",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "α",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hs",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "s ∈ S",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "T.Nonempty",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hTne.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 239,
+                "start_line": 239
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hsT",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "s ∈ T",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "T.Nonempty",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hTne.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 241,
+                "start_line": 241
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ u ∈ T, ¬G.Adj s u",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "u",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "α",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "huT",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "u ∈ T",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "right✝",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "¬G.Adj s u",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "T.Nonempty",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s5.hTne.s3.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 242,
+                    "start_line": 242
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hsT",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "s ∉ T",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "T.Nonempty",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hTne.s3",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 243,
+                "start_line": 242
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "T.Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hTne",
+                "type": {
+                  "printed": "reliable",
+                  "text": "T.Nonempty",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s5.hTne",
+          "kind": "have",
+          "name": "hTne",
+          "span": {
+            "end_line": 243,
+            "start_line": 238
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+                "name": "Finset.Nonempty",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "T.Nonempty",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "s",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "α",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hs",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "s ∈ T",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(S \\ T).Nonempty",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hT'ne.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 245,
+                "start_line": 245
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ u ∈ S, u ∉ T ∧ ¬G.Adj s u",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "u",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "α",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "huS",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "u ∈ S",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "huT",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "u ∉ T",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "right✝",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬G.Adj s u",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(S \\ T).Nonempty",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hT'ne.s2",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 246,
+                "start_line": 246
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(S \\ T).Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hT'ne",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(S \\ T).Nonempty",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s5.hT'ne",
+          "kind": "have",
+          "name": "hT'ne",
+          "span": {
+            "end_line": 247,
+            "start_line": 244
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+                "name": "Finset.Nonempty",
+                "tags": []
+              },
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_sdiff",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hc1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ctch h T",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hc2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ctch h (S \\ T)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) + (1 : ℕ) ≤ {p ∈ D | p.2 = h}.card",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hrow.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 253,
+                "start_line": 253
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hc1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ctch h T",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hc2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬ctch h (S \\ T)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) + (0 : ℕ) ≤ {p ∈ D | p.2 = h}.card",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hrow.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 254,
+                "start_line": 254
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hc1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬ctch h T",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hc2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ctch h (S \\ T)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(0 : ℕ) + (1 : ℕ) ≤ {p ∈ D | p.2 = h}.card",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hrow.s3",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 255,
+                "start_line": 255
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hc1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬ctch h T",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hc2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬ctch h (S \\ T)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(0 : ℕ) + (0 : ℕ) ≤ {p ∈ D | p.2 = h}.card",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hrow.s4",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 256,
+                "start_line": 256
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Nat.zero_le",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (h : β),\n  ((if ctch h T then (1 : ℕ) else (0 : ℕ)) + if ctch h (S \\ T) then (1 : ℕ) else (0 : ℕ)) ≤ {p ∈ D | p.2 = h}.card",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hrow",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (h : β),\n  ((if ctch h T then (1 : ℕ) else (0 : ℕ)) + if ctch h (S \\ T) then (1 : ℕ) else (0 : ℕ)) ≤ {p ∈ D | p.2 = h}.card",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+              "truncated": false
+            }
+          },
+          "id": "s5.hrow",
+          "kind": "have",
+          "name": "hrow",
+          "span": {
+            "end_line": 256,
+            "start_line": 249
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(2 : ℕ) * H.dominationNumber = H.dominationNumber + H.dominationNumber",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "ring"
+            ]
+          },
+          "goal": null,
+          "id": "s5.s8",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 257,
+            "start_line": 257
+          },
+          "uses": {
+            "defs": [
+              "SimpleGraph.dominationNumber"
+            ],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "H.dominationNumber + H.dominationNumber ≤ {h : β | ctch h T}.card + {h : β | ctch h (S \\ T)}.card",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s5.s9",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 260,
+            "start_line": 258
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`univ` is the universal finite set of type `Finset α` implied from the assumption `Fintype α`.",
+                "name": "Finset.univ",
+                "tags": []
+              },
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.add_le_add",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sdiff_subset",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s5.s10",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 262,
+            "start_line": 261
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.card_filter",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_add_distrib",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "∑ h : β, ((if ctch h T then (1 : ℕ) else (0 : ℕ)) + if ctch h (S \\ T) then (1 : ℕ) else (0 : ℕ)) ≤\n  ∑ h : β, {p ∈ D | p.2 = h}.card",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s5.s11",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 263,
+            "start_line": 263
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+                "name": "Finset.sum_le_sum",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "∑ h : β, {p ∈ D | p.2 = h}.card = D.card",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "s5.s12",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 264,
+            "start_line": 264
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hk",
+            "type": {
+              "printed": "reliable",
+              "text": "(2 : ℕ) ≤ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hLB",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (X : Finset α), (∀ s ∈ S, s ∈ X ∨ ∃ x ∈ X, G.Adj s x) → (2 : ℕ) ≤ X.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(2 : ℕ) * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "s5",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 264,
+        "start_line": 214
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "vizing-conjecture"
+}
