@@ -1,0 +1,19 @@
+schema: meta/v2
+id: oeis-219838-conjecture-2
+status: ready
+deps: []
+statement-hash: d8756f9614f3faab40acad49f970f8276da6970b70d7de129102d5197e895fba
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: nat-sub
+  location: (x * y) ^ 2 + x * y - 1
+  justification: '(x * y) ^ 2 + x * y - 1 cannot truncate: 0 < x and 0 < y give x*y
+    ≥ 1, so the expression is ≥ 1 and is the source''s (xy)^2 + xy - 1.'
+- checker: off-by-one-range
+  location: n > 1157
+  justification: '''n > 1157'' is the docstring''s ''any integer n > 1157'' (exclusive).'
