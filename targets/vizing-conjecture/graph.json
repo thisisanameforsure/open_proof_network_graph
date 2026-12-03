@@ -23,13 +23,30 @@
             }
           ],
           "partial": "attempts/20261203T075521Z-fable-1203-vizing-partial.lean"
+        },
+        {
+          "annex": "15b276a5855ebaafc32b665d1007de9266a1e203bb1d9ff9b48a6958bd52e025",
+          "approach": "one-sided weighted catching certificates on graphs that are edge-maximal for their domination number; what is left is the pairs in which neither factor has a certificate of value its domination number",
+          "holes": [
+            {
+              "name": "cert",
+              "node": "vizing-conjecture--h4"
+            },
+            {
+              "name": "residual",
+              "node": "vizing-conjecture--h5"
+            }
+          ],
+          "partial": "attempts/20261203T075522Z-fable-1203-vizing-partial.lean"
         }
       ],
       "defect_claims": [],
       "deps": [
         "vizing-conjecture--h1",
         "vizing-conjecture--h2",
-        "vizing-conjecture--h3"
+        "vizing-conjecture--h3",
+        "vizing-conjecture--h4",
+        "vizing-conjecture--h5"
       ],
       "label": "Vizing's conjecture (1968)",
       "label_source": "target",
@@ -44,35 +61,35 @@
       "origin": "authored",
       "outline": {
         "annex": "15b276a5855ebaafc32b665d1007de9266a1e203bb1d9ff9b48a6958bd52e025",
-        "partial": "attempts/20261203T075521Z-fable-1203-vizing-partial.lean",
+        "partial": "attempts/20261203T075522Z-fable-1203-vizing-partial.lean",
         "steps": [
           {
-            "node": "vizing-conjecture--h1",
-            "status": "ready",
+            "node": null,
+            "status": null,
             "step": "cluster",
             "summary": "Route A: the relative bound when G[S] is a disjoint union of cliques (proved by hand in section 2; contains the independent case)."
           },
           {
-            "node": "vizing-conjecture--h2",
-            "status": "ready",
+            "node": null,
+            "status": null,
             "step": "small",
             "summary": "Route A: the relative bound when S needs at most two dominators; for two it says a set dominating S x V(H) has at least 2 gamma(H) vertices when no single vertex dominates S (open)."
           },
           {
-            "node": "vizing-conjecture--h3",
-            "status": "ready",
+            "node": null,
+            "status": null,
             "step": "core",
             "summary": "Route A, open core: the relative bound for critical S with gamma_G(S) at least 3 that contains an induced path on three vertices and does not split into two parts at distance at least three."
           },
           {
-            "node": null,
-            "status": null,
+            "node": "vizing-conjecture--h4",
+            "status": "ready",
             "step": "cert",
             "summary": "Route B: the weighted catching certificate bound, (sum of w(T)) gamma(H) <= N gamma(G box H) (provable; proof in section 3)."
           },
           {
-            "node": null,
-            "status": null,
+            "node": "vizing-conjecture--h5",
+            "status": "ready",
             "step": "residual",
             "summary": "Route B, open core: pairs of graphs, each edge-maximal for its domination number, neither of which has a certificate of value its domination number."
           }
@@ -92,7 +109,7 @@
     },
     {
       "cause": null,
-      "claim": "|D| \\ge \\gamma_G(S)\\,\\gamma(H) \\text{ for every } D \\text{ dominating } S \\times V(H) \\text{ in } G \\,\\square\\, H, \\text{ when } G[S] \\text{ is a disjoint union of cliques}",
+      "claim": "k\\,\\gamma(H) \\le |D| \\quad \\text{if } G[S] \\text{ is a disjoint union of cliques},\\ k \\le \\gamma_G(S),\\ D \\text{ dominates } S \\times V(H)",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -101,7 +118,11 @@
       "label_source": "gloss",
       "lemmas": [],
       "literature": null,
-      "literature_proposed": null,
+      "literature_proposed": {
+        "contributor": "fable-1203-vizing",
+        "record": "literature/20261203T111620Z-fable-1203-vizing.yaml",
+        "status": "elementary"
+      },
       "node_id": "vizing-conjecture--h1",
       "origin": "skeleton-hole",
       "outline": null,
@@ -119,7 +140,7 @@
     },
     {
       "cause": null,
-      "claim": "|D| \\ge k\\,\\gamma(H) \\text{ for every } D \\text{ dominating } S \\times V(H) \\text{ in } G \\,\\square\\, H, \\text{ when } k \\le 2 \\text{ and } k \\le \\gamma_G(S)",
+      "claim": "k\\,\\gamma(H) \\le |D| \\quad \\text{if } k \\le 2,\\ k \\le \\gamma_G(S),\\ D \\text{ dominates } S \\times V(H)",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -128,7 +149,11 @@
       "label_source": "gloss",
       "lemmas": [],
       "literature": null,
-      "literature_proposed": null,
+      "literature_proposed": {
+        "contributor": "fable-1203-vizing",
+        "record": "literature/20261203T111634Z-fable-1203-vizing.yaml",
+        "status": "open"
+      },
       "node_id": "vizing-conjecture--h2",
       "origin": "skeleton-hole",
       "outline": null,
@@ -146,7 +171,7 @@
     },
     {
       "cause": null,
-      "claim": "|D| \\ge \\gamma_G(S)\\,\\gamma(H) \\text{ for every } D \\text{ dominating } S \\times V(H) \\text{ in } G \\,\\square\\, H, \\text{ when } \\gamma_G(S) \\ge 3,\\ \\gamma_G(S \\setminus \\{s\\}) < \\gamma_G(S) \\text{ for every } s \\in S,\\ G[S] \\text{ has an induced path on three vertices, and } S \\text{ is connected at distance at most } 2 \\text{ in } G",
+      "claim": "k\\,\\gamma(H) \\le |D| \\quad \\text{if } 3 \\le k \\le \\gamma_G(S),\\ D \\text{ dominates } S \\times V(H), \\text{ and (1)-(3) hold}",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -155,7 +180,11 @@
       "label_source": "gloss",
       "lemmas": [],
       "literature": null,
-      "literature_proposed": null,
+      "literature_proposed": {
+        "contributor": "fable-1203-vizing",
+        "record": "literature/20261203T111648Z-fable-1203-vizing.yaml",
+        "status": "open"
+      },
       "node_id": "vizing-conjecture--h3",
       "origin": "skeleton-hole",
       "outline": null,
@@ -170,11 +199,65 @@
       "trust_base": null,
       "tutorial": false,
       "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\Bigl(\\sum_{T} w(T)\\Bigr)\\,\\gamma(H) \\le N\\,\\gamma(G \\,\\square\\, H) \\text{ whenever } \\sum_{T \\text{ caught by } B} w(T) \\le N\\,|B| \\text{ for every } B \\subseteq V(G)",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "weighted catching certificate bound",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "vizing-conjecture--h4",
+      "origin": "skeleton-hole",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "cdfb2fd51c5c6c0c281ac1ee8598917d005a4ad165519a5009975a522723f2e1",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "G \\text{ has a certificate of value } \\gamma(G), \\text{ or } H \\text{ has one of value } \\gamma(H), \\text{ or } \\gamma(G)\\,\\gamma(H) \\le \\gamma(G \\,\\square\\, H); \\text{ for } G, H \\text{ each edge-maximal for its domination number}",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "pairs with no catching certificate",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "vizing-conjecture--h5",
+      "origin": "skeleton-hole",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "78e520e348293429db0d5436177fc0bc1c8f22186e2cad4bf24cbe6548c66f1c",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
     }
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "44cb493fbc0f3a0da7a04b3884f3dae870b50a33",
+  "rendered_from": "4cf7015f5f139276a3c881a6d451c1d097800524",
   "review": {
     "candidates": 0,
     "clusters": 0,
