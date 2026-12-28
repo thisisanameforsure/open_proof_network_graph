@@ -1,0 +1,462 @@
+{
+  "artifact": {
+    "hash": "670bbde81ffcc38d8545e68fd23a0b435e7bcf0311f6b83041b087cfe5107d1d",
+    "kind": "partial",
+    "path": "attempts/20261226T175304Z-Ranbaixin-partial.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-996",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "erdos-996--h1",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (u : ℕ → ℂ) (z : ℂ),\n  Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "splice",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (u : ℕ → ℂ) (z : ℂ),\n  Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (u : ℕ → ℂ) (z : ℂ),\n  Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s1.splice",
+              "kind": "hole",
+              "name": "splice",
+              "span": {
+                "end_line": 95,
+                "start_line": 92
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+                    "name": "Filter.Tendsto",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`range n` is the set of natural numbers less than `n`.",
+                    "name": "Finset.range",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (u : ℕ → ℂ) (z : ℂ),\n  Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 96,
+            "start_line": 88
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "erdos-996--h2",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "doubling",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s2.doubling",
+              "kind": "hole",
+              "name": "doubling",
+              "span": {
+                "end_line": 107,
+                "start_line": 102
+              },
+              "uses": {
+                "defs": [
+                  "Erdos996.fourierPartial"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "Lp space",
+                    "name": "MeasureTheory.Lp",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Haar measure on the additive circle, normalised to have total measure 1.",
+                    "name": "AddCircle.haarAddCircle",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`ℒp` seminorm, equal to `0` for `p=0`, to `(∫ ‖f a‖^p ∂μ) ^ (1/p)` for `0 < p < ∞` and to `essSup ‖f‖ μ` for `p = ∞`.",
+                    "name": "MeasureTheory.eLpNorm",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`toReal x` returns `x` if it is real, `0` otherwise.",
+                    "name": "ENNReal.toReal",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+                    "name": "Real.log",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+                    "name": "Filter.Tendsto",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 108,
+            "start_line": 97
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∀ (u : ℕ → ℂ) (z : ℂ),\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n        Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)) ∧\n  ∃ (C : ℝ),\n    (0 : ℝ) < C ∧\n      ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n        (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n          ((fun (k : ℕ) =>\n                (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                    (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n              fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n            ∀ᵐ (x : AddCircle (1 : ℝ)),\n              Tendsto\n                (fun (N : ℕ) =>\n                  (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                    (↑N : ℂ))\n                atTop\n                (𝓝\n                  (∫ (t : AddCircle (1 : ℝ)),\n                    (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pieces",
+            "type": {
+              "printed": "reliable",
+              "text": "(∀ (u : ℕ → ℂ) (z : ℂ),\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n        Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)) ∧\n  ∃ (C : ℝ),\n    (0 : ℝ) < C ∧\n      ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n        (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n          ((fun (k : ℕ) =>\n                (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                    (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n              fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n            ∀ᵐ (x : AddCircle (1 : ℝ)),\n              Tendsto\n                (fun (N : ℕ) =>\n                  (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                    (↑N : ℂ))\n                atTop\n                (𝓝\n                  (∫ (t : AddCircle (1 : ℝ)),\n                    (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      IsLacunary n →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+          "truncated": false
+        }
+      },
+      "id": "pieces",
+      "kind": "have",
+      "name": "pieces",
+      "span": {
+        "end_line": 108,
+        "start_line": 77
+      },
+      "uses": {
+        "defs": [
+          "Erdos996.fourierPartial"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+            "name": "Filter.Tendsto",
+            "tags": []
+          },
+          {
+            "doc": "`range n` is the set of natural numbers less than `n`.",
+            "name": "Finset.range",
+            "tags": []
+          },
+          {
+            "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+            "name": "Filter.atTop",
+            "tags": []
+          },
+          {
+            "doc": "Lp space",
+            "name": "MeasureTheory.Lp",
+            "tags": []
+          },
+          {
+            "doc": "Haar measure on the additive circle, normalised to have total measure 1.",
+            "name": "AddCircle.haarAddCircle",
+            "tags": []
+          },
+          {
+            "doc": "`ℒp` seminorm, equal to `0` for `p=0`, to `(∫ ‖f a‖^p ∂μ) ^ (1/p)` for `0 < p < ∞` and to `essSup ‖f‖ μ` for `p = ∞`.",
+            "name": "MeasureTheory.eLpNorm",
+            "tags": []
+          },
+          {
+            "doc": "`toReal x` returns `x` if it is real, `0` otherwise.",
+            "name": "ENNReal.toReal",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∀ (u : ℕ → ℂ) (z : ℂ),\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n        Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)) ∧\n  ∃ (C : ℝ),\n    (0 : ℝ) < C ∧\n      ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n        (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n          ((fun (k : ℕ) =>\n                (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                    (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n              fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n            ∀ᵐ (x : AddCircle (1 : ℝ)),\n              Tendsto\n                (fun (N : ℕ) =>\n                  (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                    (↑N : ℂ))\n                atTop\n                (𝓝\n                  (∫ (t : AddCircle (1 : ℝ)),\n                    (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "joinMeans",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (u : ℕ → ℂ) (z : ℂ),\n  Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k)) / (↑n : ℂ)) atTop (𝓝 z) →\n    Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u ((2 : ℕ) * k + (1 : ℕ))) / (↑n : ℂ)) atTop (𝓝 z) →\n      Tendsto (fun (n : ℕ) => (∑ k ∈ range n, u k) / (↑n : ℂ)) atTop (𝓝 z)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "doubling",
+            "type": {
+              "printed": "reliable",
+              "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      IsLacunary n →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 109,
+        "start_line": 109
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "C",
+            "type": {
+              "printed": "reliable",
+              "text": "ℝ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hC",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < C",
+              "truncated": false
+            }
+          },
+          {
+            "name": "gap",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n  (∀ᶠ (k : ℕ) in atTop, (2 : ℝ) * (↑(n k) : ℝ) < (↑(n (k + (1 : ℕ))) : ℝ)) →\n    ((fun (k : ℕ) =>\n          (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n              (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n        fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n      ∀ᵐ (x : AddCircle (1 : ℝ)),\n        Tendsto\n          (fun (N : ℕ) =>\n            (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n              (↑N : ℂ))\n          atTop\n          (𝓝\n            (∫ (t : AddCircle (1 : ℝ)),\n              (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      IsLacunary n →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 110,
+        "start_line": 110
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (C : ℝ),\n  (0 : ℝ) < C ∧\n    ∀ (f : ↥(Lp ℂ (2 : ENNReal) haarAddCircle)) (n : ℕ → ℕ),\n      IsLacunary n →\n        ((fun (k : ℕ) =>\n              (eLpNorm ((↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) - fourierPartial f k)\n                  (2 : ENNReal) haarAddCircle).toReal) =O[atTop]\n            fun (k : ℕ) => (1 : ℝ) / log (log (log (↑k : ℝ))) ^ C) →\n          ∀ᵐ (x : AddCircle (1 : ℝ)),\n            Tendsto\n              (fun (N : ℕ) =>\n                (∑ k ∈ range N, (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) (n k • x)) /\n                  (↑N : ℂ))\n              atTop\n              (𝓝\n                (∫ (t : AddCircle (1 : ℝ)),\n                  (↑(↑f : AddCircle (1 : ℝ) →ₘ[haarAddCircle] ℂ) : AddCircle (1 : ℝ) → ℂ) t ∂haarAddCircle))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 120,
+        "start_line": 111
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+            "name": "Filter.Tendsto",
+            "tags": []
+          },
+          {
+            "doc": "`range n` is the set of natural numbers less than `n`.",
+            "name": "Finset.range",
+            "tags": []
+          },
+          {
+            "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+            "name": "Filter.atTop",
+            "tags": []
+          },
+          {
+            "doc": "Haar measure on the additive circle, normalised to have total measure 1.",
+            "name": "AddCircle.haarAddCircle",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-996"
+}
