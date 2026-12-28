@@ -1,0 +1,201 @@
+{
+  "artifact": {
+    "hash": "1212e84e2659d7a7364d35c83e264465c84381d202bc4a0f82334fd4ff094da9",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "lennon-pittel-conjecture--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (k : ℕ), (0 : ℕ) < k ∧ ∀ᶠ (n : ℕ) in atTop, y < F n ((1 : ℝ) / (↑k : ℝ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "k",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hk",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℕ) < k",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hs",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ᶠ (n : ℕ) in atTop, y < F n ((1 : ℝ) / (↑k : ℝ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ᶠ (b : ℕ) in atTop, y < F b (ε b)",
+              "truncated": false
+            }
+          },
+          "id": "s1.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 29,
+            "start_line": 29
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) < (1 : ℝ) / (↑k : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "positivity"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hp",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) < (1 : ℝ) / (↑k : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ᶠ (b : ℕ) in atTop, y < F b (ε b)",
+              "truncated": false
+            }
+          },
+          "id": "s1.hp",
+          "kind": "have",
+          "name": "hp",
+          "span": {
+            "end_line": 30,
+            "start_line": 30
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ a' < (1 : ENNReal), ∀ᶠ (b : ℕ) in atTop, a' < F b (ε b)",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 32,
+        "start_line": 28
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Filter.Tendsto.eventually",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "gt_mem_nhds",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_of_lt_of_le",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "le_of_lt",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ a' > (1 : ENNReal), ∀ᶠ (b : ℕ) in atTop, F b (ε b) < a'",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 35,
+        "start_line": 33
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "lt_of_le_of_lt",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "lennon-pittel-conjecture"
+}

@@ -1,0 +1,844 @@
+{
+  "artifact": {
+    "hash": "481984d4f618f0ff1cad84c5423bf0082115dd4bee77775501d1b05a2003d53d",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "flint-hills-series-converges--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (n : ℤ), (↑n : ℝ) * Real.pi = (↑d : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "z",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℤ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hz",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑z : ℝ) * Real.pi = (↑d : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "hn.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 15,
+            "start_line": 15
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Real.sin_eq_zero_iff",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(0 : ℝ) = (↑d : ℝ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(0 : ℝ) = (↑d : ℝ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "hn.hnz.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 18,
+                "start_line": 18
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Int.cast_zero",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Zero is a left absorbing element for multiplication",
+                    "name": "MulZeroClass.zero_mul",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "z ≠ (0 : ℤ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hnz",
+                "type": {
+                  "printed": "reliable",
+                  "text": "z ≠ (0 : ℤ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "hn.hnz",
+          "kind": "have",
+          "name": "hnz",
+          "span": {
+            "end_line": 19,
+            "start_line": 16
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "**Alias** of `ne_of_lt`.",
+                "name": "LT.lt.ne",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Real.sin (↑d : ℝ) ≠ (0 : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hn",
+            "type": {
+              "printed": "reliable",
+              "text": "Real.sin (↑d : ℝ) ≠ (0 : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ᶠ (n : ℕ) in Filter.atTop,\n  ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n    (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "hn",
+      "kind": "have",
+      "name": "hn",
+      "span": {
+        "end_line": 22,
+        "start_line": 13
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "irrational_pi",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Irrational.ne_rat",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "eq_div_iff",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "mul_comm",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < Real.sin (↑d : ℝ) ^ (2 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hp",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < Real.sin (↑d : ℝ) ^ (2 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ᶠ (n : ℕ) in Filter.atTop,\n  ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n    (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "hp",
+      "kind": "have",
+      "name": "hp",
+      "span": {
+        "end_line": 23,
+        "start_line": 23
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of the reverse direction of `sq_pos_iff`.",
+            "name": "sq_pos_of_ne_zero",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (n : ℕ), (4 : ℝ) / Real.sin (↑d : ℝ) ^ (2 : ℕ) < (↑n : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "K",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hK",
+            "type": {
+              "printed": "reliable",
+              "text": "(4 : ℝ) / Real.sin (↑d : ℝ) ^ (2 : ℕ) < (↑K : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ᶠ (n : ℕ) in Filter.atTop,\n  ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n    (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 24,
+        "start_line": 24
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "exists_nat_gt",
+            "tags": []
+          },
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "x ≤ y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hxy",
+            "type": {
+              "printed": "reliable",
+              "text": "x ≤ y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "hxy",
+      "kind": "have",
+      "name": "hxy",
+      "span": {
+        "end_line": 30,
+        "start_line": 30
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑d : ℝ) = y - x",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑d : ℝ) = y - x",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "Real.sin (↑d : ℝ) ^ (2 : ℕ) ≤ (2 : ℝ) * (Real.sin x ^ (2 : ℕ) + Real.sin y ^ (2 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "hs.ht",
+          "kind": "have",
+          "name": "ht",
+          "span": {
+            "end_line": 32,
+            "start_line": 32
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Real.sin y ^ (2 : ℕ) * Real.cos x ^ (2 : ℕ) ≤ Real.sin y ^ (2 : ℕ) * (1 : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Real.sin y ^ (2 : ℕ) * Real.cos x ^ (2 : ℕ) ≤ Real.sin y ^ (2 : ℕ) * (1 : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(Real.sin y * Real.cos x - Real.cos y * Real.sin x) ^ (2 : ℕ) ≤ (2 : ℝ) * (Real.sin x ^ (2 : ℕ) + Real.sin y ^ (2 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "hs.h1",
+          "kind": "have",
+          "name": "h1",
+          "span": {
+            "end_line": 34,
+            "start_line": 34
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_le_mul_of_nonneg_left",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Real.cos_sq_le_one",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "sq_nonneg",
+                "tags": []
+              },
+              {
+                "doc": "The real sine function, defined as the real part of the complex sine",
+                "name": "Real.sin",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Real.cos y ^ (2 : ℕ) * Real.sin x ^ (2 : ℕ) ≤ (1 : ℝ) * Real.sin x ^ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Real.cos y ^ (2 : ℕ) * Real.sin x ^ (2 : ℕ) ≤ (1 : ℝ) * Real.sin x ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(Real.sin y * Real.cos x - Real.cos y * Real.sin x) ^ (2 : ℕ) ≤ (2 : ℝ) * (Real.sin x ^ (2 : ℕ) + Real.sin y ^ (2 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "hs.h2",
+          "kind": "have",
+          "name": "h2",
+          "span": {
+            "end_line": 35,
+            "start_line": 35
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_le_mul_of_nonneg_right",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Real.cos_sq_le_one",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "sq_nonneg",
+                "tags": []
+              },
+              {
+                "doc": "The real sine function, defined as the real part of the complex sine",
+                "name": "Real.sin",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Real.sin (↑d : ℝ) ^ (2 : ℕ) ≤ (2 : ℝ) * (Real.sin x ^ (2 : ℕ) + Real.sin y ^ (2 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hs",
+            "type": {
+              "printed": "reliable",
+              "text": "Real.sin (↑d : ℝ) ^ (2 : ℕ) ≤ (2 : ℝ) * (Real.sin x ^ (2 : ℕ) + Real.sin y ^ (2 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "hs",
+      "kind": "have",
+      "name": "hs",
+      "span": {
+        "end_line": 36,
+        "start_line": 31
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Real.sin_sub",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "sq_nonneg",
+            "tags": []
+          },
+          {
+            "doc": "The real cosine function, defined as the real part of the complex cosine",
+            "name": "Real.cos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(4 : ℝ) / Real.sin (↑d : ℝ) ^ (2 : ℕ) < x",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hx",
+            "type": {
+              "printed": "reliable",
+              "text": "(4 : ℝ) / Real.sin (↑d : ℝ) ^ (2 : ℕ) < x",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "hx",
+      "kind": "have",
+      "name": "hx",
+      "span": {
+        "end_line": 40,
+        "start_line": 37
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_of_lt_of_le",
+            "tags": []
+          },
+          {
+            "doc": "The relation `≤` on a preorder is transitive.",
+            "name": "le_trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "x * Real.sin (↑d : ℝ) ^ (2 : ℕ) ≤ x * ((2 : ℝ) * (Real.sin x ^ (2 : ℕ) + Real.sin y ^ (2 : ℕ)))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h3",
+            "type": {
+              "printed": "reliable",
+              "text": "x * Real.sin (↑d : ℝ) ^ (2 : ℕ) ≤ x * ((2 : ℝ) * (Real.sin x ^ (2 : ℕ) + Real.sin y ^ (2 : ℕ)))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "h3",
+      "kind": "have",
+      "name": "h3",
+      "span": {
+        "end_line": 41,
+        "start_line": 41
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "mul_le_mul_of_nonneg_left",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "x * Real.sin y ^ (2 : ℕ) ≤ y * Real.sin y ^ (2 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h4",
+            "type": {
+              "printed": "reliable",
+              "text": "x * Real.sin y ^ (2 : ℕ) ≤ y * Real.sin y ^ (2 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "h4",
+      "kind": "have",
+      "name": "h4",
+      "span": {
+        "end_line": 42,
+        "start_line": 42
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "mul_le_mul_of_nonneg_right",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "sq_nonneg",
+            "tags": []
+          },
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "False",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 45,
+        "start_line": 43
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          },
+          {
+            "doc": "See `div_lt_iff₀'` for a version with multiplication on the other side.",
+            "name": "div_lt_iff₀",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "flint-hills-series-converges"
+}

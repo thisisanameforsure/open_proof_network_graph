@@ -1,0 +1,2938 @@
+{
+  "artifact": {
+    "hash": "da81f04e6003167981562824938989edaed0a121dce742bce5bf96d40cad183e",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "monolithic-space-exists-nhds-generated-countable--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "¬G ⊆ closure[t] D",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "bad",
+                "type": {
+                  "printed": "reliable",
+                  "text": "¬G ⊆ closure[t] D",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (H : Set X), H.Nonempty ∧ IsClosed[t] H ∧ IsGδ H ∧ H ⊆ G ∧ Disjoint H (closure[t] D)",
+              "truncated": false
+            }
+          },
+          "id": "avoid.bad",
+          "kind": "have",
+          "name": "bad",
+          "span": {
+            "end_line": 42,
+            "start_line": 42
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The closure of `s` is the smallest closed set containing `s`.",
+                "name": "closure",
+                "tags": []
+              },
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ a ∈ G, a ∉ closure[t] D",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "x",
+                "type": {
+                  "printed": "reliable",
+                  "text": "X",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hx",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ∈ G",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "xd",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ∉ closure[t] D",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (H : Set X), H.Nonempty ∧ IsClosed[t] H ∧ IsGδ H ∧ H ⊆ G ∧ Disjoint H (closure[t] D)",
+              "truncated": false
+            }
+          },
+          "id": "avoid.s2",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 43,
+            "start_line": 43
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Set.not_subset",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "∃ (f : C(X, ℝ)),\n  EqOn (⇑f : X → ℝ) (0 : X → ℝ) {x} ∧\n    EqOn (⇑f : X → ℝ) (1 : X → ℝ) (closure[t] D) ∧ ∀ (x : X), (f : X → ℝ) x ∈ Icc (0 : ℝ) (1 : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "f",
+                "type": {
+                  "printed": "reliable",
+                  "text": "C(X, ℝ)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "f0",
+                "type": {
+                  "printed": "reliable",
+                  "text": "EqOn (⇑f : X → ℝ) (0 : X → ℝ) {x}",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "f1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "EqOn (⇑f : X → ℝ) (1 : X → ℝ) (closure[t] D)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "right✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (x : X), (f : X → ℝ) x ∈ Icc (0 : ℝ) (1 : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (H : Set X), H.Nonempty ∧ IsClosed[t] H ∧ IsGδ H ∧ H ⊆ G ∧ Disjoint H (closure[t] D)",
+              "truncated": false
+            }
+          },
+          "id": "avoid.s3",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 45,
+            "start_line": 44
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Urysohn's lemma: if `s` and `t` are two disjoint closed sets in a normal topological space `X`, then there exists a continuous function `f : X → ℝ` such that",
+                "name": "exists_continuous_zero_one_of_isClosed",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "isClosed_singleton",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "isClosed_closure",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.disjoint_singleton_left",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (D G : Set X),\n  D.Countable →\n    D ⊆ F →\n      G.Nonempty →\n        IsClosed[t] G →\n          IsGδ G → G ⊆ F → ∃ (H : Set X), H.Nonempty ∧ IsClosed[t] H ∧ IsGδ H ∧ H ⊆ G ∧ Disjoint H (closure[t] D)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "avoid",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (D G : Set X),\n  D.Countable →\n    D ⊆ F →\n      G.Nonempty →\n        IsClosed[t] G →\n          IsGδ G → G ⊆ F → ∃ (H : Set X), H.Nonempty ∧ IsClosed[t] H ∧ IsGδ H ∧ H ⊆ G ∧ Disjoint H (closure[t] D)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "avoid",
+      "kind": "have",
+      "name": "avoid",
+      "span": {
+        "end_line": 51,
+        "start_line": 39
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "A set `s` is countable if the corresponding subtype is countable, i.e., there exists an injective map `f : s → ℕ`.",
+            "name": "Set.Countable",
+            "tags": []
+          },
+          {
+            "doc": "The property `s.Nonempty` expresses the fact that the set `s` is not empty.",
+            "name": "Set.Nonempty",
+            "tags": []
+          },
+          {
+            "doc": "A set is closed if its complement is open",
+            "name": "IsClosed",
+            "tags": []
+          },
+          {
+            "doc": "A Gδ set is a countable intersection of open sets.",
+            "name": "IsGδ",
+            "tags": []
+          },
+          {
+            "doc": "Two elements of a lattice are disjoint if their inf is the bottom element.",
+            "name": "Disjoint",
+            "tags": []
+          },
+          {
+            "doc": "The closure of `s` is the smallest closed set containing `s`.",
+            "name": "closure",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_singleton",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "IsClosed.inter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "isClosed_singleton",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "IsClosed.preimage",
+            "tags": []
+          },
+          {
+            "doc": "Deprecated.",
+            "name": "ContinuousMap.continuous",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "IsGδ.inter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "IsGδ.singleton",
+            "tags": []
+          },
+          {
+            "doc": "The preimage of a Gδ set under a continuous map is Gδ.",
+            "name": "IsGδ.preimage",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.inter_subset_left",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.disjoint_left",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "zero_ne_one",
+            "tags": []
+          },
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          },
+          {
+            "doc": "Equality is transitive: if `a = b` and `b = c` then `a = c`.",
+            "name": "Eq.trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Nonempty P",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "this",
+            "type": {
+              "printed": "reliable",
+              "text": "Nonempty P",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "this",
+      "kind": "have",
+      "name": "this",
+      "span": {
+        "end_line": 56,
+        "start_line": 55
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nonempty α` is a typeclass that says that `α` is not an empty type, that is, there exists an element in the type.",
+            "name": "Nonempty",
+            "tags": []
+          },
+          {
+            "doc": "If `val : α`, then `α` is nonempty.",
+            "name": "Nonempty.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Subtype.mk",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.countable_empty",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.empty_subset",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Subset.rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ {p q r : P}, R p q → R q r → R p r",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "transR",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ {p q r : P}, R p q → R q r → R p r",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "transR",
+      "kind": "have",
+      "name": "transR",
+      "span": {
+        "end_line": 62,
+        "start_line": 60
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Nonempty.mono",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.inter_subset_inter_right",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (p : P), ¬R p p",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "irr",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (p : P), ¬R p p",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "irr",
+      "kind": "have",
+      "name": "irr",
+      "span": {
+        "end_line": 65,
+        "start_line": 63
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Set.disjoint_left",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "subset_closure",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Nonempty (↑c : Type)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Nonempty (↑c : Type)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 68,
+            "start_line": 68
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Nonempty α` is a typeclass that says that `α` is not an empty type, that is, there exists an element in the type.",
+                "name": "Nonempty",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.Nonempty.to_subtype",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "U ⊆ F",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "uf",
+                "type": {
+                  "printed": "reliable",
+                  "text": "U ⊆ F",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.uf",
+          "kind": "have",
+          "name": "uf",
+          "span": {
+            "end_line": 70,
+            "start_line": 70
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Set.iUnion_subset",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑i : P) = (↑j : P)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P) ∨ R (↑j : P) (↑i : P)",
+                  "truncated": false
+                }
+              },
+              "id": "upper.cmp.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 73,
+                "start_line": 73
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                    "name": "Or.inl",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                    "name": "And.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.Subset.rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (i j : (↑c : Type)), A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P) ∨ R (↑j : P) (↑i : P)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "cmp",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (i j : (↑c : Type)), A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P) ∨ R (↑j : P) (↑i : P)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.cmp",
+          "kind": "have",
+          "name": "cmp",
+          "span": {
+            "end_line": 74,
+            "start_line": 71
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Or.imp_left",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∃ (z : (↑c : Type)), (fun (x1 x2 : Set X) => x1 ⊇ x2) (W i) (W z) ∧ (fun (x1 x2 : Set X) => x1 ⊇ x2) (W j) (W z)",
+                  "truncated": false
+                }
+              },
+              "id": "upper.compact_meet.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 82,
+                "start_line": 82
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.Subset.rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "R (↑j : P) (↑i : P)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∃ (z : (↑c : Type)), (fun (x1 x2 : Set X) => x1 ⊇ x2) (W i) (W z) ∧ (fun (x1 x2 : Set X) => x1 ⊇ x2) (W j) (W z)",
+                  "truncated": false
+                }
+              },
+              "id": "upper.compact_meet.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 83,
+                "start_line": 83
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.Subset.rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (W : (↑c : Type) → Set X),\n  (∀ (i : (↑c : Type)), IsClosed[t] (W i)) →\n    (∀ (i : (↑c : Type)), (W i).Nonempty) →\n      (∀ (i j : (↑c : Type)), B (↑j : P) ⊆ B (↑i : P) → W j ⊆ W i) → (⋂ (i : (↑c : Type)), W i).Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "compact_meet",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (W : (↑c : Type) → Set X),\n  (∀ (i : (↑c : Type)), IsClosed[t] (W i)) →\n    (∀ (i : (↑c : Type)), (W i).Nonempty) →\n      (∀ (i j : (↑c : Type)), B (↑j : P) ⊆ B (↑i : P) → W j ⊆ W i) → (⋂ (i : (↑c : Type)), W i).Nonempty",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.compact_meet",
+          "kind": "have",
+          "name": "compact_meet",
+          "span": {
+            "end_line": 83,
+            "start_line": 75
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set is a collection of elements of some type `α`.",
+                "name": "Set",
+                "tags": []
+              },
+              {
+                "doc": "A set is closed if its complement is open",
+                "name": "IsClosed",
+                "tags": []
+              },
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the set `s` is not empty.",
+                "name": "Set.Nonempty",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "Cantor's intersection theorem for `iInter`: the intersection of a directed family of nonempty compact closed sets is nonempty.",
+                "name": "IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "IsClosed.isCompact",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "(⋂ (i : (↑c : Type)), B (↑i : P) ∩ closure[t] U).Nonempty",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "x",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "X",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "xall",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "x ∈ ⋂ (i : (↑c : Type)), B (↑i : P) ∩ closure[t] U",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s1.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 91,
+                    "start_line": 88
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The value in the underlying type that satisfies the predicate.",
+                        "name": "Subtype.val",
+                        "tags": []
+                      },
+                      {
+                        "doc": "The closure of `s` is the smallest closed set containing `s`.",
+                        "name": "closure",
+                        "tags": []
+                      },
+                      {
+                        "doc": "The proof that `val` satisfies the predicate `p`.",
+                        "name": "Subtype.property",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "IsClosed.inter",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "isClosed_closure",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Set.Nonempty.mono",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Set.inter_subset_inter_right",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "subset_closure",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Set.inter_subset_inter_left",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∀ (i : (↑c : Type)), x ∈ B (↑i : P) ∩ closure[t] U",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "xi",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "∀ (i : (↑c : Type)), x ∈ B (↑i : P) ∩ closure[t] U",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s1.xi",
+                  "kind": "have",
+                  "name": "xi",
+                  "span": {
+                    "end_line": 92,
+                    "start_line": 92
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Set.mem_iInter",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": null,
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "i₀",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(↑c : Type)",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s1.s3",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 93,
+                    "start_line": 93
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ T ⊆ U, T.Countable ∧ x ∈ closure[t] T",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "T",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Set X",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "tu",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "T ⊆ U",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "ct",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "T.Countable",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "xt",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "x ∈ closure[t] T",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s1.s4",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 95,
+                    "start_line": 94
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The value in the underlying type that satisfies the predicate.",
+                        "name": "Subtype.val",
+                        "tags": []
+                      },
+                      {
+                        "doc": "The proof that `val` satisfies the predicate `p`.",
+                        "name": "Subtype.property",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "Countable (↑T : Type)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "this",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Countable (↑T : Type)",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s1.this",
+                  "kind": "have",
+                  "name": "this",
+                  "span": {
+                    "end_line": 96,
+                    "start_line": 96
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "A type `α` is countable if there exists an injective map `α → ℕ`.",
+                        "name": "Countable",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "¬T ⊆ A (↑i : P)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "steps",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "nt",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "¬T ⊆ A (↑i : P)",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ j_1 ∈ range j, A (↑i : P) ⊆ A (↑j_1 : P) ∧ B (↑j_1 : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s1.nt",
+                  "kind": "have",
+                  "name": "nt",
+                  "span": {
+                    "end_line": 101,
+                    "start_line": 99
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The value in the underlying type that satisfies the predicate.",
+                        "name": "Subtype.val",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Set.disjoint_left",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      },
+                      {
+                        "doc": "The proof that `val` satisfies the predicate `p`.",
+                        "name": "Subtype.property",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "closure_mono",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ a ∈ T, a ∉ A (↑i : P)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "y",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "X",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "yt",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "y ∈ T",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "ya",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "y ∉ A (↑i : P)",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ j_1 ∈ range j, A (↑i : P) ⊆ A (↑j_1 : P) ∧ B (↑j_1 : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s1.s7",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 102,
+                    "start_line": 102
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Set.not_subset",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "all",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (i : (↑c : Type)), (B (↑i : P) ∩ U).Nonempty",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                  "truncated": false
+                }
+              },
+              "id": "upper.cofinal.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 105,
+                "start_line": 88
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Set.mem_iUnion",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if.",
+                    "name": "Iff.mp",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The proof that `val` satisfies the predicate `p`.",
+                    "name": "Subtype.property",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Range of a function.",
+                    "name": "Set.range",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.countable_range",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Subtype.mk",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.mem_range_self",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Or.resolve_right",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ (x : (↑c : Type)), ¬(B (↑x : P) ∩ U).Nonempty",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "i",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(↑c : Type)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hi",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "¬(B (↑i : P) ∩ U).Nonempty",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.cofinal.s2.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 106,
+                    "start_line": 106
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Classical.not_forall",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "all",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬∀ (i : (↑c : Type)), (B (↑i : P) ∩ U).Nonempty",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                  "truncated": false
+                }
+              },
+              "id": "upper.cofinal.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 109,
+                "start_line": 106
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.countable_singleton",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.mem_singleton",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Or.resolve_right",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.Nonempty.mono",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.inter_subset_inter_right",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.subset_iUnion",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The value in the underlying type that satisfies the predicate.",
+                    "name": "Subtype.val",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "cofinal",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.cofinal",
+          "kind": "have",
+          "name": "cofinal",
+          "span": {
+            "end_line": 109,
+            "start_line": 85
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set is a collection of elements of some type `α`.",
+                "name": "Set",
+                "tags": []
+              },
+              {
+                "doc": "A set `s` is countable if the corresponding subtype is countable, i.e., there exists an injective map `f : s → ℕ`.",
+                "name": "Set.Countable",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the set `s` is not empty.",
+                "name": "Set.Nonempty",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (J : Set (↑c : Type)), J.Countable ∧ ∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "J",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Set (↑c : Type)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "cj",
+                "type": {
+                  "printed": "reliable",
+                  "text": "J.Countable",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hj",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (i : (↑c : Type)), ∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.s6",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 110,
+            "start_line": 110
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ (i : (↑c : Type)), y ∈ A (↑i : P)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "i",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑c : Type)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hi",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "y ∈ A (↑i : P)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "y ∈ ⋃ a ∈ J, A (↑a : P)",
+                  "truncated": false
+                }
+              },
+              "id": "upper.cu.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 114,
+                "start_line": 114
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Set.mem_iUnion",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if.",
+                    "name": "Iff.mp",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "j",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑c : Type)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "jm",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "j ∈ J",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "ji",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "A (↑i : P) ⊆ A (↑j : P)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "right✝",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "B (↑j : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "y ∈ ⋃ a ∈ J, A (↑a : P)",
+                  "truncated": false
+                }
+              },
+              "id": "upper.cu.s2",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 115,
+                "start_line": 115
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "U.Countable",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "cu",
+                "type": {
+                  "printed": "reliable",
+                  "text": "U.Countable",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.cu",
+          "kind": "have",
+          "name": "cu",
+          "span": {
+            "end_line": 116,
+            "start_line": 111
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set `s` is countable if the corresponding subtype is countable, i.e., there exists an injective map `f : s → ℕ`.",
+                "name": "Set.Countable",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of the reverse direction of `Set.Countable.biUnion_iff`.",
+                "name": "Set.Countable.biUnion",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.Countable.mono",
+                "tags": []
+              },
+              {
+                "doc": "A specialization of `mem_iUnion₂`.",
+                "name": "Set.mem_biUnion",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "IsClosed[t] G",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "gc",
+                "type": {
+                  "printed": "reliable",
+                  "text": "IsClosed[t] G",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.gc",
+          "kind": "have",
+          "name": "gc",
+          "span": {
+            "end_line": 118,
+            "start_line": 118
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set is closed if its complement is open",
+                "name": "IsClosed",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "isClosed_iInter",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "G.Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ng",
+                "type": {
+                  "printed": "reliable",
+                  "text": "G.Nonempty",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.ng",
+          "kind": "have",
+          "name": "ng",
+          "span": {
+            "end_line": 120,
+            "start_line": 119
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The property `s.Nonempty` expresses the fact that the set `s` is not empty.",
+                "name": "Set.Nonempty",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ j ∈ J, A (↑i : P) ⊆ A (↑j : P) ∧ B (↑j : P) ⊆ B (↑i : P)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "j",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(↑c : Type)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "jm",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "j ∈ J",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "left✝",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "A (↑i : P) ⊆ A (↑j : P)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "ji",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "B (↑j : P) ⊆ B (↑i : P)",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "⋂ i ∈ J, B (↑i : P) ⊆ B (↑i : P)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "upper.gg.e.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 125,
+                    "start_line": 125
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "reliable",
+                "text": "G = ⋂ j ∈ J, B (↑j : P)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "e",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "G = ⋂ j ∈ J, B (↑j : P)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "IsGδ G",
+                  "truncated": false
+                }
+              },
+              "id": "upper.gg.e",
+              "kind": "have",
+              "name": "e",
+              "span": {
+                "end_line": 126,
+                "start_line": 122
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The value in the underlying type that satisfies the predicate.",
+                    "name": "Subtype.val",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.Subset.antisymm",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.subset_iInter",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.iInter_subset",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.iInter₂_subset",
+                    "tags": []
+                  },
+                  {
+                    "doc": "**Alias** of `le_trans`.",
+                    "name": "LE.le.trans",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "IsGδ G",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "gg",
+                "type": {
+                  "printed": "reliable",
+                  "text": "IsGδ G",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.gg",
+          "kind": "have",
+          "name": "gg",
+          "span": {
+            "end_line": 128,
+            "start_line": 121
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A Gδ set is a countable intersection of open sets.",
+                "name": "IsGδ",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "IsGδ.biInter",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "i",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑c : Type)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.s11",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 129,
+            "start_line": 129
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "G ⊆ F",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "gf",
+                "type": {
+                  "printed": "reliable",
+                  "text": "G ⊆ F",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.gf",
+          "kind": "have",
+          "name": "gf",
+          "span": {
+            "end_line": 130,
+            "start_line": 130
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Set.iInter_subset",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_trans`.",
+                "name": "LE.le.trans",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "G.Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "x",
+                "type": {
+                  "printed": "reliable",
+                  "text": "X",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "xg",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ∈ G",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.s13",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 132,
+            "start_line": 132
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(insert x U).Countable",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ci",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(insert x U).Countable",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.ci",
+          "kind": "have",
+          "name": "ci",
+          "span": {
+            "end_line": 133,
+            "start_line": 133
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Set.Countable.insert",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "insert x U ⊆ F",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "fi",
+                "type": {
+                  "printed": "reliable",
+                  "text": "insert x U ⊆ F",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.fi",
+          "kind": "have",
+          "name": "fi",
+          "span": {
+            "end_line": 134,
+            "start_line": 134
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Set.insert_subset",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "∃ (H : Set X), H.Nonempty ∧ IsClosed[t] H ∧ IsGδ H ∧ H ⊆ G ∧ Disjoint H (closure[t] (insert x U))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "H",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Set X",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "nh",
+                "type": {
+                  "printed": "reliable",
+                  "text": "H.Nonempty",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ch",
+                "type": {
+                  "printed": "reliable",
+                  "text": "IsClosed[t] H",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "gh",
+                "type": {
+                  "printed": "reliable",
+                  "text": "IsGδ H",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hg",
+                "type": {
+                  "printed": "reliable",
+                  "text": "H ⊆ G",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "dh",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Disjoint H (closure[t] (insert x U))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          },
+          "id": "upper.s16",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 135,
+            "start_line": 135
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (c : Set P), IsChain R c → c.Nonempty → ∃ (q : P), ∀ p ∈ c, R p q",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "upper",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (c : Set P), IsChain R c → c.Nonempty → ∃ (q : P), ∀ p ∈ c, R p q",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "upper",
+      "kind": "have",
+      "name": "upper",
+      "span": {
+        "end_line": 139,
+        "start_line": 66
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "A chain is a set `s` satisfying `x ≺ y ∨ x = y ∨ y ≺ x` for all `x y ∈ s`.",
+            "name": "IsChain",
+            "tags": []
+          },
+          {
+            "doc": "The property `s.Nonempty` expresses the fact that the set `s` is not empty.",
+            "name": "Set.Nonempty",
+            "tags": []
+          },
+          {
+            "doc": "The value in the underlying type that satisfies the predicate.",
+            "name": "Subtype.val",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Subtype.mk",
+            "tags": []
+          },
+          {
+            "doc": "`insert x xs` inserts the element `x` into the collection `xs`.",
+            "name": "Insert.insert",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.subset_iUnion",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.subset_insert",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.iInter_subset",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_iInter",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_insert",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (m : P), ∀ (a : P), R m a → R a m",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "m",
+            "type": {
+              "printed": "reliable",
+              "text": "P",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hm",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (a : P), R m a → R a m",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 140,
+        "start_line": 140
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A variant of Zorn's lemma.",
+            "name": "exists_maximal_of_nonempty_chains_bounded",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "unreliable",
+        "text": "∃ (q : P), ∀ p ∈ {m}, R p q",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "q",
+            "type": {
+              "printed": "reliable",
+              "text": "P",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hq",
+            "type": {
+              "printed": "unreliable",
+              "text": "∀ p ∈ {m}, R p q",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "s7",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 143,
+        "start_line": 141
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Set.mem_singleton_iff",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": "Equality is transitive: if `a = b` and `b = c` then `a = c`.",
+            "name": "Eq.trans",
+            "tags": []
+          },
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          },
+          {
+            "doc": "`False.elim : False → C` says that from `False`, any desired proposition `C` holds.",
+            "name": "False.elim",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.singleton_nonempty",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "R m q",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "R m q",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "False",
+          "truncated": false
+        }
+      },
+      "id": "h",
+      "kind": "have",
+      "name": "h",
+      "span": {
+        "end_line": 144,
+        "start_line": 144
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Set.mem_singleton",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "monolithic-space-exists-nhds-generated-countable"
+}
