@@ -1,0 +1,120 @@
+{
+  "artifact_hash": "82d14d4421a45a2645ffba0efe7fcf218ca81ca6c4ff1fb8818c02bb74a4954a",
+  "automation": {
+    "framework": "OpenAI Codex desktop",
+    "method": "autonomous",
+    "models": [
+      "OpenAI Codex"
+    ],
+    "tool_setup": "Pinned local Lean 4.33.1 and mathlib, compiler-resolved private helpers. Extends the credited OpenAI and AItoBit independence estimate by a shared constant for all smaller clique sizes and the edge-endpoint bound, including empty graphs."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "69a0f68583517d7de97cd23e556d582616422e78819aa7b25b2ffdf970ec6fee",
+  "graph_commit": "9260557ea289b476fa96b889725172eb00e62a1a",
+  "graph_id": "erdos-802",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "9260557ea289b476fa96b889725172eb00e62a1a",
+  "model_and_tooling": "OpenAI Codex OpenAI Codex desktop",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "erdos-802",
+  "precheck_attestation": {
+    "hash": "c231f49124b70041e88f47c0456307256f965f312e006102ed534000de25b3d3",
+    "signature_kind": "none"
+  },
+  "review": {
+    "kind": "pr-approval",
+    "reference": null,
+    "reviewer": "thisisanameforsure"
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-28T21:34:03Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQDap57nFDqQtQQIwEY1i3zPddKvYuaebQlNZxOFh0Bjunj4SyN\n2Gmb+0o7ve8sdCA9UeZtu3BISKB8CDQbEAaAE=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "d6f80141c515e6e052aaeb012b561b78490f43119fb473f9a86ca68ce913bcc8",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "div-zero",
+              "justification": "`log t / t` with t = G.averageDegree (sum of degrees over the vertex count) is the problem's (log t)/t. The denominator is zero only at t = 0 (an edgeless graph, or n = 0), where the junk value makes the bound `c · 0 · n ≤ indepNum`, which is true, as is the problem's claim there (an edgeless graph on n vertices has independence number n). So the junk value neither admits a false case nor removes a meant one, and the conjecture is about large t anyway.",
+              "location": "Real.log ↑G.averageDegree / ↑G.averageDegree"
+            },
+            {
+              "checker": "junk-value",
+              "justification": "averageDegree is a sum of degrees over the vertex count, never negative. At t = 0, and for 0 < t < 1 where log t < 0, the left side c · (log t / t) · n is at most 0 and the bound holds trivially; the docstring's ≫ (log t / t) n is about large t, unaffected.",
+              "location": "Real.log ↑G.averageDegree"
+            }
+          ]
+        },
+        "message": "2 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "math-volunteer-bc355864",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex desktop",
+    "model": "OpenAI Codex"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
