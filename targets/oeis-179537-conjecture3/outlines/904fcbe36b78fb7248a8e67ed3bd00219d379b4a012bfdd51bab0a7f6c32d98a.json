@@ -1,0 +1,348 @@
+{
+  "artifact": {
+    "hash": "904fcbe36b78fb7248a8e67ed3bd00219d379b4a012bfdd51bab0a7f6c32d98a",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "oeis-179537-conjecture3",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "n - (1 : ℕ) < (2 : ℕ) * r",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hr",
+            "type": {
+              "printed": "reliable",
+              "text": "n - (1 : ℕ) < (2 : ℕ) * r",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(↑n : ℤ) ∣ ∑ k ∈ Finset.range n, ((42 : ℤ) * (↑k : ℤ) + (37 : ℤ)) * (-1 : ℤ) ^ k * a k",
+          "truncated": false
+        }
+      },
+      "id": "hr",
+      "kind": "have",
+      "name": "hr",
+      "span": {
+        "end_line": 308,
+        "start_line": 308
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "x < n",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hx'",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "x < n",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(-1 : ℤ) ^ x * abU x ((2 : ℕ) * r) = (0 : ℤ)",
+                  "truncated": false
+                }
+              },
+              "id": "hz.hu.hx'",
+              "kind": "have",
+              "name": "hx'",
+              "span": {
+                "end_line": 312,
+                "start_line": 312
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Finset.mem_range",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if.",
+                    "name": "Iff.mp",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "abS n abU ((2 : ℕ) * r) = (0 : ℤ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hu",
+                "type": {
+                  "printed": "reliable",
+                  "text": "abS n abU ((2 : ℕ) * r) = (0 : ℤ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "abBoundary n r = (0 : ℤ)",
+              "truncated": false
+            }
+          },
+          "id": "hz.hu",
+          "kind": "have",
+          "name": "hu",
+          "span": {
+            "end_line": 313,
+            "start_line": 310
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.sum_eq_zero",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.choose_eq_zero_of_lt",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "abBoundary n r = (0 : ℤ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hz",
+            "type": {
+              "printed": "reliable",
+              "text": "abBoundary n r = (0 : ℤ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(↑n : ℤ) ∣ ∑ k ∈ Finset.range n, ((42 : ℤ) * (↑k : ℤ) + (37 : ℤ)) * (-1 : ℤ) ^ k * a k",
+          "truncated": false
+        }
+      },
+      "id": "hz",
+      "kind": "have",
+      "name": "hz",
+      "span": {
+        "end_line": 314,
+        "start_line": 309
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Zero is a right absorbing element for multiplication",
+            "name": "MulZeroClass.mul_zero",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑n : ℤ) ∣ ∑ j ∈ Finset.range r, abWeight n j - abBoundary n r",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑n : ℤ) ∣ ∑ j ∈ Finset.range r, abWeight n j - abBoundary n r",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(↑n : ℤ) ∣ ∑ k ∈ Finset.range n, ((42 : ℤ) * (↑k : ℤ) + (37 : ℤ)) * (-1 : ℤ) ^ k * a k",
+          "truncated": false
+        }
+      },
+      "id": "h",
+      "kind": "have",
+      "name": "h",
+      "span": {
+        "end_line": 315,
+        "start_line": 315
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "x ≤ n - (1 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hx'",
+            "type": {
+              "printed": "reliable",
+              "text": "x ≤ n - (1 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "((42 : ℤ) * (↑x : ℤ) + (37 : ℤ)) * (-1 : ℤ) ^ x * a x =\n  ∑ x_1 ∈ Finset.range r,\n    ((42 : ℤ) * (↑x : ℤ) + (37 : ℤ)) * (-1 : ℤ) ^ x * ((-16 : ℤ) ^ x_1 * abC x_1 ^ (2 : ℕ) * abU x ((2 : ℕ) * x_1))",
+          "truncated": false
+        }
+      },
+      "id": "hx'",
+      "kind": "have",
+      "name": "hx'",
+      "span": {
+        "end_line": 321,
+        "start_line": 321
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Nat.le_sub_one_of_lt",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_range",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "((42 : ℤ) * (↑x : ℤ) + (37 : ℤ)) * (-1 : ℤ) ^ x * a x =\n  ∑ x_1 ∈ Finset.range r,\n    ((42 : ℤ) * (↑x : ℤ) + (37 : ℤ)) * (-1 : ℤ) ^ x * ((-16 : ℤ) ^ x_1 * abC x_1 ^ (2 : ℕ) * abU x ((2 : ℕ) * x_1))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 322,
+        "start_line": 322
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "lt_of_le_of_lt",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mul_sum",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "oeis-179537-conjecture3"
+}
