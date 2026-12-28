@@ -1,0 +1,254 @@
+{
+  "artifact": {
+    "hash": "afdfb1563b48233bcea17e34e28aa1be82e1dfc928ce2436d32ff977bcc75f4f",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-1159--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(1 : ℕ) < q",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hq",
+            "type": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) < q",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(∃ (S : Set P), ∀ (l : L), (1 : ℕ) ≤ (S ∩ {p : P | p ∈ l}).ncard ∧ (S ∩ {p : P | p ∈ l}).ncard ≤ m + (1 : ℕ)) ↔\n  (fun (q : ℕ) =>\n      (fun (d : ℕ) =>\n          ∃ (b : ℕ) (w : L → ZMod d),\n            (fun (a : P → ZMod d) (t : L → ℕ) =>\n                ∑ l : L, w l = ((↑q : ZMod d) + (1 : ZMod d)) * (↑b : ZMod d) ∧\n                  (∀ (p : P), a p = (↑b : ZMod d) ∨ a p = (↑b : ZMod d) + (↑q : ZMod d)) ∧\n                    {p : P | a p = (↑b : ZMod d) + (↑q : ZMod d)}.ncard = b ∧\n                      b ^ (2 : ℕ) + (m + (1 : ℕ)) * (q ^ (2 : ℕ) + q + (1 : ℕ)) + ∑ l : L, t l * (m - t l) =\n                          ((m + (1 : ℕ)) * (q + (1 : ℕ)) + (1 : ℕ)) * b ∧\n                        (m = (3 : ℕ) →\n                          (5 : ℕ) ≤ q →\n                            (fun (v : ℕ) =>\n                                (fun (s : ℕ) =>\n                                    v ≤ (3 : ℕ) * q + (1 : ℕ) ∧\n                                      (q = (13 : ℕ) → (22 : ℕ) ≤ b ∧ b ≤ (35 : ℕ)) ∧\n                                        (v = (0 : ℕ) ∧ q % (3 : ℕ) = (0 : ℕ) ∧ b % (3 : ℕ) = (1 : ℕ) ∨\n                                          q ≤ v ∧\n                                            (q ≤ s ^ (2 : ℕ) + (3 : ℕ) * s + (1 : ℕ) ∨\n                                                q = (7 : ℕ) ∧ s = (0 : ℕ) ∧ b = (22 : ℕ)) ∧\n                                              ((4 : ℕ) * q ≤ (3 : ℕ) * v + (4 : ℕ) ∨\n                                                b % (3 : ℕ) ≠ (q + (1 : ℕ)) % (3 : ℕ) ∧\n                                                  ¬((∃ (l : L), t l = (1 : ℕ)) ∧ ∃ (l : L), t l = (2 : ℕ)) ∧\n                                                    q ^ (2 : ℕ) + (3 : ℕ) * q + (4 : ℕ) ≤\n                                                      q * s ^ (2 : ℕ) + ((2 : ℕ) * q + b) * s + (4 : ℕ) * b)))\n                                  (v - q))\n                              {l : L | t l ≠ (0 : ℕ)}.ncard))\n              (fun (p : P) => ∑ l : L, {k : L | p ∈ k}.indicator w l) fun (l : L) => ((w ",
+          "truncated": true
+        }
+      },
+      "id": "hq",
+      "kind": "have",
+      "name": "hq",
+      "span": {
+        "end_line": 1096,
+        "start_line": 1096
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Configuration.ProjectivePlane.one_lt_order",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) < m ∧ q.Coprime m",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) < m ∧ q.Coprime m ∧ (m = m ∨ q + (1 : ℕ) < m)",
+              "truncated": false
+            }
+          },
+          "id": "hd.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 1100,
+            "start_line": 1100
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              },
+              {
+                "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                "name": "Or.inl",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "¬((1 : ℕ) < m ∧ q.Coprime m)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) < (2 : ℕ) * q + (1 : ℕ) ∧\n  q.Coprime ((2 : ℕ) * q + (1 : ℕ)) ∧ ((2 : ℕ) * q + (1 : ℕ) = m ∨ q + (1 : ℕ) < (2 : ℕ) * q + (1 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "hd.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 1102,
+            "start_line": 1101
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.coprime_mul_right_add_right",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.coprime_one_right",
+                "tags": []
+              },
+              {
+                "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                "name": "Or.inr",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "(1 : ℕ) < d ∧ q.Coprime d ∧ (d = m ∨ q + (1 : ℕ) < d)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hd",
+            "type": {
+              "printed": "reliable",
+              "text": "(1 : ℕ) < d ∧ q.Coprime d ∧ (d = m ∨ q + (1 : ℕ) < d)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(∃ (S : Set P), ∀ (l : L), (1 : ℕ) ≤ (S ∩ {p : P | p ∈ l}).ncard ∧ (S ∩ {p : P | p ∈ l}).ncard ≤ m + (1 : ℕ)) ↔\n  (fun (q : ℕ) =>\n      (fun (d : ℕ) =>\n          ∃ (b : ℕ) (w : L → ZMod d),\n            (fun (a : P → ZMod d) (t : L → ℕ) =>\n                ∑ l : L, w l = ((↑q : ZMod d) + (1 : ZMod d)) * (↑b : ZMod d) ∧\n                  (∀ (p : P), a p = (↑b : ZMod d) ∨ a p = (↑b : ZMod d) + (↑q : ZMod d)) ∧\n                    {p : P | a p = (↑b : ZMod d) + (↑q : ZMod d)}.ncard = b ∧\n                      b ^ (2 : ℕ) + (m + (1 : ℕ)) * (q ^ (2 : ℕ) + q + (1 : ℕ)) + ∑ l : L, t l * (m - t l) =\n                          ((m + (1 : ℕ)) * (q + (1 : ℕ)) + (1 : ℕ)) * b ∧\n                        (m = (3 : ℕ) →\n                          (5 : ℕ) ≤ q →\n                            (fun (v : ℕ) =>\n                                (fun (s : ℕ) =>\n                                    v ≤ (3 : ℕ) * q + (1 : ℕ) ∧\n                                      (q = (13 : ℕ) → (22 : ℕ) ≤ b ∧ b ≤ (35 : ℕ)) ∧\n                                        (v = (0 : ℕ) ∧ q % (3 : ℕ) = (0 : ℕ) ∧ b % (3 : ℕ) = (1 : ℕ) ∨\n                                          q ≤ v ∧\n                                            (q ≤ s ^ (2 : ℕ) + (3 : ℕ) * s + (1 : ℕ) ∨\n                                                q = (7 : ℕ) ∧ s = (0 : ℕ) ∧ b = (22 : ℕ)) ∧\n                                              ((4 : ℕ) * q ≤ (3 : ℕ) * v + (4 : ℕ) ∨\n                                                b % (3 : ℕ) ≠ (q + (1 : ℕ)) % (3 : ℕ) ∧\n                                                  ¬((∃ (l : L), t l = (1 : ℕ)) ∧ ∃ (l : L), t l = (2 : ℕ)) ∧\n                                                    q ^ (2 : ℕ) + (3 : ℕ) * q + (4 : ℕ) ≤\n                                                      q * s ^ (2 : ℕ) + ((2 : ℕ) * q + b) * s + (4 : ℕ) * b)))\n                                  (v - q))\n                              {l : L | t l ≠ (0 : ℕ)}.ncard))\n              (fun (p : P) => ∑ l : L, {k : L | p ∈ k}.indicator w l) fun (l : L) => ((w ",
+          "truncated": true
+        }
+      },
+      "id": "hd",
+      "kind": "have",
+      "name": "hd",
+      "span": {
+        "end_line": 1102,
+        "start_line": 1097
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`m` and `n` are coprime, or relatively prime, if their `gcd` is 1.",
+            "name": "Nat.Coprime",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∃ (S : Set P), ∀ (l : L), (1 : ℕ) ≤ (S ∩ {p : P | p ∈ l}).ncard ∧ (S ∩ {p : P | p ∈ l}).ncard ≤ m + (1 : ℕ)) ↔\n  (fun (q : ℕ) =>\n      (fun (d : ℕ) =>\n          ∃ (b : ℕ) (w : L → ZMod d),\n            (fun (a : P → ZMod d) (t : L → ℕ) =>\n                ∑ l : L, w l = ((↑q : ZMod d) + (1 : ZMod d)) * (↑b : ZMod d) ∧\n                  (∀ (p : P), a p = (↑b : ZMod d) ∨ a p = (↑b : ZMod d) + (↑q : ZMod d)) ∧\n                    {p : P | a p = (↑b : ZMod d) + (↑q : ZMod d)}.ncard = b ∧\n                      b ^ (2 : ℕ) + (m + (1 : ℕ)) * (q ^ (2 : ℕ) + q + (1 : ℕ)) + ∑ l : L, t l * (m - t l) =\n                          ((m + (1 : ℕ)) * (q + (1 : ℕ)) + (1 : ℕ)) * b ∧\n                        (m = (3 : ℕ) →\n                          (5 : ℕ) ≤ q →\n                            (fun (v : ℕ) =>\n                                (fun (s : ℕ) =>\n                                    v ≤ (3 : ℕ) * q + (1 : ℕ) ∧\n                                      (q = (13 : ℕ) → (22 : ℕ) ≤ b ∧ b ≤ (35 : ℕ)) ∧\n                                        (v = (0 : ℕ) ∧ q % (3 : ℕ) = (0 : ℕ) ∧ b % (3 : ℕ) = (1 : ℕ) ∨\n                                          q ≤ v ∧\n                                            (q ≤ s ^ (2 : ℕ) + (3 : ℕ) * s + (1 : ℕ) ∨\n                                                q = (7 : ℕ) ∧ s = (0 : ℕ) ∧ b = (22 : ℕ)) ∧\n                                              ((4 : ℕ) * q ≤ (3 : ℕ) * v + (4 : ℕ) ∨\n                                                b % (3 : ℕ) ≠ (q + (1 : ℕ)) % (3 : ℕ) ∧\n                                                  ¬((∃ (l : L), t l = (1 : ℕ)) ∧ ∃ (l : L), t l = (2 : ℕ)) ∧\n                                                    q ^ (2 : ℕ) + (3 : ℕ) * q + (4 : ℕ) ≤\n                                                      q * s ^ (2 : ℕ) + ((2 : ℕ) * q + b) * s + (4 : ℕ) * b)))\n                                  (v - q))\n                              {l : L | t l ≠ (0 : ℕ)}.ncard))\n              (fun (p : P) => ∑ l : L, {k : L | p ∈ k}.indicator w l) fun (l : L) => ((w ",
+        "truncated": true
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 1103,
+        "start_line": 1103
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-1159"
+}

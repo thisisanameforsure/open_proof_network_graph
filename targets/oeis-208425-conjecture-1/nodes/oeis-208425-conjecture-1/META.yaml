@@ -1,0 +1,20 @@
+schema: meta/v2
+id: oeis-208425-conjecture-1
+status: ready
+deps: []
+statement-hash: 0675775a68f2836dfd5cae0c57a522a78ded8e7b27fd9e5892f2f82bcc6b4f15
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: div-zero
+  location: (↑(OeisA208425.a (p * n)) - ↑(OeisA208425.a n)) / (↑p * ↑n) ^ 3
+  justification: 'The divisor (p·n)^3 is non-zero: hp gives p ≥ 2 and hn gives 0 <
+    n, so p·n ≥ 2.'
+- checker: off-by-one-range
+  location: 3 < p
+  justification: '''3 < p'' is exclusive as the source states: ''For any prime p >
+    3 and positive integer n, (a(pn)-a(n))/(pn)^3 is always a p-adic integer.'''
