@@ -1,0 +1,175 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "ba9ef23bafab1c6c7c724111832ddea3bec1a55a0c0d0b0b783647e614285e04",
+  "graph_commit": "c09ccef9c1d2306da28cdd10fbfe0f0e67ad5791",
+  "graph_id": "irving-leather-growth-rate",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "c09ccef9c1d2306da28cdd10fbfe0f0e67ad5791",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "irving-leather-growth-rate",
+  "precheck_attestation": {
+    "hash": "40e3afe8ffec3f3b772bbde3c7b9eadd46b4c059b6e3bf783eaec39c85eb8789",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-27T03:45:25Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQJOlPrXHNpIrsNGQAkJSepgTA5Rw1J+hb9mKviwbc37ivLQUKr\nT1oxPBLzd+egDfbiT5kRmBXYjWPR0g3nSMJwY=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "edf000ee4480cd4e46b97d4d142d9d744f579565ca278b4d5919a9bcb7db9de9",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261227T014226Z-Ranbaixin-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261227T014226Z-Ranbaixin-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "hole-proofs",
+        "details": {
+          "holes": [
+            "dyadicLimit",
+            "blockTransfer",
+            "marketBounds"
+          ],
+          "kind": "partial",
+          "proofs": [
+            {
+              "hole": "dyadicLimit",
+              "node": "irving-leather-growth-rate--h1",
+              "path": "attempts/20261227T014226Z-Ranbaixin-partial.1.proof",
+              "proof_sha256": "8258086120848ee417f77d0f23ff57aceead3a4e0d420efd98b1389065e70b59",
+              "sha256": "4518f60ad14aa00ee5b95034225fe9b20916f45977c7166b0d2b9fadac84c6f5"
+            },
+            {
+              "hole": "blockTransfer",
+              "node": "irving-leather-growth-rate--h2",
+              "path": "attempts/20261227T014226Z-Ranbaixin-partial.2.proof",
+              "proof_sha256": "4082b323ab013d838c90844cfced77f858ee3b11181c404f76baf748a32f1159",
+              "sha256": "802403c3d410ac873e65770fec55d3b658e6405d450fbd864457a05b8851da1c"
+            }
+          ]
+        },
+        "message": "partial: Opn.irving_leather_growth_rate declares ∃ c,\n  Filter.Tendsto (fun n => (↑(IrvingLeather.maxStableMatchings (n + 1))).rpow (1 / (↑n + 1))) Filter.atTop (nhds c) ∧\n    Filter.Tendsto (fun k => (↑(IrvingLeather.irvingLeatherCount k)).rpow (1 / 2 ^ k)) Filter.atTop (nhds c); 3 hole(s); 2 hole(s) carry a proof, each built and replayed as the node its hole becomes (F32-R3)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "div-zero",
+              "justification": "The denominator is a natural number plus one cast to the reals, at least 1, never zero. The docstring says 'The first sequence is indexed by n+1 to start at positive sizes', so this is M(n+1)^(1/(n+1)).",
+              "location": "1 / (↑n + 1)"
+            },
+            {
+              "checker": "div-zero",
+              "justification": "The denominator 2^k is positive for every k, so the division is never by zero; it is the docstring's exponent 1/2^k in a_k^(1/2^k).",
+              "location": "1 / 2 ^ k"
+            }
+          ]
+        },
+        "message": "2 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "dyadicLimit",
+              "path": "attempts/20261227T014226Z-Ranbaixin-partial.1.witness",
+              "sha256": "a10e37aa7264d137dc340f4ce796ee14628ce7b2813a3c15398af81d9c184515"
+            },
+            {
+              "hole": "blockTransfer",
+              "path": "attempts/20261227T014226Z-Ranbaixin-partial.2.witness",
+              "sha256": "03e8b71e4a371ace4c20010c7388f1f87a10c99af95644d320adbf7509989095"
+            },
+            {
+              "hole": "marketBounds",
+              "path": "attempts/20261227T014226Z-Ranbaixin-partial.3.witness",
+              "sha256": "9f37ffda6717f10037f71648104fe5853ca9df403114ee82e6d6e8807be1eb02"
+            }
+          ]
+        },
+        "message": "3 of 3 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

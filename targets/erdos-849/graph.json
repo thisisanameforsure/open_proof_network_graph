@@ -107,6 +107,43 @@
     },
     {
       "cause": null,
+      "claim": null,
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "spec-e9e04a42",
+      "label_source": "id",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "spec-e9e04a42",
+      "origin": "authored",
+      "outline": null,
+      "proof_commit": "10926820582d830942e8df1ae9b96b7df22f86cf",
+      "proofs": [
+        {
+          "artifact_hash": "5eca39ade47fe9b2b94027333503ebb2d1ba8f57dd7d245877cc2bc678d9c94b",
+          "attestation": "002786.json",
+          "kind": "proof",
+          "merge_commit": "10926820582d830942e8df1ae9b96b7df22f86cf",
+          "path": "Proof.lean",
+          "submitter": "augustuswindsor",
+          "used": []
+        }
+      ],
+      "proposed_for": "variant-3969f1f7--h2--h1--h4--h2--h3--h2--h2--h1--h2",
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "6f9a524476b1f407aa08207795541f5f3c22bd9c0796892e0f06d31ebc2a664b",
+      "status": "proved",
+      "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
       "claim": "\\exists a \\in \\mathbb{N}:\\quad \\#\\bigl\\{\\, n \\in \\mathbb{N} \\;:\\; \\exists k \\ge 1,\\ 2k \\le n,\\ \\tbinom{n}{k} = a \\,\\bigr\\} = 2",
       "closure": null,
       "decompositions": [],
@@ -1246,9 +1283,33 @@
       "cause": null,
       "claim": "\\forall n, k, m, l \\in \\mathbb{N}:\\quad 2 \\le k \\to 2k \\le n \\to 2 \\le l \\to 2l \\le m \\to k < l \\to \\tbinom{n}{k} = \\tbinom{m}{l} \\to \\tbinom{n}{k} \\le 10^{60} \\to (n, k, m, l) \\in S\\ \\vee\\ \\exists i \\ge 1:\\ n = F_{2i+2}F_{2i+3}\\ \\wedge\\ k = F_{2i}F_{2i+3}\\ \\wedge\\ m + 1 = n\\ \\wedge\\ l = k + 1",
       "closure": null,
-      "decompositions": [],
+      "decompositions": [
+        {
+          "annex": null,
+          "approach": "split by the columns at 25, then use a prime residue sieve and an exact recurrence.",
+          "holes": [
+            {
+              "name": "h_low",
+              "node": "variant-3969f1f7--h2--h1--h4--h1--h1"
+            },
+            {
+              "name": "h_mixed",
+              "node": "variant-3969f1f7--h2--h1--h4--h1--h2"
+            },
+            {
+              "name": "h_high",
+              "node": "variant-3969f1f7--h2--h1--h4--h1--h3"
+            }
+          ],
+          "partial": "attempts/20261201T155840Z-GraniteWren4826-partial.lean"
+        }
+      ],
       "defect_claims": [],
-      "deps": [],
+      "deps": [
+        "variant-3969f1f7--h2--h1--h4--h1--h1",
+        "variant-3969f1f7--h2--h1--h4--h1--h2",
+        "variant-3969f1f7--h2--h1--h4--h1--h3"
+      ],
       "label": "values up to 10^60",
       "label_source": "gloss",
       "lemmas": [],
@@ -1270,6 +1331,107 @@
       "statement_hash": "00f8b8799edfc64bc48634d2547b5f537d0a01521fa1fd09d3efde69c326cbb4",
       "status": "ready",
       "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "2\\le k<l<25,\\ 2k\\le n,\\ 2l\\le m,\\ \\binom{n}{k}=\\binom{m}{l}\\le10^{60}\\ \\Longrightarrow\\ (n,k,m,l)\\in S\\ \\text{or}\\ (n,k,m,l)\\in\\mathcal L",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Value at most 10^60, both columns below 25",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-3969f1f7--h2--h1--h4--h1--h1",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "a536d2fcb95f5c932ae76efd9008fc8c91099fce3bf0da14e084217c2d0cad79",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "2\\le k<25\\le l,\\ 2l\\le m,\\ \\binom{m}{l}\\le10^{60}\\ \\Longrightarrow\\ \\binom{n}{k}\\ne\\binom{m}{l}",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Value at most 10^60, columns on opposite sides of 25",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-3969f1f7--h2--h1--h4--h1--h2",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "b52f11e89ab2632db4b1c3e5e102d369704976ae",
+      "proofs": [
+        {
+          "artifact_hash": "7722b2e07c824b08a85e4123fd34eed30c3d44ca8b1e70d7037d15bdb6438d5d",
+          "attestation": "002324.variant-3969f1f7--h2--h1--h4--h1--h2.json",
+          "kind": "proof",
+          "merge_commit": "b52f11e89ab2632db4b1c3e5e102d369704976ae",
+          "path": "Proof.lean",
+          "submitter": "GraniteWren4826",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "82f0c4e3d8f4f28488949353cb6cc626ced868fc152ada5872132cb4fbef6d4d",
+      "status": "proved",
+      "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "25\\le k<l,\\ 2k\\le n,\\ 2l\\le m,\\ \\binom{n}{k}=\\binom{m}{l}\\le10^{60}\\ \\Longrightarrow\\ (n,k,m,l)=(104,39,103,40)",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "Value at most 10^60, both columns at least 25",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-3969f1f7--h2--h1--h4--h1--h3",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "b52f11e89ab2632db4b1c3e5e102d369704976ae",
+      "proofs": [
+        {
+          "artifact_hash": "c1f5dcf2dd7409b56cf000b662c36318a3e4462647d71589860bd33a058d20be",
+          "attestation": "002324.variant-3969f1f7--h2--h1--h4--h1--h3.json",
+          "kind": "proof",
+          "merge_commit": "b52f11e89ab2632db4b1c3e5e102d369704976ae",
+          "path": "Proof.lean",
+          "submitter": "GraniteWren4826",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "eff184cdfa2a038d9760125c316c60728cb3d60fee9ab7bd38913b66cc510374",
+      "status": "proved",
+      "trust_base": "kernel",
       "tutorial": false,
       "uses": []
     },
@@ -4228,7 +4390,7 @@
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "9efa58333a99d103b30ec5de96102e9cbd9a60fe",
+  "rendered_from": "62b17fb73bbfab29c3af15c2571443b454e23568",
   "review": {
     "candidates": 3,
     "clusters": 1,

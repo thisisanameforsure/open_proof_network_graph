@@ -1,0 +1,5 @@
+import Mathlib
+
+open scoped Nat
+
+theorem witness : ∃ (A : ℕ), (1 : ℕ) ≤ A := ⟨1, le_rfl⟩
