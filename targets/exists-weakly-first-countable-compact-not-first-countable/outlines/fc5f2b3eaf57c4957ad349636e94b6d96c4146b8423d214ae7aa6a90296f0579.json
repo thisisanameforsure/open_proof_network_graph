@@ -1,0 +1,810 @@
+{
+  "artifact": {
+    "hash": "fc5f2b3eaf57c4957ad349636e94b6d96c4146b8423d214ae7aa6a90296f0579",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "exists-weakly-first-countable-compact-not-first-countable--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "FirstCountableTopology X → ∀ (S : Set X), seqClosure (seqClosure S) ⊆ seqClosure S",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 28,
+        "start_line": 27
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "seqClosure_eq_closure",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "closure_closure",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Subset.rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "unreliable",
+                    "text": "∃ a ∈ V x n, a ∉ (seqClosure S)ᶜ",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "y",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "X",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hy",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "y ∈ V x n",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hno",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "y ∉ (seqClosure S)ᶜ",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ y ∈ V x n, y ∈ seqClosure S",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s2.hclosed.step.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 37,
+                    "start_line": 37
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Set.not_subset",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (n : ℕ), ∃ y ∈ V x n, y ∈ seqClosure S",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "step",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (n : ℕ), ∃ y ∈ V x n, y ∈ seqClosure S",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s2.hclosed.step",
+              "kind": "have",
+              "name": "step",
+              "span": {
+                "end_line": 38,
+                "start_line": 35
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The sequential closure of a set `s : Set X` in a topological space `X` is the set of all `a : X` which arise as limit of sequences in `s`.",
+                    "name": "seqClosure",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "Tendsto u atTop (𝓝 x)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "lim",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Tendsto u atTop (𝓝 x)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s2.hclosed.lim",
+              "kind": "have",
+              "name": "lim",
+              "span": {
+                "end_line": 44,
+                "start_line": 40
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+                    "name": "Filter.Tendsto",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if, reversed.",
+                    "name": "Iff.mpr",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Filter.eventually_ge_atTop",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (S : Set X), IsClosed[τ] (seqClosure S)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hclosed",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (S : Set X), IsClosed[τ] (seqClosure S)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "FirstCountableTopology X",
+              "truncated": false
+            }
+          },
+          "id": "s2.hclosed",
+          "kind": "have",
+          "name": "hclosed",
+          "span": {
+            "end_line": 45,
+            "start_line": 30
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set is a collection of elements of some type `α`.",
+                "name": "Set",
+                "tags": []
+              },
+              {
+                "doc": "A set is closed if its complement is open",
+                "name": "IsClosed",
+                "tags": []
+              },
+              {
+                "doc": "The sequential closure of a set `s : Set X` in a topological space `X` is the set of all `a : X` which arise as limit of sequences in `s`.",
+                "name": "seqClosure",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "isOpen_compl_iff",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              },
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ (x_1 : ℕ), u x_1 ∈ V x k",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "n",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "ℕ",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hn",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "u n ∈ V x k",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "False",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s2.neigh.hx.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 50,
+                    "start_line": 50
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Filter.Eventually.exists",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "reliable",
+                "text": "x ∉ C",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hx",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "x ∉ C",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "V x k ∈ 𝓝 x",
+                  "truncated": false
+                }
+              },
+              "id": "s2.neigh.hx",
+              "kind": "have",
+              "name": "hx",
+              "span": {
+                "end_line": 51,
+                "start_line": 48
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (x : X) (k : ℕ), V x k ∈ 𝓝 x",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "neigh",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (x : X) (k : ℕ), V x k ∈ 𝓝 x",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "FirstCountableTopology X",
+              "truncated": false
+            }
+          },
+          "id": "s2.neigh",
+          "kind": "have",
+          "name": "neigh",
+          "span": {
+            "end_line": 55,
+            "start_line": 46
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The sequential closure of a set `s : Set X` in a topological space `X` is the set of all `a : X` which arise as limit of sequences in `s`.",
+                "name": "seqClosure",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.mem_of_superset",
+                "tags": []
+              },
+              {
+                "doc": "The complement of a closed set is an open set.",
+                "name": "IsClosed.isOpen_compl",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "IsOpen.mem_nhds",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "subset_seqClosure",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ t ⊆ U, IsOpen[τ] t ∧ x ∈ t",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "O",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Set X",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hO",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "O ⊆ U",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "ho",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "IsOpen[τ] O",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hx",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "x ∈ O",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (i : ℕ), True ∧ V x i ⊆ U",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s2.hbase.s1.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 63,
+                    "start_line": 63
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "mem_nhds_iff",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ (k : ℕ), V x k ⊆ O",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "k",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "ℕ",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hk",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "V x k ⊆ O",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (i : ℕ), True ∧ V x i ⊆ U",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s2.hbase.s1.s2",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 64,
+                    "start_line": 64
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "U ∈ 𝓝 x → ∃ (i : ℕ), True ∧ V x i ⊆ U",
+                  "truncated": false
+                }
+              },
+              "id": "s2.hbase.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 65,
+                "start_line": 62
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`True` is true, and `True.intro` (or more commonly, `trivial`) is the proof.",
+                    "name": "trivial",
+                    "tags": []
+                  },
+                  {
+                    "doc": "**Alias** of `le_trans`.",
+                    "name": "LE.le.trans",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(∃ (i : ℕ), True ∧ V x i ⊆ U) → U ∈ 𝓝 x",
+                  "truncated": false
+                }
+              },
+              "id": "s2.hbase.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 67,
+                "start_line": 66
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Filter.mem_of_superset",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "(𝓝 x).HasBasis (fun (x : ℕ) => True) (V x)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hbase",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(𝓝 x).HasBasis (fun (x : ℕ) => True) (V x)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(𝓝 x).IsCountablyGenerated",
+              "truncated": false
+            }
+          },
+          "id": "s2.hbase",
+          "kind": "have",
+          "name": "hbase",
+          "span": {
+            "end_line": 67,
+            "start_line": 58
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "We say that a filter `l` has a basis `s : ι → Set α` bounded by `p : ι → Prop`, if `t ∈ l` if and only if `t` includes `s i` for some `i` such that `p i`.",
+                "name": "Filter.HasBasis",
+                "tags": []
+              },
+              {
+                "doc": "`True` is a proposition and has only an introduction rule, `True.intro : True`.",
+                "name": "True",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.hasBasis_iff",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(∀ (S : Set X), seqClosure (seqClosure S) ⊆ seqClosure S) → FirstCountableTopology X",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 68,
+        "start_line": 29
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Filter.HasBasis.isCountablyGenerated",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "exists-weakly-first-countable-compact-not-first-countable"
+}

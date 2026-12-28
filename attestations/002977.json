@@ -1,0 +1,193 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "c11349a33603f32be1c380cae3d9ab5bc9d8bc2ae1f3333a1e29147aa3a80b22",
+  "graph_commit": "b0c73b988bd894a34373b0767d51a5d872cf75cb",
+  "graph_id": "manickam-miklos-singhi-conjecture",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "b0c73b988bd894a34373b0767d51a5d872cf75cb",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "manickam-miklos-singhi-conjecture",
+  "precheck_attestation": {
+    "hash": "5887c887886cc3dbd49790e78f013f29d392ae1ba960f19dd2e7bdbf45665354",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-27T18:37:17Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQA0rjuCFOdqggbunsWNbdRdzA1ytLm+1qzxIlEHNTkR0uX2bG5\nsoROhffbycgR67qELR5lkoQwJofmyeuvTkeAw=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "3876779cf31aa74591ba6553f92315077c93a70f989e8db99e95d3cca4763d23",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261227T172114Z-Ranbaixin-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261227T172114Z-Ranbaixin-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "hole-proofs",
+        "details": {
+          "holes": [
+            "complementTransfer",
+            "disjointSurplus",
+            "nonnegativePairs",
+            "middleStrip"
+          ],
+          "kind": "partial",
+          "proofs": [
+            {
+              "hole": "complementTransfer",
+              "node": "manickam-miklos-singhi-conjecture--h1",
+              "path": "attempts/20261227T172114Z-Ranbaixin-partial.1.proof",
+              "proof_sha256": "e966edbebb777e12564230990006667c614b9375cf39f0845d9255e27e78bbe1",
+              "sha256": "5ded0ba0646983d92b1b29a519c3209394257c913f27ffc08de551dcddcecf44"
+            },
+            {
+              "hole": "disjointSurplus",
+              "node": "manickam-miklos-singhi-conjecture--h2",
+              "path": "attempts/20261227T172114Z-Ranbaixin-partial.2.proof",
+              "proof_sha256": "4c63bc8cf5b6fc38d350ac48ec16694734b2dfaa7c747e86e7b4a54b254ffcbe",
+              "sha256": "3b10cc71111c17a2471740befc864314e4b5dd5ee853b724a7a429873f53c82e"
+            },
+            {
+              "hole": "nonnegativePairs",
+              "node": "manickam-miklos-singhi-conjecture--h3",
+              "path": "attempts/20261227T172114Z-Ranbaixin-partial.3.proof",
+              "proof_sha256": "7be8dd44898bd91e5978d9388549a56303ea025f071b7e7083b282c870db328b",
+              "sha256": "5fa7eb4a7c70c55e6b512eccaf2a496c0096f7f8b7c49736a98f707b69d21fff"
+            }
+          ]
+        },
+        "message": "partial: Opn.manickam_miklos_singhi_conjecture declares ∀ (n k : ℕ),\n  1 ≤ k →\n    4 * k ≤ n →\n      ∀ (x : Fin n → ℝ), ∑ i, x i = 0 → (n - 1).choose (k - 1) ≤ ManickamMiklosSinghiConjecture.nonnegSubsetCount n k x; 4 hole(s); 3 hole(s) carry a proof, each built and replayed as the node its hole becomes (F32-R3)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "nat-sub",
+              "justification": "`k - 1` is the problem's k − 1 in binom(n−1, k−1) and never truncates, because the statement is under the hypothesis `1 ≤ k`, so k − 1 ≥ 0 is exact.",
+              "location": "k - 1"
+            },
+            {
+              "checker": "nat-sub",
+              "justification": "`n - 1` is the problem's n − 1 in binom(n−1, k−1) and never truncates, because the hypotheses `1 ≤ k` and `4 * k ≤ n` give n ≥ 4, so n − 1 ≥ 3 is exact.",
+              "location": "n - 1"
+            },
+            {
+              "checker": "off-by-one-range",
+              "justification": "`1 ≤ k` is the problem's implicit domain for k, because the informal statement speaks of k-element subsets and the bound binom(n−1, k−1), which needs k ≥ 1 to be meaningful (the registry's own theorem carries `1 ≤ k` verbatim, upstream ManickamMiklosSinghiConjecture.lean line 57); k = 0 is a degenerate case the conjecture does not address.",
+              "location": "1 ≤ k"
+            }
+          ]
+        },
+        "message": "3 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "complementTransfer",
+              "path": "attempts/20261227T172114Z-Ranbaixin-partial.1.witness",
+              "sha256": "0c4a4279503f1f2190d54bdb92cd300a94fb4eff239a3921d0af1997f38feee9"
+            },
+            {
+              "hole": "disjointSurplus",
+              "path": "attempts/20261227T172114Z-Ranbaixin-partial.2.witness",
+              "sha256": "34a8f3e0caa8e57a2e8ba67f56a07435804c6c73c5bab510c26676e789b05f93"
+            },
+            {
+              "hole": "nonnegativePairs",
+              "path": "attempts/20261227T172114Z-Ranbaixin-partial.3.witness",
+              "sha256": "8f80cf99a28d0e0d8b71a63ef4844c1f02c870aaa95741b9ccfca0f930300010"
+            },
+            {
+              "hole": "middleStrip",
+              "path": "attempts/20261227T172114Z-Ranbaixin-partial.4.witness",
+              "sha256": "3775af032c8b30a9bc08d8e9406400b276b48e528a4bdfe0403356fe20ca6c32"
+            }
+          ]
+        },
+        "message": "4 of 4 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

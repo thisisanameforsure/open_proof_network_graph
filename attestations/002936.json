@@ -1,0 +1,146 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "claude-code",
+    "method": "agent",
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "tool_setup": "agent R1 of a four-agent run (lead + R1-R4) on erdos-257 routes 10/11; network fast check; exact C numerics"
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "a5a52afa23f05ad8b8572b97abfbddd36f79ca55449b9097b58c869eb6c7f708",
+  "graph_commit": "e75900bc999e83cb8613c4925f501e2953d0f507",
+  "graph_id": "erdos-257",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "e75900bc999e83cb8613c4925f501e2953d0f507",
+  "model_and_tooling": "claude-opus-5-5 claude-code (agent R1)",
+  "network_commit": "f8135d301d2caa7693ce52b1cee200947792df91",
+  "node_id": "variant-cce9b284",
+  "precheck_attestation": {
+    "hash": "95ddb4510a52f8ff43bc18cb9e2ae7fb6f6b45347438e5249451f44b8867a3e6",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-09T11:46:02Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQAMg58so2Q/LiJZseFuPmqOng8bqywdyAJOcEGobVAg9f3ZQhz\nSpeYCz+Swa2rQecR2JGaP8GYwQ/9jcj/EB5w0=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "bfa607a497e9d5d955b7e4d740dd87240c1f0e72847fdba086daeaf3ae992bbc",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261209T113000Z-t1209-e257a-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261209T113000Z-t1209-e257a-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-partial",
+        "details": {
+          "holes": [
+            "h_stall_forces_count",
+            "h_no_early_stall",
+            "h_walk_calm_points",
+            "h_no_stall_sums",
+            "h_finite_not_dyadic"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: Opn.erdos_257_some_infinite_sum_is_rational declares ∃ A, A.Infinite ∧ ∃ s, ∑' (n : ↑A), 1 / (2 ^ ↑n - 1) = ↑s; 5 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "div-zero",
+              "justification": "Real division; at n = 0 the term is Lean's junk value 0, so a set containing 0 has the same sum as the set without it; the statement is unaffected and the informal problem never uses n = 0 (same reading as the root's and the sibling variant's acknowledgement).",
+              "location": "1 / (2 ^ ↑n - 1)"
+            }
+          ]
+        },
+        "message": "1 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "h_walk_calm_points",
+              "path": "attempts/20261209T113000Z-t1209-e257a-partial.1.witness",
+              "sha256": "b528600a8bb60f954db5cb205d8ef8910c2027d42b2150f64d45fa04494ae5ab"
+            }
+          ]
+        },
+        "message": "1 of 5 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "t1209-e257a",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "claude-code (agent R1)",
+    "model": "claude-opus-5-5"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

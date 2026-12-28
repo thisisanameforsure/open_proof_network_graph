@@ -1,0 +1,134 @@
+{
+  "artifact_hash": "481984d4f618f0ff1cad84c5423bf0082115dd4bee77775501d1b05a2003d53d",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": {
+    "assembly": {
+      "artifact_hash": "88daf3c33ac518ec3e1b4f3cbbf3d604627e102583d8585520c931830aeb3444",
+      "path": "attempts/20261227T012134Z-Ranbaixin-partial.lean"
+    },
+    "carried": {
+      "path": "attempts/20261227T012134Z-Ranbaixin-partial.1.proof",
+      "sha256": "52fed7f2c44e29dbd6f8b741b4a36d166a83abd68af680de818139278944c9a7"
+    },
+    "node_id": "flint-hills-series-converges"
+  },
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "33865d7142a1da9573a1328ff64d7638db22eecab959f6b6047e7a35b247ce87",
+  "graph_commit": "a47fd6fc39a866bf3ec9a304cb110aad95306215",
+  "graph_id": "flint-hills-series-converges",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "a47fd6fc39a866bf3ec9a304cb110aad95306215",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "flint-hills-series-converges--h1",
+  "precheck_attestation": {
+    "hash": "99856030d0a43c3933e9f6490635d7054f5e7e6890e304cfb3a7bcdaec7e4c06",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-27T01:37:51Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQD+5oC82rLMvZ/UbQmHctITk9XmQm5BjCHoz6TyfxwYm6bBtT6\nLYfj6T+40GOZ0H6W2QBibNyw09X30yJckyTQw=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "77d7eb880745c23a33976a4b35875e7ba59a464a221ecffa45257c899f239472",
+  "steps": [
+    {
+      "diagnostic": null,
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "off-by-one-range",
+              "location": "(↑n + 1) * Real.sin (↑n + 1) ^ 2 < 1",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ (↑(n + d) + 1) * Real.sin (↑(n + d) + 1) ^ 2",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "2 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: off-by-one-range at (↑n + 1) * Real.sin (↑n + 1) ^ 2 < 1: comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
