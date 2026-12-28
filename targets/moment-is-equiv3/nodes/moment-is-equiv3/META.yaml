@@ -1,0 +1,21 @@
+schema: meta/v2
+id: moment-is-equiv3
+status: ready
+deps: []
+statement-hash: 1772b69d09317902d3da4b0b795c44b8e49c5f02ef6b0560ab3a08cfe29ecb18
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: div-zero
+  location: 42 * RiemannZetaMoments.arithmeticFactor 3 / ↑9!
+  justification: '`42 · a_3 / 9!` is the problem''s own conjectured constant 42a_3/9!
+    [CG98], because the denominator is the numeral 9! = 362880, a fixed nonzero natural
+    cast to ℝ.'
+- checker: junk-value
+  location: Real.log T
+  justification: the claim is ~[atTop] in T, which reads only large T, where log T
+    > 0; the source's (log T)^9 is meant for T → ∞.

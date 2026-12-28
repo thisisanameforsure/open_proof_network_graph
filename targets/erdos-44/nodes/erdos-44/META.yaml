@@ -1,0 +1,25 @@
+schema: meta/v2
+id: erdos-44
+status: ready
+deps: []
+statement-hash: 1c9dbc003dd50202b0ea6c3a0fb12f496dd78c2ed77e65c7e79345701d70bb94
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: off-by-one-range
+  location: Finset.Icc (N + 1) M
+  justification: '`Finset.Icc (N + 1) M` is the problem''s `B ⊆ {N+1, …, M}`, both
+    endpoints included, as the informal text writes it; it is the complement of {1..N}
+    inside {1..M}, so A ∪ B ⊆ {1..M} as the problem requires.'
+- checker: off-by-one-range
+  location: Finset.Icc 1 N
+  justification: '`Finset.Icc 1 N` is the problem''s `A ⊆ {1, …, N}`, the informal
+    text''s own range with both endpoints included.'
+- checker: off-by-one-range
+  location: N ≥ 1
+  justification: '`N ≥ 1` is the problem''s hypothesis ''Let N ≥ 1'', inclusive at
+    1, so that {1..N} is nonempty; the boundary is the stated one.'

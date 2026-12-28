@@ -1,0 +1,129 @@
+{
+  "artifact_hash": "274efbffea0a9f6b333a3ad7decc37925cea066d037f59bf7d1b80ad75d4842f",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": {
+    "assembly": {
+      "artifact_hash": "03f2b06bab303f5eee5cb10b3fa0ef81fa824e3eeb830a3660e9f9da0b95b413",
+      "path": "attempts/20261227T192442Z-Ranbaixin-partial.lean"
+    },
+    "carried": {
+      "path": "attempts/20261227T192442Z-Ranbaixin-partial.1.proof",
+      "sha256": "146fc485daa5682456b97b85ca23785116540026260635ef23bd507532fc5cb1"
+    },
+    "node_id": "erdos-120"
+  },
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "f5a40074e73250af944f992ac945da0466a3265013bf0e3200169e743d689de5",
+  "graph_commit": "f39029d5a21db9d38ed51f46ddbf176854c2fdd1",
+  "graph_id": "erdos-120",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "f39029d5a21db9d38ed51f46ddbf176854c2fdd1",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "erdos-120--h1",
+  "precheck_attestation": {
+    "hash": "86dfe5c493a3dff9b4baa960ce61b0a20ae87990adc87c95d4990c01ff6c49d7",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-27T20:11:32Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQJjFy0n+gqFIh+1OD+HBZPr5XPrjsVitP87r6vVmpTJYlZmBY7\neBn/atiS3fM3k9b/114MKl82vAtFy/nBCIXAQ=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "61b52ca7384f19eac0d5bc8ea5039257f55d65d87f62e331b0db021d1eab62e3",
+  "steps": [
+    {
+      "diagnostic": null,
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "off-by-one-range",
+              "location": "Set.Icc 0 1",
+              "message": "Set.Icc with a literal-adjusted bound: check whether the endpoint is included"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "1 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: off-by-one-range at Set.Icc 0 1: Set.Icc with a literal-adjusted bound: check whether the endpoint is included"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
