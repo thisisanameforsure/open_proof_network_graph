@@ -1,0 +1,963 @@
+{
+  "artifact": {
+    "hash": "f773dfa35a11926ae9ae9b15d92931b2e4c149a80049ff6191786a24227d39c2",
+    "kind": "partial",
+    "path": "attempts/20261203T075522Z-fable-1203-vizing-partial.lean"
+  },
+  "gate": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node": "vizing-conjecture",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β)\n  (w : Finset α → ℕ) (N : ℕ),\n  (∀ (B : Finset α) (F : Finset (Finset α)),\n      (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, G.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) →\n    (∑ T : Finset α, w T) * H.dominationNumber ≤ N * (G □ H).dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "cert",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ {α β : Type} [inst : Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β)\n  (w : Finset α → ℕ) (N : ℕ),\n  (∀ (B : Finset α) (F : Finset (Finset α)),\n      (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, G.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) →\n    (∑ T : Finset α, w T) * H.dominationNumber ≤ N * (G □ H).dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β),\n  G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "cert",
+      "kind": "have",
+      "name": "cert",
+      "span": {
+        "end_line": 94,
+        "start_line": 88
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Fintype α` means that `α` is finite, i.e.",
+            "name": "Fintype",
+            "tags": []
+          },
+          {
+            "doc": "Propositional equality is `Decidable` for all elements of a type.",
+            "name": "DecidableEq",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "The adjacency relation of a simple graph.",
+            "name": "SimpleGraph.Adj",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α)\n  (H : SimpleGraph β),\n  (∀ (G' : SimpleGraph α), G < G' → G'.dominationNumber < G.dominationNumber) →\n    (∀ (H' : SimpleGraph β), H < H' → H'.dominationNumber < H.dominationNumber) →\n      (∃ (w : Finset α → ℕ) (N : ℕ),\n          (0 : ℕ) < N ∧\n            (∀ (B : Finset α) (F : Finset (Finset α)),\n                (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, G.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) ∧\n              N * G.dominationNumber ≤ ∑ T : Finset α, w T) ∨\n        (∃ (w : Finset β → ℕ) (N : ℕ),\n            (0 : ℕ) < N ∧\n              (∀ (B : Finset β) (F : Finset (Finset β)),\n                  (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, H.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) ∧\n                N * H.dominationNumber ≤ ∑ T : Finset β, w T) ∨\n          G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "residual",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α)\n  (H : SimpleGraph β),\n  (∀ (G' : SimpleGraph α), G < G' → G'.dominationNumber < G.dominationNumber) →\n    (∀ (H' : SimpleGraph β), H < H' → H'.dominationNumber < H.dominationNumber) →\n      (∃ (w : Finset α → ℕ) (N : ℕ),\n          (0 : ℕ) < N ∧\n            (∀ (B : Finset α) (F : Finset (Finset α)),\n                (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, G.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) ∧\n              N * G.dominationNumber ≤ ∑ T : Finset α, w T) ∨\n        (∃ (w : Finset β → ℕ) (N : ℕ),\n            (0 : ℕ) < N ∧\n              (∀ (B : Finset β) (F : Finset (Finset β)),\n                  (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, H.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) ∧\n                N * H.dominationNumber ≤ ∑ T : Finset β, w T) ∨\n          G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β),\n  G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "residual",
+      "kind": "have",
+      "name": "residual",
+      "span": {
+        "end_line": 115,
+        "start_line": 100
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Fintype α` means that `α` is finite, i.e.",
+            "name": "Fintype",
+            "tags": []
+          },
+          {
+            "doc": "Propositional equality is `Decidable` for all elements of a type.",
+            "name": "DecidableEq",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "The adjacency relation of a simple graph.",
+            "name": "SimpleGraph.Adj",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (G' : SimpleGraph α),\n  G ≤ G' ∧\n    G'.dominationNumber = G.dominationNumber ∧\n      ∀ (G'' : SimpleGraph α), G' < G'' → G''.dominationNumber < G'.dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "G'",
+            "type": {
+              "printed": "reliable",
+              "text": "SimpleGraph α",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hGG'",
+            "type": {
+              "printed": "reliable",
+              "text": "G ≤ G'",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hγG",
+            "type": {
+              "printed": "reliable",
+              "text": "G'.dominationNumber = G.dominationNumber",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hGmax",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (G'' : SimpleGraph α), G' < G'' → G''.dominationNumber < G'.dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 117,
+        "start_line": 117
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (G' : SimpleGraph β),\n  H ≤ G' ∧\n    G'.dominationNumber = H.dominationNumber ∧\n      ∀ (G'' : SimpleGraph β), G' < G'' → G''.dominationNumber < G'.dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "H'",
+            "type": {
+              "printed": "reliable",
+              "text": "SimpleGraph β",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hHH'",
+            "type": {
+              "printed": "reliable",
+              "text": "H ≤ H'",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hγH",
+            "type": {
+              "printed": "reliable",
+              "text": "H'.dominationNumber = H.dominationNumber",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hHmax",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (G'' : SimpleGraph β), H' < G'' → G''.dominationNumber < H'.dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 118,
+        "start_line": 118
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(∑ T : Finset α, w T) * H'.dominationNumber ≤ N * (G' □ H').dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(∑ T : Finset α, w T) * H'.dominationNumber ≤ N * (G' □ H').dominationNumber",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+                  "truncated": false
+                }
+              },
+              "id": "key.s1.h1",
+              "kind": "have",
+              "name": "h1",
+              "span": {
+                "end_line": 121,
+                "start_line": 121
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "N * (G'.dominationNumber * H'.dominationNumber) = N * G'.dominationNumber * H'.dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "ring"
+                ]
+              },
+              "goal": null,
+              "id": "key.s1.s2",
+              "kind": "calc",
+              "name": null,
+              "span": {
+                "end_line": 124,
+                "start_line": 123
+              },
+              "uses": {
+                "defs": [
+                  "SimpleGraph.dominationNumber"
+                ],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "unreliable",
+                "text": "N * G'.dominationNumber * H'.dominationNumber ≤ (∑ T : Finset α, w T) * H'.dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": null,
+              "id": "key.s1.s3",
+              "kind": "calc",
+              "name": null,
+              "span": {
+                "end_line": 125,
+                "start_line": 125
+              },
+              "uses": {
+                "defs": [
+                  "SimpleGraph.dominationNumber"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Nat.mul_le_mul_right",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "unreliable",
+                "text": "(∑ T : Finset α, w T) * H'.dominationNumber ≤ N * (G' □ H').dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": null,
+              "id": "key.s1.s4",
+              "kind": "calc",
+              "name": null,
+              "span": {
+                "end_line": 126,
+                "start_line": 126
+              },
+              "uses": {
+                "defs": [
+                  "SimpleGraph.dominationNumber"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "Box product of simple graphs.",
+                    "name": "SimpleGraph.boxProd",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "w",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Finset α → ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "N",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hN",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℕ) < N",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hFR",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (B : Finset α) (F : Finset (Finset α)),\n  (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, G'.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hval",
+                "type": {
+                  "printed": "reliable",
+                  "text": "N * G'.dominationNumber ≤ ∑ T : Finset α, w T",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+              "truncated": false
+            }
+          },
+          "id": "key.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 126,
+            "start_line": 121
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.le_of_mul_le_mul_left",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(∑ T : Finset β, w T) * G'.dominationNumber ≤ N * (H' □ G').dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h1",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(∑ T : Finset β, w T) * G'.dominationNumber ≤ N * (H' □ G').dominationNumber",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+                  "truncated": false
+                }
+              },
+              "id": "key.s2.h1",
+              "kind": "have",
+              "name": "h1",
+              "span": {
+                "end_line": 127,
+                "start_line": 127
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "N * (G'.dominationNumber * H'.dominationNumber) = N * H'.dominationNumber * G'.dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "ring"
+                ]
+              },
+              "goal": null,
+              "id": "key.s2.s2",
+              "kind": "calc",
+              "name": null,
+              "span": {
+                "end_line": 130,
+                "start_line": 129
+              },
+              "uses": {
+                "defs": [
+                  "SimpleGraph.dominationNumber"
+                ],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "unreliable",
+                "text": "N * H'.dominationNumber * G'.dominationNumber ≤ (∑ T : Finset β, w T) * G'.dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": null,
+              "id": "key.s2.s3",
+              "kind": "calc",
+              "name": null,
+              "span": {
+                "end_line": 131,
+                "start_line": 131
+              },
+              "uses": {
+                "defs": [
+                  "SimpleGraph.dominationNumber"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Nat.mul_le_mul_right",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "unreliable",
+                "text": "(∑ T : Finset β, w T) * G'.dominationNumber ≤ N * (H' □ G').dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": null,
+              "id": "key.s2.s4",
+              "kind": "calc",
+              "name": null,
+              "span": {
+                "end_line": 132,
+                "start_line": 132
+              },
+              "uses": {
+                "defs": [
+                  "SimpleGraph.dominationNumber"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "Box product of simple graphs.",
+                    "name": "SimpleGraph.boxProd",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "N * (H' □ G').dominationNumber ≤ N * (G' □ H').dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": null,
+              "id": "key.s2.s5",
+              "kind": "calc",
+              "name": null,
+              "span": {
+                "end_line": 133,
+                "start_line": 133
+              },
+              "uses": {
+                "defs": [
+                  "SimpleGraph.dominationNumber"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "Box product of simple graphs.",
+                    "name": "SimpleGraph.boxProd",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Nat.mul_le_mul_left",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "w",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Finset β → ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "N",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hN",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℕ) < N",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hFR",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (B : Finset β) (F : Finset (Finset β)),\n  (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, H'.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hval",
+                "type": {
+                  "printed": "reliable",
+                  "text": "N * H'.dominationNumber ≤ ∑ T : Finset β, w T",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+              "truncated": false
+            }
+          },
+          "id": "key.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 133,
+            "start_line": 127
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.le_of_mul_le_mul_left",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+              "truncated": false
+            }
+          },
+          "id": "key.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 134,
+            "start_line": 134
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "key",
+            "type": {
+              "printed": "reliable",
+              "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "key",
+      "kind": "have",
+      "name": "key",
+      "span": {
+        "end_line": 134,
+        "start_line": 119
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "Box product of simple graphs.",
+            "name": "SimpleGraph.boxProd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "G.dominationNumber * H.dominationNumber = G'.dominationNumber * H'.dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s6",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 136,
+        "start_line": 135
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "G'.dominationNumber * H'.dominationNumber ≤ (G' □ H').dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s7",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 137,
+        "start_line": 137
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "Box product of simple graphs.",
+            "name": "SimpleGraph.boxProd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(G' □ H').dominationNumber ≤ (G □ H).dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s8",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 139,
+        "start_line": 138
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "Box product of simple graphs.",
+            "name": "SimpleGraph.boxProd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "vizing-conjecture"
+}

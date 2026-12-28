@@ -1,0 +1,12 @@
+import Mathlib
+import Defs.AlgebraWeylAlgebra
+import Defs.AnalysisSpecialFunctionsAdditiveCharacter
+import Defs.FieldTheoryMilnorKTheory
+import Defs.GroupTheoryRationalClasses
+import Defs.Local
+open scoped Finset
+open Green70
+
+
+theorem witness : (∃ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)), (k ≤ 3 ∨ ℓ ≤ 3) ∧ max k ℓ ≤ P.card) := by
+  exact ⟨1, 1, {(0,0)}, Or.inl (by decide), by simp⟩

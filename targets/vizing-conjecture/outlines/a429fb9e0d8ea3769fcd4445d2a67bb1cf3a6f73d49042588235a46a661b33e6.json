@@ -1,0 +1,498 @@
+{
+  "artifact": {
+    "hash": "a429fb9e0d8ea3769fcd4445d2a67bb1cf3a6f73d49042588235a46a661b33e6",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "36c61b98269d9db759f889a6b2c95f1b0c8990d9",
+  "node": "vizing-conjecture--h5--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (M : SimpleGraph α),\n  G ≤ M ∧\n    M.dominationNumber = (3 : ℕ) ∧\n      ∃ (a : α) (b : α) (c : α),\n        (∀ (t : α), t ≠ c → t = a ∨ M.Adj t a ∨ t = b ∨ M.Adj t b) ∧ c ≠ a ∧ ¬M.Adj c a ∧ c ≠ b ∧ ¬M.Adj c b",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "M",
+            "type": {
+              "printed": "reliable",
+              "text": "SimpleGraph α",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hGM",
+            "type": {
+              "printed": "reliable",
+              "text": "G ≤ M",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hM3",
+            "type": {
+              "printed": "reliable",
+              "text": "M.dominationNumber = (3 : ℕ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "a",
+            "type": {
+              "printed": "reliable",
+              "text": "α",
+              "truncated": false
+            }
+          },
+          {
+            "name": "b",
+            "type": {
+              "printed": "reliable",
+              "text": "α",
+              "truncated": false
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "printed": "reliable",
+              "text": "α",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hcov",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (t : α), t ≠ c → t = a ∨ M.Adj t a ∨ t = b ∨ M.Adj t b",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hca",
+            "type": {
+              "printed": "reliable",
+              "text": "c ≠ a",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hnca",
+            "type": {
+              "printed": "reliable",
+              "text": "¬M.Adj c a",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hcb",
+            "type": {
+              "printed": "reliable",
+              "text": "c ≠ b",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hncb",
+            "type": {
+              "printed": "reliable",
+              "text": "¬M.Adj c b",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(3 : ℕ) * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 972,
+        "start_line": 972
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (x y : α), ∃ (z : α), z ≠ x ∧ ¬M.Adj z x ∧ z ≠ y ∧ ¬M.Adj z y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h3",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (x y : α), ∃ (z : α), z ≠ x ∧ ¬M.Adj z x ∧ z ≠ y ∧ ¬M.Adj z y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(3 : ℕ) * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "h3",
+      "kind": "have",
+      "name": "h3",
+      "span": {
+        "end_line": 973,
+        "start_line": 973
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (v : Fin (3 : ℕ) → α) (τ : α → Finset (Fin (3 : ℕ))),\n  (∀ (g : α), ∀ p ∈ τ g, g = v p ∨ M.Adj g (v p)) ∧\n    (∀ (p : Fin (3 : ℕ)), τ (v p) = {p}) ∧\n      (∀ (g : α), (τ g).Nonempty) ∧\n        (∀ (g : α) (i j : Fin (3 : ℕ)), τ g = {j} → M.Adj g (v i) → i ≠ j → g = v j) ∧\n          (∀ (g : α), τ g = {(2 : Fin (3 : ℕ))} → g = v (2 : Fin (3 : ℕ))) ∧\n            (∀ (g : α), M.Adj g (v (2 : Fin (3 : ℕ))) → (2 : ℕ) ≤ (τ g).card) ∧\n              ∀ (g : α) (p : Fin (3 : ℕ)), (2 : ℕ) ≤ (τ g).card → M.Adj g (v p) → p ∈ τ g",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "v",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin (3 : ℕ) → α",
+              "truncated": false
+            }
+          },
+          {
+            "name": "τ",
+            "type": {
+              "printed": "reliable",
+              "text": "α → Finset (Fin (3 : ℕ))",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hmem",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (g : α), ∀ p ∈ τ g, g = v p ∨ M.Adj g (v p)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hv",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (p : Fin (3 : ℕ)), τ (v p) = {p}",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hne",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (g : α), (τ g).Nonempty",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hF1",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (g : α) (i j : Fin (3 : ℕ)), τ g = {j} → M.Adj g (v i) → i ≠ j → g = v j",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hF2",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (g : α), τ g = {(2 : Fin (3 : ℕ))} → g = v (2 : Fin (3 : ℕ))",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hF3",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (g : α), M.Adj g (v (2 : Fin (3 : ℕ))) → (2 : ℕ) ≤ (τ g).card",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hF6",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (g : α) (p : Fin (3 : ℕ)), (2 : ℕ) ≤ (τ g).card → M.Adj g (v p) → p ∈ τ g",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(3 : ℕ) * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 975,
+        "start_line": 974
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (D : Finset (α × β)), IsNDominatingSet (G □ H).dominationNumber D",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "D",
+            "type": {
+              "printed": "reliable",
+              "text": "Finset (α × β)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hD",
+            "type": {
+              "printed": "reliable",
+              "text": "IsNDominatingSet (G □ H).dominationNumber D",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(3 : ℕ) * H.dominationNumber ≤ (G □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 976,
+        "start_line": 976
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.exists_isNDominatingSet_dominationNumber"
+        ],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "G.Adj x.1 y.1",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x.2 = y.2",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "M.Adj x.1 y.1 ∧ x.2 = y.2 ∨ H.Adj x.2 y.2 ∧ x.1 = y.1",
+              "truncated": false
+            }
+          },
+          "id": "hmono.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 982,
+            "start_line": 982
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                "name": "Or.inl",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "H.Adj x.2 y.2",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x.1 = y.1",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "M.Adj x.1 y.1 ∧ x.2 = y.2 ∨ H.Adj x.2 y.2 ∧ x.1 = y.1",
+              "truncated": false
+            }
+          },
+          "id": "hmono.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 983,
+            "start_line": 983
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                "name": "Or.inr",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "unreliable",
+        "text": "G □ H ≤ M □ H",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hmono",
+            "type": {
+              "printed": "unreliable",
+              "text": "G □ H ≤ M □ H",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(3 : ℕ) * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "hmono",
+      "kind": "have",
+      "name": "hmono",
+      "span": {
+        "end_line": 983,
+        "start_line": 978
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "SimpleGraph.boxProd_adj",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "vizing-conjecture"
+}

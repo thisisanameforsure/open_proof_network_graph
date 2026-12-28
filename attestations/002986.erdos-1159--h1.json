@@ -1,0 +1,174 @@
+{
+  "artifact_hash": "afdfb1563b48233bcea17e34e28aa1be82e1dfc928ce2436d32ff977bcc75f4f",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": {
+    "assembly": {
+      "artifact_hash": "5847173f5db9429c14e2b656a92eb5418c8f57d71ea8a42f920550e902607b88",
+      "path": "attempts/20261228T010251Z-Ranbaixin-partial.lean"
+    },
+    "carried": {
+      "path": "attempts/20261228T010251Z-Ranbaixin-partial.1.proof",
+      "sha256": "0e8c20a112809db43ae3656570e0d34145cdfc7ac45300f6232f3c25455ed5f3"
+    },
+    "node_id": "erdos-1159"
+  },
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "4c5eb7e6d52044333fd80b368bf92815761a755eb30360032a0d9407511abe14",
+  "graph_commit": "e1dad0c8761b2d87f7986ea591a5d1fa6a5a05b9",
+  "graph_id": "erdos-1159",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "e1dad0c8761b2d87f7986ea591a5d1fa6a5a05b9",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "erdos-1159--h1",
+  "precheck_attestation": {
+    "hash": "5bcef4b51988daadb828916c7c734bead57dfcf2828584455db275eb1000bcef",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-28T01:23:04Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQGyDk9pQmLjlpCwo1rvZsetnESrx88SAKWjqoTC3ePfVfKVf2u\nyoFqGjiPQGP/haEmfn5hAG+t05sAQm3XbtsQk=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "249d6e566005a6553a288a9e8ba8cb8ed879b5b01e6fe77ecf7c9884b3a0d95e",
+  "steps": [
+    {
+      "diagnostic": null,
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "((w l).val + (m - 1)) % m",
+              "message": "modulo by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "nat-sub",
+              "location": "m - 1",
+              "message": "subtraction on ℕ truncates at 0: a - b is 0 whenever b ≥ a"
+            },
+            {
+              "checker": "nat-sub",
+              "location": "m - t l",
+              "message": "subtraction on ℕ truncates at 0: a - b is 0 whenever b ≥ a"
+            },
+            {
+              "checker": "nat-sub",
+              "location": "v - q",
+              "message": "subtraction on ℕ truncates at 0: a - b is 0 whenever b ≥ a"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 < m",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ (S ∩ {p | p ∈ l}).ncard",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "22 ≤ b",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "5 ≤ q",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "b ≤ 35",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "unused-binder",
+              "location": "x_1",
+              "message": "binder x_1 is quantified but nothing after it mentions it"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "10 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at ((w l).val + (m - 1)) % m: modulo by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

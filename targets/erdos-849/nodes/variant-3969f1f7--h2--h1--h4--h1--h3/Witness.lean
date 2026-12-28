@@ -1,0 +1,10 @@
+import Mathlib
+
+open Nat
+
+
+theorem witness : ∃ n k m l : ℕ, 25 ≤ k ∧ 2 * k ≤ n ∧ 2 * l ≤ m ∧ k < l ∧
+    n.choose k = m.choose l ∧ n.choose k ≤ 10 ^ 60 := by
+  refine ⟨104, 39, 103, 40, ?_⟩
+  simp only [Nat.choose_eq_fast_choose]
+  decide +kernel

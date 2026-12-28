@@ -1,0 +1,598 @@
+{
+  "artifact": {
+    "hash": "274efbffea0a9f6b333a3ad7decc37925cea066d037f59bf7d1b80ad75d4842f",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-120--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (ε' : ℕ × ℕ → NNReal),\n  (∀ (i : ℕ × ℕ), (0 : NNReal) < ε' i) ∧ ∑' (i : ℕ × ℕ), (↑(ε' i) : ENNReal) < ENNReal.ofReal (min ε (1 : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "η",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ × ℕ → NNReal",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hη",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (i : ℕ × ℕ), (0 : NNReal) < η i",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hs",
+            "type": {
+              "printed": "reliable",
+              "text": "∑' (i : ℕ × ℕ), (↑(η i) : ENNReal) < ENNReal.ofReal (min ε (1 : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (E : Set ℝ),\n  IsCompact E ∧\n    E ⊆ Icc (0 : ℝ) (1 : ℝ) ∧\n      ENNReal.ofReal ((1 : ℝ) - ε) < (volume : Set ℝ → ENNReal) E ∧\n        ∀ (i : ℕ) (L : ℝ),\n          (0 : ℝ) < L →\n            ∃ (F : Finset ℝ) (τ : ℝ),\n              (0 : ℝ) < τ ∧\n                (∀ x ∈ F, x ∈ A i) ∧\n                  ∀ (f : ℝ → ℝ),\n                    (∀ x ∈ F, ∀ y ∈ F, |f x - f y| ≤ L * P i x y ∧ Q i x y ≤ L * |f x - f y|) →\n                      ∃ x ∈ F, ∀ y ∈ E, τ ≤ |f x - y|",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 212,
+        "start_line": 211
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "ENNReal.exists_pos_sum_of_countable",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ENNReal.ofReal_pos",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_min",
+            "tags": []
+          },
+          {
+            "doc": "See `zero_lt_one'` for a version with the type explicit.",
+            "name": "zero_lt_one",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `ne_of_gt`.",
+            "name": "LT.lt.ne'",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "IsOpen U",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hu",
+            "type": {
+              "printed": "reliable",
+              "text": "IsOpen U",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (E : Set ℝ),\n  IsCompact E ∧\n    E ⊆ Icc (0 : ℝ) (1 : ℝ) ∧\n      ENNReal.ofReal ((1 : ℝ) - ε) < (volume : Set ℝ → ENNReal) E ∧\n        ∀ (i : ℕ) (L : ℝ),\n          (0 : ℝ) < L →\n            ∃ (F : Finset ℝ) (τ : ℝ),\n              (0 : ℝ) < τ ∧\n                (∀ x ∈ F, x ∈ A i) ∧\n                  ∀ (f : ℝ → ℝ),\n                    (∀ x ∈ F, ∀ y ∈ F, |f x - f y| ≤ L * P i x y ∧ Q i x y ≤ L * |f x - f y|) →\n                      ∃ x ∈ F, ∀ y ∈ E, τ ≤ |f x - y|",
+          "truncated": false
+        }
+      },
+      "id": "hu",
+      "kind": "have",
+      "name": "hu",
+      "span": {
+        "end_line": 217,
+        "start_line": 217
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`IsOpen s` means that `s` is open in the ambient topological space on `X`",
+            "name": "IsOpen",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "isOpen_iUnion",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(volume : Set ℝ → ENNReal) U < ENNReal.ofReal (min ε (1 : ℝ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hμ",
+            "type": {
+              "printed": "reliable",
+              "text": "(volume : Set ℝ → ENNReal) U < ENNReal.ofReal (min ε (1 : ℝ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (E : Set ℝ),\n  IsCompact E ∧\n    E ⊆ Icc (0 : ℝ) (1 : ℝ) ∧\n      ENNReal.ofReal ((1 : ℝ) - ε) < (volume : Set ℝ → ENNReal) E ∧\n        ∀ (i : ℕ) (L : ℝ),\n          (0 : ℝ) < L →\n            ∃ (F : Finset ℝ) (τ : ℝ),\n              (0 : ℝ) < τ ∧\n                (∀ x ∈ F, x ∈ A i) ∧\n                  ∀ (f : ℝ → ℝ),\n                    (∀ x ∈ F, ∀ y ∈ F, |f x - f y| ≤ L * P i x y ∧ Q i x y ≤ L * |f x - f y|) →\n                      ∃ x ∈ F, ∀ y ∈ E, τ ≤ |f x - y|",
+          "truncated": false
+        }
+      },
+      "id": "h_x3bc",
+      "kind": "have",
+      "name": "hμ",
+      "span": {
+        "end_line": 224,
+        "start_line": 218
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`volume` is the canonical measure on `α`.",
+            "name": "MeasureTheory.MeasureSpace.volume",
+            "tags": []
+          },
+          {
+            "doc": "`ofReal x` returns `x` if it is nonnegative, `0` otherwise.",
+            "name": "ENNReal.ofReal",
+            "tags": []
+          },
+          {
+            "doc": "Returns the lesser of its two arguments.",
+            "name": "Min.min",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_of_le_of_lt",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "MeasureTheory.measure_iUnion_le",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ENNReal.tsum_le_tsum",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ENNReal.coe_nnreal_eq",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (n : ℕ), L ≤ (↑n : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "n",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hn",
+            "type": {
+              "printed": "reliable",
+              "text": "L ≤ (↑n : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (F : Finset ℝ) (τ : ℝ),\n  (0 : ℝ) < τ ∧\n    (∀ x ∈ F, x ∈ A i) ∧\n      ∀ (f : ℝ → ℝ),\n        (∀ x ∈ F, ∀ y ∈ F, |f x - f y| ≤ L * P i x y ∧ Q i x y ≤ L * |f x - f y|) → ∃ x ∈ F, ∀ y ∈ E, τ ≤ |f x - y|",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 228,
+        "start_line": 228
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "exists_nat_ge",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "L ≤ (↑r.2 : ℝ) + (1 : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "he",
+            "type": {
+              "printed": "reliable",
+              "text": "L ≤ (↑r.2 : ℝ) + (1 : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (F : Finset ℝ) (τ : ℝ),\n  (0 : ℝ) < τ ∧\n    (∀ x ∈ F, x ∈ A i) ∧\n      ∀ (f : ℝ → ℝ),\n        (∀ x ∈ F, ∀ y ∈ F, |f x - f y| ≤ L * P i x y ∧ Q i x y ≤ L * |f x - f y|) → ∃ x ∈ F, ∀ y ∈ E, τ ≤ |f x - y|",
+          "truncated": false
+        }
+      },
+      "id": "he",
+      "kind": "have",
+      "name": "he",
+      "span": {
+        "end_line": 230,
+        "start_line": 230
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "le_add_of_nonneg_right",
+            "tags": []
+          },
+          {
+            "doc": "`zero_le_one` with the type argument implicit.",
+            "name": "zero_le_one",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "IsOpen (H r) ∧\n  (volume : Set ℝ → ENNReal) (H r) ≤ ENNReal.ofReal (↑(η r) : ℝ) ∧\n    (0 : ℝ) < τ r ∧\n      (∀ x ∈ F r, x ∈ A r.1) ∧\n        ∀ (f : ℝ → ℝ),\n          (∀ x ∈ F r,\n              ∀ y ∈ F r,\n                |f x - f y| ≤ ((↑r.2 : ℝ) + (1 : ℝ)) * P r.1 x y ∧ Q r.1 x y ≤ ((↑r.2 : ℝ) + (1 : ℝ)) * |f x - f y|) →\n            ∃ x ∈ F r, ∀ y ∈ Icc (0 : ℝ) (1 : ℝ), y ∉ H r → τ r ≤ |f x - y|",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "IsOpen (H r)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "(volume : Set ℝ → ENNReal) (H r) ≤ ENNReal.ofReal (↑(η r) : ℝ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "ht",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < τ r",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hf",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ x ∈ F r, x ∈ A r.1",
+              "truncated": false
+            }
+          },
+          {
+            "name": "havoid",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (f : ℝ → ℝ),\n  (∀ x ∈ F r,\n      ∀ y ∈ F r, |f x - f y| ≤ ((↑r.2 : ℝ) + (1 : ℝ)) * P r.1 x y ∧ Q r.1 x y ≤ ((↑r.2 : ℝ) + (1 : ℝ)) * |f x - f y|) →\n    ∃ x ∈ F r, ∀ y ∈ Icc (0 : ℝ) (1 : ℝ), y ∉ H r → τ r ≤ |f x - y|",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (F : Finset ℝ) (τ : ℝ),\n  (0 : ℝ) < τ ∧\n    (∀ x ∈ F, x ∈ A i) ∧\n      ∀ (f : ℝ → ℝ),\n        (∀ x ∈ F, ∀ y ∈ F, |f x - f y| ≤ L * P i x y ∧ Q i x y ≤ L * |f x - f y|) → ∃ x ∈ F, ∀ y ∈ E, τ ≤ |f x - y|",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 231,
+        "start_line": 231
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "|f x - f y| ≤ L * P i x y ∧ Q i x y ≤ L * |f x - f y|",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h₁",
+                "type": {
+                  "printed": "reliable",
+                  "text": "|f x - f y| ≤ L * P i x y",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "h₂",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Q i x y ≤ L * |f x - f y|",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "|f x - f y| ≤ ((↑r.2 : ℝ) + (1 : ℝ)) * P r.1 x y ∧ Q r.1 x y ≤ ((↑r.2 : ℝ) + (1 : ℝ)) * |f x - f y|",
+              "truncated": false
+            }
+          },
+          "id": "s7.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 236,
+            "start_line": 236
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ x ∈ F r, ∀ y ∈ Icc (0 : ℝ) (1 : ℝ), y ∉ H r → τ r ≤ |f x - y|",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "x",
+            "type": {
+              "printed": "reliable",
+              "text": "ℝ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hx",
+            "type": {
+              "printed": "reliable",
+              "text": "x ∈ F r",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hfar",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ y ∈ Icc (0 : ℝ) (1 : ℝ), y ∉ H r → τ r ≤ |f x - y|",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ x ∈ F r, ∀ y ∈ E, τ r ≤ |f x - y|",
+          "truncated": false
+        }
+      },
+      "id": "s7",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 238,
+        "start_line": 234
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "mul_le_mul_of_nonneg_right",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "nonneg_of_mul_nonneg_right",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "abs_nonneg",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ x ∈ F r, ∀ y ∈ E, τ r ≤ |f x - y|",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 239,
+        "start_line": 239
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_iUnion",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-120"
+}
