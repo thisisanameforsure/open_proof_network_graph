@@ -1,0 +1,275 @@
+{
+  "artifact": {
+    "hash": "fe61a503855e96086758ca4b36c35e6d0e2b241b8065a65b76ad2b7967beb20d",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-1199",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Owings fun (n : ℕ) => decide (color n = (1 : Fin (2 : ℕ)))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "B",
+            "type": {
+              "printed": "reliable",
+              "text": "Set ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hBinf",
+            "type": {
+              "printed": "reliable",
+              "text": "B.Infinite",
+              "truncated": false
+            }
+          },
+          {
+            "name": "_hBpos",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ x ∈ B, (0 : ℕ) < x",
+              "truncated": false
+            }
+          },
+          {
+            "name": "γ",
+            "type": {
+              "printed": "reliable",
+              "text": "Bool",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hγ",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ x ∈ B, ∀ y ∈ B, (fun (n : ℕ) => decide (color n = (1 : Fin (2 : ℕ)))) (x + y) = γ",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Set ℕ), A.Infinite ∧ ∀ n ∈ A + A, ∀ m ∈ A + A, color n = color m",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 949,
+        "start_line": 949
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Converts a decidable proposition into a `Bool`.",
+            "name": "Decidable.decide",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ n ∈ B + B, decide (color n = (1 : Fin (2 : ℕ))) = γ",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "key",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ n ∈ B + B, decide (color n = (1 : Fin (2 : ℕ))) = γ",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ n ∈ B + B, ∀ m ∈ B + B, color n = color m",
+          "truncated": false
+        }
+      },
+      "id": "key",
+      "kind": "have",
+      "name": "key",
+      "span": {
+        "end_line": 953,
+        "start_line": 951
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Converts a decidable proposition into a `Bool`.",
+            "name": "Decidable.decide",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "decide (color n = (1 : Fin (2 : ℕ))) = decide (color m = (1 : Fin (2 : ℕ)))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hnm",
+            "type": {
+              "printed": "reliable",
+              "text": "decide (color n = (1 : Fin (2 : ℕ))) = decide (color m = (1 : Fin (2 : ℕ)))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "color n = color m",
+          "truncated": false
+        }
+      },
+      "id": "hnm",
+      "kind": "have",
+      "name": "hnm",
+      "span": {
+        "end_line": 955,
+        "start_line": 955
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Converts a decidable proposition into a `Bool`.",
+            "name": "Decidable.decide",
+            "tags": []
+          },
+          {
+            "doc": "Equality is transitive: if `a = b` and `b = c` then `a = c`.",
+            "name": "Eq.trans",
+            "tags": []
+          },
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (k : Fin (2 : ℕ)), k = (0 : Fin (2 : ℕ)) ∨ k = (1 : Fin (2 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "decide"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "two",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (k : Fin (2 : ℕ)), k = (0 : Fin (2 : ℕ)) ∨ k = (1 : Fin (2 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "color n = color m",
+          "truncated": false
+        }
+      },
+      "id": "two",
+      "kind": "have",
+      "name": "two",
+      "span": {
+        "end_line": 956,
+        "start_line": 956
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "color n = color m",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 958,
+        "start_line": 957
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-1199"
+}
