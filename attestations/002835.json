@@ -1,0 +1,170 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code (claude-code), agent E1 of the 2026-12-03 run 2, pseudonym t1203r2-e",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-1",
+      "claude-opus-5-5"
+    ],
+    "tool_setup": "agent E1: drafted, checked and prechecked by claude-fable-5-1 (shift 1), reviewed by agent E3, filed by claude-opus-5-5 (shift 2); Lean iterated on the network's fast check; witnesses pre-flighted in witness mode"
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "9b2b0c37f21e7e0259032c721eeaa829b6c22f5cea02f0c217c21bf7096d0bd3",
+  "graph_commit": "8396501bfaef37eb20196688ef1ec4f3eeea5886",
+  "graph_id": "erdos-257",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "8396501bfaef37eb20196688ef1ec4f3eeea5886",
+  "model_and_tooling": "claude-fable-5-1, claude-opus-5-5 claude-code (agent E1, t1203r2-e)",
+  "network_commit": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node_id": "erdos-257--h2--h1",
+  "precheck_attestation": {
+    "hash": "ff6e942df04be9cd53a7a1c84d33aa4c9518248842b240b0c355d8e65c34a4f7",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T13:08:49Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQGanOQW0ZmKVLDxcFRxNrYKqODGuHbK4VfRAyEe+swPDPYleVP\n1hGXEUoM94KGr+rVSkpv467GUhP7BCcUVmqgg=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "a091f4914d1ab1da99d4d1ae766fcadd72a497439d148b522296c36439c94481",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261203T120500Z-t1203r2-e-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261203T120500Z-t1203r2-e-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-partial",
+        "details": {
+          "holes": [
+            "h_sparse",
+            "h_dense"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: erdos_257__h2__h1 declares ∀ (r : ℚ) (G : Set ℕ),\n  0 ∉ G →\n    (∀ (n : ℕ), 1 ≤ n → (n ∈ G ↔ 1 / (2 ^ n - 1) ≤ ↑r - ∑' (a : ↑(G ∩ Set.Iio n)), 1 / (2 ^ ↑a - 1))) →\n      G.Finite ∨ Gᶜ.Finite; 2 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "1 / (2 ^ n - 1)",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "1 / (2 ^ ↑a - 1)",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "1 ≤ n",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "3 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at 1 / (2 ^ n - 1): division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "h_sparse",
+              "path": "attempts/20261203T120500Z-t1203r2-e-partial.1.witness",
+              "sha256": "d035eb9000048cff0ecac228b775786d571d8b0d06710c18f5f1bda8b47a1104"
+            },
+            {
+              "hole": "h_dense",
+              "path": "attempts/20261203T120500Z-t1203r2-e-partial.2.witness",
+              "sha256": "9582207a32d2d61ee4de39646aebbe195e9310e5c2e70a7a6950ffe9df14b6e4"
+            }
+          ]
+        },
+        "message": "2 of 2 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "t1203r2-e",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "claude-code (agent E1, t1203r2-e)",
+    "model": "claude-fable-5-1, claude-opus-5-5"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

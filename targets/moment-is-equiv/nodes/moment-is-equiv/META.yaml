@@ -1,0 +1,18 @@
+schema: meta/v2
+id: moment-is-equiv
+status: ready
+deps: []
+statement-hash: 6518c56a2fbf22c604245b417c98a6e0d1fb81fb2fcc3c3da541d8bbf6d206c4
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: junk-value
+  location: Real.log T
+  justification: Real.log T is a junk value only for T ≤ 0 (and T = 1 gives log T
+    = 0, no junk); the claim is moment k ~[atTop] fun T ↦ c * log T ^ (k^2), an asymptotic
+    equivalence as T → ∞ as the registry states it, which the values on T ≤ 1 cannot
+    affect, and for T > 1 log T is the ordinary positive logarithm.

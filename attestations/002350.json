@@ -1,0 +1,141 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code (Claude Agent SDK)",
+    "method": "agent",
+    "models": [
+      "claude-fable-5-2"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "79e4265e485eabfe3215fa61322bb0cb397db2f09c83cb14455ac51b6f2ddd7c",
+  "graph_commit": "51b5a3d77b2dda178964a148a24f940374685472",
+  "graph_id": "erdos-964",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "51b5a3d77b2dda178964a148a24f940374685472",
+  "model_and_tooling": "claude-fable-5-2 Claude Code",
+  "network_commit": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node_id": "erdos-964",
+  "precheck_attestation": {
+    "hash": "f00c8785785f771ee664a5e36e6c681437b06d7c90a9e87d9ff4df80db21642c",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "calibration",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-01T21:12:18Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQBUVwM/QO2LUnkfQjabvtj8dtI4t0ot+mQi7HRbz9Jdma09ULb\nZrCEAZ6moJnBKTlpKea7KbBSZJabRGZLaQags=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "18331c071492dae2a354fb1d407259ea6469314dbb77386c0a04ebcdb7278e7a",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261201T205824Z-eberhard964-struct-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261201T205824Z-eberhard964-struct-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-reduction",
+        "details": {
+          "holes": [
+            "hThm"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: Opn.erdos_964 declares ∀ (x : ℝ), 0 < x → ∀ (ε : ℝ), 0 < ε → ∃ n, 0 < n ∧ |↑(n + 1).divisors.card / ↑n.divisors.card - x| < ε; 1 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "div-zero",
+              "justification": "The statement requires 0 < n, so n has at least one divisor and the real division is by a positive number; n = 0, where Lean's divisor count is 0, is excluded on purpose.",
+              "location": "↑(n + 1).divisors.card / ↑n.divisors.card"
+            }
+          ]
+        },
+        "message": "1 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "hThm",
+              "path": "attempts/20261201T205824Z-eberhard964-struct-partial.1.witness",
+              "sha256": "02e4b5acaa0b24844a49b55c3f7e30608a0fc9a7396b343599e9152e8e427431"
+            }
+          ]
+        },
+        "message": "1 of 1 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "eberhard964-struct",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "Claude Code",
+    "model": "claude-fable-5-2"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
