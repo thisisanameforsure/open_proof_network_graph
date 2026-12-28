@@ -1,0 +1,170 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "33865d7142a1da9573a1328ff64d7638db22eecab959f6b6047e7a35b247ce87",
+  "graph_commit": "a47fd6fc39a866bf3ec9a304cb110aad95306215",
+  "graph_id": "flint-hills-series-converges",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "a47fd6fc39a866bf3ec9a304cb110aad95306215",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "flint-hills-series-converges",
+  "precheck_attestation": {
+    "hash": "99856030d0a43c3933e9f6490635d7054f5e7e6890e304cfb3a7bcdaec7e4c06",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-27T01:37:51Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQMEIFF1F4d0wVZ5zY0TbYO59QDekeOBRt/9YMLV9e2UbKbMulc\nLGKAa1o47w9d4YiEiilKDKaLk1pFo6eDs3YgI=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "b6d22a9d388d0ff0b6940ce86b9d748b324cedd5f2ca3b65339825eb18c417b7",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261227T012134Z-Ranbaixin-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261227T012134Z-Ranbaixin-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "hole-proofs",
+        "details": {
+          "holes": [
+            "separation",
+            "sparseTest",
+            "spikes"
+          ],
+          "kind": "partial",
+          "proofs": [
+            {
+              "hole": "separation",
+              "node": "flint-hills-series-converges--h1",
+              "path": "attempts/20261227T012134Z-Ranbaixin-partial.1.proof",
+              "proof_sha256": "481984d4f618f0ff1cad84c5423bf0082115dd4bee77775501d1b05a2003d53d",
+              "sha256": "52fed7f2c44e29dbd6f8b741b4a36d166a83abd68af680de818139278944c9a7"
+            },
+            {
+              "hole": "sparseTest",
+              "node": "flint-hills-series-converges--h2",
+              "path": "attempts/20261227T012134Z-Ranbaixin-partial.2.proof",
+              "proof_sha256": "b470850e47f1af30a4f97530fc0a347ec49d427359ca15a4f80a4e43bb5ed4da",
+              "sha256": "3b8963f0b8f2c709358b618be984ca16d2a873bfc830bce9758876a79dc4e1d3"
+            }
+          ]
+        },
+        "message": "partial: Opn.flint_hills_series_converges declares Summable fun n => 1 / ((↑n + 1) ^ 3 * Real.sin (↑n + 1) ^ 2); 3 hole(s); 2 hole(s) carry a proof, each built and replayed as the node its hole becomes (F32-R3)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "div-zero",
+              "justification": "Real division is total, but this divisor is never zero: n + 1 is a positive integer and sin k = 0 only when k is an integer multiple of π, which no non-zero integer is (π is irrational). So the junk value at 0 is never taken and the term is csc(n+1)^2 / (n+1)^3, as the informal series has it (0-indexed).",
+              "location": "1 / ((↑n + 1) ^ 3 * Real.sin (↑n + 1) ^ 2)"
+            }
+          ]
+        },
+        "message": "1 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "separation",
+              "path": "attempts/20261227T012134Z-Ranbaixin-partial.1.witness",
+              "sha256": "fd05c26df9f59c76828cc7d24cb80e082865edb46c92778e94ae01fc759be74f"
+            },
+            {
+              "hole": "sparseTest",
+              "path": "attempts/20261227T012134Z-Ranbaixin-partial.2.witness",
+              "sha256": "57cb3348e9f67c3220ff3474a4c222945221965ff7c1c27815d13a8ec8fe0e54"
+            },
+            {
+              "hole": "spikes",
+              "path": "attempts/20261227T012134Z-Ranbaixin-partial.3.witness",
+              "sha256": "ce317a889863b5867cea3010d47e9e2d1a22930d312ea44ee26b6ff75116fa20"
+            }
+          ]
+        },
+        "message": "3 of 3 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

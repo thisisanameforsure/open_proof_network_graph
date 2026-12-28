@@ -1,0 +1,24 @@
+schema: meta/v2
+id: oeis-219023-conjecture-3
+status: ready
+deps: []
+statement-hash: 18979f02dfccc9d7fe8f9c9ccfdf2fd6d6063db5dff2686aaca7a3706554e42f
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: nat-sub
+  location: n ^ 2 - n
+  justification: 'n² - n cannot truncate: n² ≥ n for every natural n, and here n >
+    1828.'
+- checker: nat-sub
+  location: n ^ 2 - n - p
+  justification: 'cannot truncate: p < n and n > 1828, so n² - n - p > n² - 2n > 0,
+    matching the docstring''s n² - n - p.'
+- checker: off-by-one-range
+  location: 1828 < n
+  justification: 'verbatim from the docstring: ''Conjecture: For n > 1828, there is
+    a prime p < n such that both n² - n - p and n² + n + p are prime''.'
