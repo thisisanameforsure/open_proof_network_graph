@@ -1,0 +1,24 @@
+schema: meta/v2
+id: oeis-218656-conjecture-3
+status: ready
+deps: []
+statement-hash: 07c6d3a569b455502c74dddbf25a9ae5d71adba157e0244920ca78afb1425fca
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: nat-sub
+  location: 2 * n + 1 - x
+  justification: '2 * n + 1 - x cannot truncate: the statement requires x ≤ n, so
+    y = 2n+1-x ≥ n+1 > x, which is the source''s y in ''2n + 1 = x + y with 0 < x
+    < y''.'
+- checker: off-by-one-range
+  location: 1 ≤ n
+  justification: '''1 ≤ n'' is the source''s ''positive for all n ≥ 1'' (inclusive).'
+- checker: off-by-one-range
+  location: 1 ≤ x
+  justification: '''1 ≤ x'' is the source''s ''0 < x'' (equivalent on ℕ); with x ≤
+    n it encodes 0 < x < y for x + y = 2n + 1.'
