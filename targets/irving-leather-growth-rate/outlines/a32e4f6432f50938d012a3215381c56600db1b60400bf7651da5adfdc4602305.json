@@ -1,0 +1,435 @@
+{
+  "artifact": {
+    "hash": "a32e4f6432f50938d012a3215381c56600db1b60400bf7651da5adfdc4602305",
+    "kind": "partial",
+    "path": "attempts/20261227T014226Z-Ranbaixin-partial.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "irving-leather-growth-rate",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "irving-leather-growth-rate--h1",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k) ∧\n  ∃ (c : ℝ),\n    Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) ∧\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "dyadicLimit",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k) ∧\n  ∃ (c : ℝ),\n    Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) ∧\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k) ∧\n  ∃ (c : ℝ),\n    Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) ∧\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s1.dyadicLimit",
+              "kind": "hole",
+              "name": "dyadicLimit",
+              "span": {
+                "end_line": 70,
+                "start_line": 66
+              },
+              "uses": {
+                "defs": [
+                  "IrvingLeather.irvingLeatherCount"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+                    "name": "Filter.Tendsto",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k) ∧\n  ∃ (c : ℝ),\n    Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) ∧\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 71,
+            "start_line": 63
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "irving-leather-growth-rate--h2",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (a M : ℕ → ℕ) (c : ℝ),\n  (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n    Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n        (∀ (n k : ℕ),\n            a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n              M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n          Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "blockTransfer",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (a M : ℕ → ℕ) (c : ℝ),\n  (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n    Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n        (∀ (n k : ℕ),\n            a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n              M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n          Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (a M : ℕ → ℕ) (c : ℝ),\n  (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n    Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n        (∀ (n k : ℕ),\n            a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n              M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n          Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s2.blockTransfer",
+              "kind": "hole",
+              "name": "blockTransfer",
+              "span": {
+                "end_line": 80,
+                "start_line": 75
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+                    "name": "Filter.Tendsto",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (a M : ℕ → ℕ) (c : ℝ),\n  (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n    Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n        (∀ (n k : ℕ),\n            a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n              M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n          Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 81,
+            "start_line": 72
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "irving-leather-growth-rate--h3",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (n k : ℕ),\n  irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n    maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "marketBounds",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (n k : ℕ),\n  irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n    maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (n k : ℕ),\n  irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n    maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s3.marketBounds",
+              "kind": "hole",
+              "name": "marketBounds",
+              "span": {
+                "end_line": 86,
+                "start_line": 85
+              },
+              "uses": {
+                "defs": [
+                  "IrvingLeather.irvingLeatherCount",
+                  "IrvingLeather.maxStableMatchings"
+                ],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (n k : ℕ),\n  irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n    maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 87,
+            "start_line": 82
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "((∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k) ∧\n    ∃ (c : ℝ),\n      Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) ∧\n        Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)) ∧\n  (∀ (a M : ℕ → ℕ) (c : ℝ),\n      (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n        Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n          Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n            (∀ (n k : ℕ),\n                a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n                  M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n              Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)) ∧\n    ∀ (n k : ℕ),\n      irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n        maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pieces",
+            "type": {
+              "printed": "reliable",
+              "text": "((∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k) ∧\n    ∃ (c : ℝ),\n      Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) ∧\n        Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)) ∧\n  (∀ (a M : ℕ → ℕ) (c : ℝ),\n      (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n        Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n          Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n            (∀ (n k : ℕ),\n                a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n                  M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n              Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)) ∧\n    ∀ (n k : ℕ),\n      irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n        maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (c : ℝ),\n  Tendsto (fun (n : ℕ) => (↑(maxStableMatchings (n + (1 : ℕ))) : ℝ).rpow ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c) ∧\n    Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ).rpow ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+          "truncated": false
+        }
+      },
+      "id": "pieces",
+      "kind": "have",
+      "name": "pieces",
+      "span": {
+        "end_line": 87,
+        "start_line": 49
+      },
+      "uses": {
+        "defs": [
+          "IrvingLeather.irvingLeatherCount",
+          "IrvingLeather.maxStableMatchings"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Filter.Tendsto` is the generic \"limit of a function\" predicate.",
+            "name": "Filter.Tendsto",
+            "tags": []
+          },
+          {
+            "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+            "name": "Filter.atTop",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "((∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k) ∧\n    ∃ (c : ℝ),\n      Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) ∧\n        Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)) ∧\n  (∀ (a M : ℕ → ℕ) (c : ℝ),\n      (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n        Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n          Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n            (∀ (n k : ℕ),\n                a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n                  M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n              Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)) ∧\n    ∀ (n k : ℕ),\n      irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n        maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pos",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (k : ℕ), (1 : ℕ) ≤ irvingLeatherCount k",
+              "truncated": false
+            }
+          },
+          {
+            "name": "c",
+            "type": {
+              "printed": "reliable",
+              "text": "ℝ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hl",
+            "type": {
+              "printed": "reliable",
+              "text": "Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hu",
+            "type": {
+              "printed": "reliable",
+              "text": "Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(irvingLeatherCount k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "transfer",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (a M : ℕ → ℕ) (c : ℝ),\n  (∀ (k : ℕ), (1 : ℕ) ≤ a k) →\n    Tendsto (fun (k : ℕ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n      Tendsto (fun (k : ℕ) => ((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c) →\n        (∀ (n k : ℕ),\n            a k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ M (n + (1 : ℕ)) ∧\n              M (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * a k) ^ (n + (1 : ℕ))) →\n          Tendsto (fun (n : ℕ) => (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "comp",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n k : ℕ),\n  irvingLeatherCount k ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ maxStableMatchings (n + (1 : ℕ)) ∧\n    maxStableMatchings (n + (1 : ℕ)) ^ (2 : ℕ) ^ k ≤ ((3 : ℕ) * irvingLeatherCount k) ^ (n + (1 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (c : ℝ),\n  Tendsto (fun (n : ℕ) => (↑(maxStableMatchings (n + (1 : ℕ))) : ℝ).rpow ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c) ∧\n    Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ).rpow ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 88,
+        "start_line": 88
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (c : ℝ),\n  Tendsto (fun (n : ℕ) => (↑(maxStableMatchings (n + (1 : ℕ))) : ℝ).rpow ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))) atTop (𝓝 c) ∧\n    Tendsto (fun (k : ℕ) => (↑(irvingLeatherCount k) : ℝ).rpow ((1 : ℝ) / (2 : ℝ) ^ k)) atTop (𝓝 c)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 89,
+        "start_line": 89
+      },
+      "uses": {
+        "defs": [
+          "IrvingLeather.irvingLeatherCount",
+          "IrvingLeather.maxStableMatchings"
+        ],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "irving-leather-growth-rate"
+}

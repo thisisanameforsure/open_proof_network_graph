@@ -1,0 +1,332 @@
+{
+  "artifact": {
+    "hash": "f882f7576402f7af7c4e412997411069d97c1fd0140b0b77066db11fa04b96e7",
+    "kind": "partial",
+    "path": "attempts/20261201T205824Z-eberhard964-struct-partial.lean"
+  },
+  "gate": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node": "erdos-964",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": "erdos-964--h1",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (q : ℚ),\n  (0 : ℚ) < q → {n : ℕ | (0 : ℕ) < n ∧ (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) = q}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hThm",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (q : ℚ),\n  (0 : ℚ) < q → {n : ℕ | (0 : ℕ) < n ∧ (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) = q}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (x : ℝ),\n  (0 : ℝ) < x →\n    ∀ (ε : ℝ),\n      (0 : ℝ) < ε → ∃ (n : ℕ), (0 : ℕ) < n ∧ |(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) - x| < ε",
+          "truncated": false
+        }
+      },
+      "id": "hThm",
+      "kind": "hole",
+      "name": "hThm",
+      "span": {
+        "end_line": 26,
+        "start_line": 25
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "A set is infinite if it is not finite.",
+            "name": "Set.Infinite",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (q : ℚ), x < (↑q : ℝ) ∧ (↑q : ℝ) < x + ε",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "q",
+            "type": {
+              "printed": "reliable",
+              "text": "ℚ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hq1",
+            "type": {
+              "printed": "reliable",
+              "text": "x < (↑q : ℝ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hq2",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑q : ℝ) < x + ε",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (n : ℕ), (0 : ℕ) < n ∧ |(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) - x| < ε",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 32,
+        "start_line": 32
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "exists_rat_btwn",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℚ) < q",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hq",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℚ) < q",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (n : ℕ), (0 : ℕ) < n ∧ |(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) - x| < ε",
+          "truncated": false
+        }
+      },
+      "id": "hq",
+      "kind": "have",
+      "name": "hq",
+      "span": {
+        "end_line": 33,
+        "start_line": 33
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "**Alias** of `lt_trans`.",
+            "name": "LT.lt.trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{n : ℕ | (0 : ℕ) < n ∧ (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) = q}.Nonempty",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "n",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hn",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < n",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hn2",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) = q",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (n : ℕ), (0 : ℕ) < n ∧ |(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) - x| < ε",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 35,
+        "start_line": 35
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Set.Infinite.nonempty",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) = (↑q : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) = (↑q : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "|(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) - x| < ε",
+          "truncated": false
+        }
+      },
+      "id": "h",
+      "kind": "have",
+      "name": "h",
+      "span": {
+        "end_line": 39,
+        "start_line": 38
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "|(↑(n + (1 : ℕ)).divisors.card : ℝ) / (↑n.divisors.card : ℝ) - x| < ε",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 41,
+        "start_line": 40
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "abs_lt",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-964"
+}

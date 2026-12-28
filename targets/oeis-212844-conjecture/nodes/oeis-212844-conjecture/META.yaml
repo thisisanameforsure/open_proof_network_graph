@@ -1,0 +1,18 @@
+schema: meta/v2
+id: oeis-212844-conjecture
+status: ready
+deps: []
+statement-hash: 57eb10194650ff108a9a841b391ec1bf07772202aa7d6c408345e4b00b855114
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: off-by-one-range
+  location: 1 ≤ n
+  justification: '''1 ≤ n'' keeps the sequence''s own domain a(n) = 2^(n+2) mod n
+    for n ≥ 1; n = 0 is excluded because Lean''s 2^2 % 0 = 4 is a junk value, not
+    a term, and including it would let k = 4 appear spuriously in ''every integer
+    $k \ge 0$ appears in $a(n)$''.'

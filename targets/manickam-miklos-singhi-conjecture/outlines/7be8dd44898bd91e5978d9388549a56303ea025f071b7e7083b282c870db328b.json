@@ -1,0 +1,808 @@
+{
+  "artifact": {
+    "hash": "7be8dd44898bd91e5978d9388549a56303ea025f071b7e7083b282c870db328b",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "manickam-miklos-singhi-conjecture--h3",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (i : Fin n), i ∈ P ↔ (0 : ℝ) ≤ x i",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "simp"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hp",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (i : Fin n), i ∈ P ↔ (0 : ℝ) ≤ x i",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n - (1 : ℕ) ≤ #G",
+          "truncated": false
+        }
+      },
+      "id": "hp",
+      "kind": "have",
+      "name": "hp",
+      "span": {
+        "end_line": 128,
+        "start_line": 127
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "#P + #Pᶜ = n",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsum",
+            "type": {
+              "printed": "reliable",
+              "text": "#P + #Pᶜ = n",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n - (1 : ℕ) ≤ #G",
+          "truncated": false
+        }
+      },
+      "id": "hsum",
+      "kind": "have",
+      "name": "hsum",
+      "span": {
+        "end_line": 130,
+        "start_line": 129
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.card_add_card_compl",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fintype.card_fin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "T ⊆ P ∧ #T = (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hsub",
+                "type": {
+                  "printed": "reliable",
+                  "text": "T ⊆ P",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hcard",
+                "type": {
+                  "printed": "reliable",
+                  "text": "#T = (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "T ∈ G",
+              "truncated": false
+            }
+          },
+          "id": "hpp.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 133,
+            "start_line": 133
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.mem_powersetCard",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "powersetCard (2 : ℕ) P ⊆ G",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hpp",
+            "type": {
+              "printed": "reliable",
+              "text": "powersetCard (2 : ℕ) P ⊆ G",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n - (1 : ℕ) ≤ #G",
+          "truncated": false
+        }
+      },
+      "id": "hpp",
+      "kind": "have",
+      "name": "hpp",
+      "span": {
+        "end_line": 136,
+        "start_line": 131
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Given an integer `n` and a finset `s`, then `powersetCard n s` is the finset of subsets of `s` of cardinality `n`.",
+            "name": "Finset.powersetCard",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_powersetCard",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.subset_univ",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.sum_nonneg",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "#(G \\ powersetCard (2 : ℕ) P) + #(powersetCard (2 : ℕ) P) = #G",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hadd",
+            "type": {
+              "printed": "reliable",
+              "text": "#(G \\ powersetCard (2 : ℕ) P) + #(powersetCard (2 : ℕ) P) = #G",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n - (1 : ℕ) ≤ #G",
+          "truncated": false
+        }
+      },
+      "id": "hadd",
+      "kind": "have",
+      "name": "hadd",
+      "span": {
+        "end_line": 137,
+        "start_line": 137
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.card_sdiff_add_card_eq_card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (A : Finset ↥P), ∃ R ⊆ Pᶜ, #Pᶜ ≤ #A * #R ∧ ∀ p ∈ A, ∀ j ∈ R, (0 : ℝ) ≤ x (↑p : Fin n) + x j",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "A",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Finset ↥P",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "R",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Finset (Fin n)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hr",
+                "type": {
+                  "printed": "reliable",
+                  "text": "R ⊆ Pᶜ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hl",
+                "type": {
+                  "printed": "reliable",
+                  "text": "#Pᶜ ≤ #A * #R",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hg",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ p ∈ A, ∀ j ∈ R, (0 : ℝ) ≤ x (↑p : Fin n) + x j",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n - (1 : ℕ) ≤ #G",
+              "truncated": false
+            }
+          },
+          "id": "s5.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 140,
+            "start_line": 140
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "#Pᶜ ≤ #(G \\ powersetCard (2 : ℕ) P)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hcross",
+                "type": {
+                  "printed": "reliable",
+                  "text": "#Pᶜ ≤ #(G \\ powersetCard (2 : ℕ) P)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n - (1 : ℕ) ≤ #G",
+              "truncated": false
+            }
+          },
+          "id": "s5.hcross",
+          "kind": "have",
+          "name": "hcross",
+          "span": {
+            "end_line": 142,
+            "start_line": 141
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": "Given an integer `n` and a finset `s`, then `powersetCard n s` is the finset of subsets of `s` of cardinality `n`.",
+                "name": "Finset.powersetCard",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_trans`.",
+                "name": "LE.le.trans",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "(2 : ℕ) * (#P - (1 : ℕ)) ≤ #P * (#P - (1 : ℕ))",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "this",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(2 : ℕ) * (#P - (1 : ℕ)) ≤ #P * (#P - (1 : ℕ))",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "#P - (1 : ℕ) ≤ #P * (#P - (1 : ℕ)) / (2 : ℕ)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s5.hinside.s1.this",
+                  "kind": "have",
+                  "name": "this",
+                  "span": {
+                    "end_line": 145,
+                    "start_line": 145
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Nat.mul_le_mul_right",
+                        "tags": []
+                      },
+                      {
+                        "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                        "name": "Finset.card",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "ht",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(2 : ℕ) ≤ #P",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "#P - (1 : ℕ) ≤ #P * (#P - (1 : ℕ)) / (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hinside.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 146,
+                "start_line": 145
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "omega"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "ht",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬(2 : ℕ) ≤ #P",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "#P - (1 : ℕ) ≤ #P * (#P - (1 : ℕ)) / (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "s5.hinside.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 147,
+                "start_line": 147
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "#P - (1 : ℕ) ≤ #P * (#P - (1 : ℕ)) / (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hinside",
+                "type": {
+                  "printed": "reliable",
+                  "text": "#P - (1 : ℕ) ≤ #P * (#P - (1 : ℕ)) / (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n - (1 : ℕ) ≤ #G",
+              "truncated": false
+            }
+          },
+          "id": "s5.hinside",
+          "kind": "have",
+          "name": "hinside",
+          "span": {
+            "end_line": 147,
+            "start_line": 143
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsize",
+            "type": {
+              "printed": "reliable",
+              "text": "#P ≤ #Pᶜ",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n - (1 : ℕ) ≤ #G",
+          "truncated": false
+        }
+      },
+      "id": "s5",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 148,
+        "start_line": 140
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(4 : ℕ) ≤ #P - (1 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(4 : ℕ) ≤ #P - (1 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n - (1 : ℕ) ≤ #G",
+              "truncated": false
+            }
+          },
+          "id": "s6.ht",
+          "kind": "have",
+          "name": "ht",
+          "span": {
+            "end_line": 149,
+            "start_line": 149
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "#P * (4 : ℕ) ≤ #P * (#P - (1 : ℕ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "#P * (4 : ℕ) ≤ #P * (#P - (1 : ℕ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n - (1 : ℕ) ≤ #G",
+              "truncated": false
+            }
+          },
+          "id": "s6.this",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 150,
+            "start_line": 150
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.mul_le_mul_left",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsize",
+            "type": {
+              "printed": "reliable",
+              "text": "¬#P ≤ #Pᶜ",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "n - (1 : ℕ) ≤ #G",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 151,
+        "start_line": 149
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "manickam-miklos-singhi-conjecture"
+}
