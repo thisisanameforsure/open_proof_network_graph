@@ -1,0 +1,285 @@
+{
+  "artifact": {
+    "hash": "5a065827700c1edcd83859e3005268f1471b794c8b6b5b359a7350c5f10baae7",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "lennon-pittel-conjecture--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "StableMarriage.expectedNumStableMatchings n =\n  (↑(∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q) : ℝ) /\n    (↑(Nat.card (StableMarriage.Profile n)) : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "he",
+            "type": {
+              "printed": "reliable",
+              "text": "StableMarriage.expectedNumStableMatchings n =\n  (↑(∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q) : ℝ) /\n    (↑(Nat.card (StableMarriage.Profile n)) : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "((StableMarriage.uniformProfile n).toMeasure : Set (StableMarriage.Profile n) → ENNReal)\n    {p : StableMarriage.Profile n |\n      (↑(StableMarriage.numStableMatchings p) : ℝ) ≥ (1 : ℝ) / (↑k : ℝ) * StableMarriage.expectedNumStableMatchings n} =\n  (↑(Nat.card\n          { p : StableMarriage.Profile n //\n            ∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q ≤\n              k * StableMarriage.numStableMatchings p * Nat.card (StableMarriage.Profile n) }) :\n      ENNReal) /\n    (↑(Nat.card (StableMarriage.Profile n)) : ENNReal)",
+          "truncated": false
+        }
+      },
+      "id": "he",
+      "kind": "have",
+      "name": "he",
+      "span": {
+        "end_line": 39,
+        "start_line": 33
+      },
+      "uses": {
+        "defs": [
+          "StableMarriage.expectedNumStableMatchings",
+          "StableMarriage.Profile",
+          "StableMarriage.numStableMatchings",
+          "StableMarriage.uniformProfile"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "PMF.integral_eq_sum",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.card_eq_fintype_card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "div_eq_inv_mul",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.cast_sum",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mul_sum",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "PMF.uniformOfFintype_apply",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ENNReal.toReal_inv",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ENNReal.toReal_natCast",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "smul_eq_mul",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < (↑(Nat.card (StableMarriage.Profile n)) : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcard",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < (↑(Nat.card (StableMarriage.Profile n)) : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "((StableMarriage.uniformProfile n).toMeasure : Set (StableMarriage.Profile n) → ENNReal)\n    {p : StableMarriage.Profile n |\n      (↑(StableMarriage.numStableMatchings p) : ℝ) ≥ (1 : ℝ) / (↑k : ℝ) * StableMarriage.expectedNumStableMatchings n} =\n  (↑(Nat.card\n          { p : StableMarriage.Profile n //\n            ∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q ≤\n              k * StableMarriage.numStableMatchings p * Nat.card (StableMarriage.Profile n) }) :\n      ENNReal) /\n    (↑(Nat.card (StableMarriage.Profile n)) : ENNReal)",
+          "truncated": false
+        }
+      },
+      "id": "hcard",
+      "kind": "have",
+      "name": "hcard",
+      "span": {
+        "end_line": 41,
+        "start_line": 40
+      },
+      "uses": {
+        "defs": [
+          "StableMarriage.Profile"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.card_pos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < (↑k : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hk'",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < (↑k : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "((StableMarriage.uniformProfile n).toMeasure : Set (StableMarriage.Profile n) → ENNReal)\n    {p : StableMarriage.Profile n |\n      (↑(StableMarriage.numStableMatchings p) : ℝ) ≥ (1 : ℝ) / (↑k : ℝ) * StableMarriage.expectedNumStableMatchings n} =\n  (↑(Nat.card\n          { p : StableMarriage.Profile n //\n            ∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q ≤\n              k * StableMarriage.numStableMatchings p * Nat.card (StableMarriage.Profile n) }) :\n      ENNReal) /\n    (↑(Nat.card (StableMarriage.Profile n)) : ENNReal)",
+          "truncated": false
+        }
+      },
+      "id": "hk'",
+      "kind": "have",
+      "name": "hk'",
+      "span": {
+        "end_line": 42,
+        "start_line": 42
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "{p : StableMarriage.Profile n |\n    (↑(StableMarriage.numStableMatchings p) : ℝ) ≥ (1 : ℝ) / (↑k : ℝ) * StableMarriage.expectedNumStableMatchings n} =\n  {p : StableMarriage.Profile n |\n    ∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q ≤\n      k * StableMarriage.numStableMatchings p * Nat.card (StableMarriage.Profile n)}",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hset",
+            "type": {
+              "printed": "reliable",
+              "text": "{p : StableMarriage.Profile n |\n    (↑(StableMarriage.numStableMatchings p) : ℝ) ≥ (1 : ℝ) / (↑k : ℝ) * StableMarriage.expectedNumStableMatchings n} =\n  {p : StableMarriage.Profile n |\n    ∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q ≤\n      k * StableMarriage.numStableMatchings p * Nat.card (StableMarriage.Profile n)}",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "((StableMarriage.uniformProfile n).toMeasure : Set (StableMarriage.Profile n) → ENNReal)\n    {p : StableMarriage.Profile n |\n      (↑(StableMarriage.numStableMatchings p) : ℝ) ≥ (1 : ℝ) / (↑k : ℝ) * StableMarriage.expectedNumStableMatchings n} =\n  (↑(Nat.card\n          { p : StableMarriage.Profile n //\n            ∑ q : StableMarriage.Profile n, StableMarriage.numStableMatchings q ≤\n              k * StableMarriage.numStableMatchings p * Nat.card (StableMarriage.Profile n) }) :\n      ENNReal) /\n    (↑(Nat.card (StableMarriage.Profile n)) : ENNReal)",
+          "truncated": false
+        }
+      },
+      "id": "hset",
+      "kind": "have",
+      "name": "hset",
+      "span": {
+        "end_line": 49,
+        "start_line": 43
+      },
+      "uses": {
+        "defs": [
+          "StableMarriage.Profile",
+          "StableMarriage.numStableMatchings",
+          "StableMarriage.expectedNumStableMatchings"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Nat.card α` is the cardinality of `α` as a natural number.",
+            "name": "Nat.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_ofPred_eq",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ge_iff_le",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "one_div",
+            "tags": []
+          },
+          {
+            "doc": "See `inv_mul_le_iff₀'` for a version with multiplication on the other side.",
+            "name": "inv_mul_le_iff₀",
+            "tags": []
+          },
+          {
+            "doc": "See `div_le_iff₀'` for a version with multiplication on the other side.",
+            "name": "div_le_iff₀",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "lennon-pittel-conjecture"
+}
