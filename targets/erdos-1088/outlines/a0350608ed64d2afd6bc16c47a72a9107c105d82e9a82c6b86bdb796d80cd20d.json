@@ -1,0 +1,123 @@
+{
+  "artifact": {
+    "hash": "a0350608ed64d2afd6bc16c47a72a9107c105d82e9a82c6b86bdb796d80cd20d",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-1088",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "unreliable",
+        "text": "(fun (x : ℕ) => (↑((2 : ℕ) * (n * (n + n * n)) + (1 : ℕ)) : ℝ) / Real.log (2 : ℝ) * (Real.log ∘ Nat.cast) x) =o[atTop]\n  (id ∘ Nat.cast)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "unreliable",
+              "text": "(fun (x : ℕ) => (↑((2 : ℕ) * (n * (n + n * n)) + (1 : ℕ)) : ℝ) / Real.log (2 : ℝ) * (Real.log ∘ Nat.cast) x) =o[atTop]\n  (id ∘ Nat.cast)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(fun (d : ℕ) => Real.logb (2 : ℝ) (↑(f d n) : ℝ)) =o[atTop] fun (d : ℕ) => (↑d : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "h",
+      "kind": "have",
+      "name": "h",
+      "span": {
+        "end_line": 726,
+        "start_line": 724
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Real.isLittleO_log_id_atTop",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Asymptotics.IsLittleO.comp_tendsto",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "tendsto_natCast_atTop_atTop",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Asymptotics.IsLittleO.const_mul_left",
+            "tags": []
+          },
+          {
+            "doc": "The real logarithm function, equal to the inverse of the exponential for `x > 0`, to `log |x|` for `x < 0`, and to `0` for `0`.",
+            "name": "Real.log",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(fun (d : ℕ) => Real.logb (2 : ℝ) (↑(f d n) : ℝ)) =o[atTop] fun (d : ℕ) => (↑d : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 729,
+        "start_line": 727
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "**Alias** of the reverse direction of `Asymptotics.isLittleO_iff`.",
+            "name": "Asymptotics.IsLittleO.of_bound",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of the forward direction of `Asymptotics.isLittleO_iff`.",
+            "name": "Asymptotics.IsLittleO.bound",
+            "tags": []
+          },
+          {
+            "doc": "The relation `≤` on a preorder is transitive.",
+            "name": "le_trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-1088"
+}
