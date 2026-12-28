@@ -1,0 +1,118 @@
+{
+  "artifact": {
+    "hash": "82d14d4421a45a2645ffba0efe7fcf218ca81ca6c4ff1fb8818c02bb74a4954a",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-802",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ c > (0 : ℝ),\n  ∀ r_1 ≤ r,\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n      G.CliqueFree r_1 →\n        max (c * (log (↑G.averageDegree : ℝ) / (↑G.averageDegree : ℝ)) * (↑n : ℝ))\n            ((↑n : ℝ) - (↑G.edgeFinset.card : ℝ)) ≤\n          (↑G.indepNum : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "c",
+            "type": {
+              "printed": "reliable",
+              "text": "ℝ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hc",
+            "type": {
+              "printed": "reliable",
+              "text": "c > (0 : ℝ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ r_1 ≤ r,\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    G.CliqueFree r_1 →\n      max (c * (log (↑G.averageDegree : ℝ) / (↑G.averageDegree : ℝ)) * (↑n : ℝ)) ((↑n : ℝ) - (↑G.edgeFinset.card : ℝ)) ≤\n        (↑G.indepNum : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ c > (0 : ℝ),\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    G.CliqueFree r → c * (log (↑G.averageDegree : ℝ) / (↑G.averageDegree : ℝ)) * (↑n : ℝ) ≤ (↑G.indepNum : ℝ)",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 4911,
+        "start_line": 4911
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ c > (0 : ℝ),\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    G.CliqueFree r → c * (log (↑G.averageDegree : ℝ) / (↑G.averageDegree : ℝ)) * (↑n : ℝ) ≤ (↑G.indepNum : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 4912,
+        "start_line": 4912
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "le_max_left",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          },
+          {
+            "doc": "A version of `le_refl` where the argument is implicit",
+            "name": "le_rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-802"
+}
