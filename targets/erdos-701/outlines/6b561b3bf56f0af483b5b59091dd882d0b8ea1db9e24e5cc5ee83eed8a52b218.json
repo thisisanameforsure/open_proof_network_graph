@@ -1,0 +1,472 @@
+{
+  "artifact": {
+    "hash": "6b561b3bf56f0af483b5b59091dd882d0b8ea1db9e24e5cc5ee83eed8a52b218",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-701",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "↥(ofSet G) ≃ (↑G : Type)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "e",
+                "type": {
+                  "printed": "reliable",
+                  "text": "↥(ofSet G) ≃ (↑G : Type)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "#(↑G : Type) = (↑(ofSet G).card : Cardinal.{0})",
+              "truncated": false
+            }
+          },
+          "id": "hmk.e",
+          "kind": "have",
+          "name": "e",
+          "span": {
+            "end_line": 776,
+            "start_line": 775
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Given `Fintype α`, `finsetEquivSet` is the equiv between `Finset α` and `Set α`.",
+                "name": "Fintype.finsetEquivSet",
+                "tags": []
+              },
+              {
+                "doc": "If `α` is equivalent to `β` and the predicates `p : α → Prop` and `q : β → Prop` are equivalent at corresponding points, then `{a // p a}` is equivalent to `{b // q b}`.",
+                "name": "Equiv.subtypeEquiv",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (G : Set (Set X)), #(↑G : Type) = (↑(ofSet G).card : Cardinal.{0})",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hmk",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (G : Set (Set X)), #(↑G : Type) = (↑(ofSet G).card : Cardinal.{0})",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (x : X), ∀ F' ⊆ F, F'.Intersecting → #(↑F' : Type) ≤ #(↑{A : Set X | A ∈ F ∧ x ∈ A} : Type)",
+          "truncated": false
+        }
+      },
+      "id": "hmk",
+      "kind": "have",
+      "name": "hmk",
+      "span": {
+        "end_line": 777,
+        "start_line": 773
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "The cardinal number of a type",
+            "name": "Cardinal.mk",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`Cardinal.{u}` is the type of cardinal numbers in `Type u`, defined as the quotient of `Type u` by existence of an equivalence (a bijection with explicit inverse).",
+            "name": "Cardinal",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Cardinal.mk_congr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Cardinal.mk_fintype",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fintype.card_coe",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ A ∈ ofSet F, ∀ B ⊆ A, B ∈ ofSet F",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hD_down",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ A ∈ ofSet F, ∀ B ⊆ A, B ∈ ofSet F",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (x : X), ∀ F' ⊆ F, F'.Intersecting → #(↑F' : Type) ≤ #(↑{A : Set X | A ∈ F ∧ x ∈ A} : Type)",
+          "truncated": false
+        }
+      },
+      "id": "hD_down",
+      "kind": "have",
+      "name": "hD_down",
+      "span": {
+        "end_line": 781,
+        "start_line": 778
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_univ",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "true_and",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.coe_subset",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (x₀ : X), ∀ I ⊆ ofSet F, (∀ A ∈ I, ∀ B ∈ I, (A ∩ B).Nonempty) → I.card ≤ {x ∈ ofSet F | x₀ ∈ x}.card",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "x",
+            "type": {
+              "printed": "reliable",
+              "text": "X",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hx",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ I ⊆ ofSet F, (∀ A ∈ I, ∀ B ∈ I, (A ∩ B).Nonempty) → I.card ≤ {x_1 ∈ ofSet F | x ∈ x_1}.card",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (x : X), ∀ F' ⊆ F, F'.Intersecting → #(↑F' : Type) ≤ #(↑{A : Set X | A ∈ F ∧ x ∈ A} : Type)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 782,
+        "start_line": 782
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "ofSet F' ⊆ ofSet F",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hID",
+            "type": {
+              "printed": "reliable",
+              "text": "ofSet F' ⊆ ofSet F",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "#(↑F' : Type) ≤ #(↑{A : Set X | A ∈ F ∧ x ∈ A} : Type)",
+          "truncated": false
+        }
+      },
+      "id": "hID",
+      "kind": "have",
+      "name": "hID",
+      "span": {
+        "end_line": 787,
+        "start_line": 784
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_univ",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "true_and",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ A ∈ ofSet F', ∀ B ∈ ofSet F', (A ∩ B).Nonempty",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hI_inter",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ A ∈ ofSet F', ∀ B ∈ ofSet F', (A ∩ B).Nonempty",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "#(↑F' : Type) ≤ #(↑{A : Set X | A ∈ F ∧ x ∈ A} : Type)",
+          "truncated": false
+        }
+      },
+      "id": "hI_inter",
+      "kind": "have",
+      "name": "hI_inter",
+      "span": {
+        "end_line": 792,
+        "start_line": 788
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+            "name": "Finset.Nonempty",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_univ",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "true_and",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.not_disjoint_iff",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_inter",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "ofSet {A : Set X | A ∈ F ∧ x ∈ A} = {x_1 ∈ ofSet F | x ∈ x_1}",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hstar",
+            "type": {
+              "printed": "reliable",
+              "text": "ofSet {A : Set X | A ∈ F ∧ x ∈ A} = {x_1 ∈ ofSet F | x ∈ x_1}",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "#(↑F' : Type) ≤ #(↑{A : Set X | A ∈ F ∧ x ∈ A} : Type)",
+          "truncated": false
+        }
+      },
+      "id": "hstar",
+      "kind": "have",
+      "name": "hstar",
+      "span": {
+        "end_line": 794,
+        "start_line": 793
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-701"
+}
