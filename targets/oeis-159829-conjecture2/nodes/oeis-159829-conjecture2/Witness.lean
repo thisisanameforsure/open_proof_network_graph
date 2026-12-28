@@ -1,0 +1,5 @@
+open Classical
+
+/-! Non-vacuity witness (D-4 step 7): k = 3. -/
+
+theorem witness : ∃ (k : ℕ), 3 ≤ k := ⟨3, le_refl 3⟩

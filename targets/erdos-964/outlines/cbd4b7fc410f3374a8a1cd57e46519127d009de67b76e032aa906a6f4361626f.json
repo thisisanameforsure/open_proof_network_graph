@@ -1,0 +1,2470 @@
+{
+  "artifact": {
+    "hash": "cbd4b7fc410f3374a8a1cd57e46519127d009de67b76e032aa906a6f4361626f",
+    "kind": "partial",
+    "path": "attempts/20261201T213923Z-eberhard964-ratios-partial.lean"
+  },
+  "gate": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node": "erdos-964--h1--h3",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": "erdos-964--h1--h1",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (a r : Fin (3 : ℕ) → ℕ),\n  (∀ (i : Fin (3 : ℕ)), (0 : ℕ) < a i) →\n    (∀ (i : Fin (3 : ℕ)), (0 : ℕ) < r i) →\n      (∀ (i : Fin (3 : ℕ)), (r i).gcd (a i) = (1 : ℕ)) →\n        (∀ (i j : Fin (3 : ℕ)), i ≠ j → (↑(r i) : ℤ).gcd ((↑(a i) : ℤ) - (↑(a j) : ℤ)) = (1 : ℕ)) →\n          (∀ (i j : Fin (3 : ℕ)), i ≠ j → (r i).gcd (r j) = (1 : ℕ)) →\n            ∀ (C : ℕ),\n              ∃ (i : Fin (3 : ℕ)) (j : Fin (3 : ℕ)),\n                i < j ∧\n                  {x : ℕ |\n                      (0 : ℕ) < x ∧\n                        (∃ (p₁ : ℕ) (p₂ : ℕ),\n                            Nat.Prime p₁ ∧\n                              Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ a i * x + (1 : ℕ) = r i * (p₁ * p₂)) ∧\n                          ∃ (p₁ : ℕ) (p₂ : ℕ),\n                            Nat.Prime p₁ ∧\n                              Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ a j * x + (1 : ℕ) = r j * (p₁ * p₂)}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hT",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (a r : Fin (3 : ℕ) → ℕ),\n  (∀ (i : Fin (3 : ℕ)), (0 : ℕ) < a i) →\n    (∀ (i : Fin (3 : ℕ)), (0 : ℕ) < r i) →\n      (∀ (i : Fin (3 : ℕ)), (r i).gcd (a i) = (1 : ℕ)) →\n        (∀ (i j : Fin (3 : ℕ)), i ≠ j → (↑(r i) : ℤ).gcd ((↑(a i) : ℤ) - (↑(a j) : ℤ)) = (1 : ℕ)) →\n          (∀ (i j : Fin (3 : ℕ)), i ≠ j → (r i).gcd (r j) = (1 : ℕ)) →\n            ∀ (C : ℕ),\n              ∃ (i : Fin (3 : ℕ)) (j : Fin (3 : ℕ)),\n                i < j ∧\n                  {x : ℕ |\n                      (0 : ℕ) < x ∧\n                        (∃ (p₁ : ℕ) (p₂ : ℕ),\n                            Nat.Prime p₁ ∧\n                              Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ a i * x + (1 : ℕ) = r i * (p₁ * p₂)) ∧\n                          ∃ (p₁ : ℕ) (p₂ : ℕ),\n                            Nat.Prime p₁ ∧\n                              Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ a j * x + (1 : ℕ) = r j * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (b r₁ r₂ r₃ : ℕ),\n  (0 : ℕ) < b →\n    Odd r₁ →\n      Odd r₂ →\n        Odd r₃ →\n          r₁.Coprime r₂ →\n            r₁.Coprime r₃ →\n              r₂.Coprime r₃ →\n                r₁.Coprime ((2 : ℕ) * b) →\n                  r₂.Coprime ((2 : ℕ) * b + (1 : ℕ)) →\n                    r₃.Coprime ((2 : ℕ) * b + (2 : ℕ)) →\n                      {n : ℕ |\n                            (0 : ℕ) < n ∧\n                              (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                                (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) /\n                                  (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n                        {n : ℕ |\n                              (0 : ℕ) < n ∧\n                                (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                                  (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n                                    (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n                          {n : ℕ |\n                              (0 : ℕ) < n ∧\n                                (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                                  (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hT",
+      "kind": "hole",
+      "name": "hT",
+      "span": {
+        "end_line": 49,
+        "start_line": 39
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "Computes the greatest common divisor of two natural numbers.",
+            "name": "Nat.gcd",
+            "tags": []
+          },
+          {
+            "doc": "Computes the greatest common divisor of two integers as a natural number.",
+            "name": "Int.gcd",
+            "tags": []
+          },
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "A set is infinite if it is not finite.",
+            "name": "Set.Infinite",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": "erdos-964--h1--h2",
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (b r₁ r₂ r₃ C x : ℕ),\n  (0 : ℕ) < b →\n    (0 : ℕ) < r₁ →\n      (0 : ℕ) < r₂ →\n        (0 : ℕ) < r₃ →\n          (∀ (p : ℕ),\n              Nat.Prime p →\n                p ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ → p ≤ C) →\n            (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n                  ∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧\n                        p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n                (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n                    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n                  (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)) ∧\n              (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧\n                          p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) ∧\n                    ∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧\n                          p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n                  (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n                      (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n                    (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n                      (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)) ∧\n                (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * ",
+        "truncated": true
+      },
+      "closed_by": {
+        "kind": "hole",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hS",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (b r₁ r₂ r₃ C x : ℕ),\n  (0 : ℕ) < b →\n    (0 : ℕ) < r₁ →\n      (0 : ℕ) < r₂ →\n        (0 : ℕ) < r₃ →\n          (∀ (p : ℕ),\n              Nat.Prime p →\n                p ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ → p ≤ C) →\n            (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n                  ∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧\n                        p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n                (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n                    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n                  (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)) ∧\n              (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧\n                          p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) ∧\n                    ∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧\n                          p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ ((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = r₃ * (p₁ * p₂)) →\n                  (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n                      (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n                    (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n                      (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)) ∧\n                (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧ p₁ ≠ p₂ ∧ C < p₁ ∧ C < p₂ ∧ (2 : ℕ) * b * x + (1 : ℕ) = r₁ * ",
+              "truncated": true
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (b r₁ r₂ r₃ : ℕ),\n  (0 : ℕ) < b →\n    Odd r₁ →\n      Odd r₂ →\n        Odd r₃ →\n          r₁.Coprime r₂ →\n            r₁.Coprime r₃ →\n              r₂.Coprime r₃ →\n                r₁.Coprime ((2 : ℕ) * b) →\n                  r₂.Coprime ((2 : ℕ) * b + (1 : ℕ)) →\n                    r₃.Coprime ((2 : ℕ) * b + (2 : ℕ)) →\n                      {n : ℕ |\n                            (0 : ℕ) < n ∧\n                              (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                                (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) /\n                                  (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n                        {n : ℕ |\n                              (0 : ℕ) < n ∧\n                                (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                                  (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n                                    (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n                          {n : ℕ |\n                              (0 : ℕ) < n ∧\n                                (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n                                  (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hS",
+      "kind": "hole",
+      "name": "hS",
+      "span": {
+        "end_line": 78,
+        "start_line": 55
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℕ) < r₁",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hr₁",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < r₁",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hr1",
+      "kind": "have",
+      "name": "hr₁",
+      "span": {
+        "end_line": 80,
+        "start_line": 80
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Odd.pos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℕ) < r₂",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hr₂",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < r₂",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hr2",
+      "kind": "have",
+      "name": "hr₂",
+      "span": {
+        "end_line": 81,
+        "start_line": 81
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Odd.pos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℕ) < r₃",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hr₃",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < r₃",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hr3",
+      "kind": "have",
+      "name": "hr₃",
+      "span": {
+        "end_line": 82,
+        "start_line": 82
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Odd.pos",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "Odd ρ",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "k",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ℕ",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hk",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ρ = (2 : ℕ) * k + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "hg.h2_x3c1.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 90,
+                "start_line": 90
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "ρ.Coprime (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h2ρ",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ρ.Coprime (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑ρ : ℤ).gcd ((↑u : ℤ) - (↑v : ℤ)) = (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "hg.h2_x3c1",
+          "kind": "have",
+          "name": "h2ρ",
+          "span": {
+            "end_line": 90,
+            "start_line": 89
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`m` and `n` are coprime, or relatively prime, if their `gcd` is 1.",
+                "name": "Nat.Coprime",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.Prime.coprime_iff_not_dvd",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.prime_two",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.Coprime.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "((↑u : ℤ) - (↑v : ℤ)).natAbs = (1 : ℕ) ∨ ((↑u : ℤ) - (↑v : ℤ)).natAbs = (2 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "omega"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "this",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "((↑u : ℤ) - (↑v : ℤ)).natAbs = (1 : ℕ) ∨ ((↑u : ℤ) - (↑v : ℤ)).natAbs = (2 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "((↑u : ℤ) - (↑v : ℤ)).natAbs ∣ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "hg.hd.this",
+              "kind": "have",
+              "name": "this",
+              "span": {
+                "end_line": 92,
+                "start_line": 92
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The absolute value of an integer is its distance from `0`.",
+                    "name": "Int.natAbs",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "((↑u : ℤ) - (↑v : ℤ)).natAbs ∣ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hd",
+                "type": {
+                  "printed": "reliable",
+                  "text": "((↑u : ℤ) - (↑v : ℤ)).natAbs ∣ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑ρ : ℤ).gcd ((↑u : ℤ) - (↑v : ℤ)) = (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "hg.hd",
+          "kind": "have",
+          "name": "hd",
+          "span": {
+            "end_line": 93,
+            "start_line": 91
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "The absolute value of an integer is its distance from `0`.",
+                "name": "Int.natAbs",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (ρ u v : ℕ), Odd ρ → u ≠ v → u ≤ v + (2 : ℕ) → v ≤ u + (2 : ℕ) → (↑ρ : ℤ).gcd ((↑u : ℤ) - (↑v : ℤ)) = (1 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hg",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (ρ u v : ℕ), Odd ρ → u ≠ v → u ≤ v + (2 : ℕ) → v ≤ u + (2 : ℕ) → (↑ρ : ℤ).gcd ((↑u : ℤ) - (↑v : ℤ)) = (1 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hg",
+      "kind": "have",
+      "name": "hg",
+      "span": {
+        "end_line": 95,
+        "start_line": 86
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "An element `a` of a semiring is odd if there exists `k` such `a = 2*k + 1`.",
+            "name": "Odd",
+            "tags": []
+          },
+          {
+            "doc": "Computes the greatest common divisor of two integers as a natural number.",
+            "name": "Int.gcd",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Int.gcd_eq_natAbs",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Int.natAbs_natCast",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.Coprime.coprime_dvd_right",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℕ) < (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "positivity"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hPpos",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℕ) < (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hPpos",
+      "kind": "have",
+      "name": "hPpos",
+      "span": {
+        "end_line": 98,
+        "start_line": 98
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (p : ℕ),\n  Nat.Prime p →\n    p ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ →\n      p ≤ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hC",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (p : ℕ),\n  Nat.Prime p →\n    p ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ →\n      p ≤ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hC",
+      "kind": "have",
+      "name": "hC",
+      "span": {
+        "end_line": 101,
+        "start_line": 99
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Nat.Prime p` means that `p` is a prime number, that is, a natural number at least 2 whose only divisors are `p` and `1`.",
+            "name": "Nat.Prime",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.le_of_dvd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (f : ℕ → ℕ) (v : ℚ) (X : Set ℕ),\n  X.Infinite →\n    Function.Injective f →\n      (∀ x ∈ X, (0 : ℕ) < f x ∧ (↑(f x + (1 : ℕ)).divisors.card : ℚ) / (↑(f x).divisors.card : ℚ) = v) →\n        {n : ℕ | (0 : ℕ) < n ∧ (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) = v}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "push",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (f : ℕ → ℕ) (v : ℚ) (X : Set ℕ),\n  X.Infinite →\n    Function.Injective f →\n      (∀ x ∈ X, (0 : ℕ) < f x ∧ (↑(f x + (1 : ℕ)).divisors.card : ℚ) / (↑(f x).divisors.card : ℚ) = v) →\n        {n : ℕ | (0 : ℕ) < n ∧ (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) = v}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "push",
+      "kind": "have",
+      "name": "push",
+      "span": {
+        "end_line": 110,
+        "start_line": 104
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "A set is infinite if it is not finite.",
+            "name": "Set.Infinite",
+            "tags": []
+          },
+          {
+            "doc": "A function `f : α → β` is called injective if `f x = f y` implies `x = y`.",
+            "name": "Function.Injective",
+            "tags": []
+          },
+          {
+            "doc": "`divisors n` is the `Finset` of divisors of `n`.",
+            "name": "Nat.divisors",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of the reverse direction of `Set.infinite_image_iff`.",
+            "name": "Set.Infinite.image",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `Set.injOn_of_injective`.",
+            "name": "Function.Injective.injOn",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Infinite.mono",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 119,
+            "start_line": 119
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 120,
+            "start_line": 120
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 121,
+            "start_line": 121
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s4",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 122,
+            "start_line": 122
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s5",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 123,
+            "start_line": 123
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s6",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 124,
+            "start_line": 124
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s7",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 125,
+            "start_line": 125
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s8",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 126,
+            "start_line": 126
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) : ℤ).gcd\n    ((↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) :\n        ℤ) -\n      (↑(![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) :\n        ℤ)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s9",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 127,
+            "start_line": 127
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s10",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 131,
+            "start_line": 131
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s11",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 132,
+            "start_line": 132
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s12",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 133,
+            "start_line": 133
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s13",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 134,
+            "start_line": 134
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.Coprime.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s14",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 135,
+            "start_line": 135
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s15",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 136,
+            "start_line": 136
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s16",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 137,
+            "start_line": 137
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.Coprime.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s17",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 138,
+            "start_line": 138
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.Coprime.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hij",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ ≠ (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)).gcd\n    (![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩)) =\n  (1 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "s10.s18",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 139,
+            "start_line": 139
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Anything follows from two contradictory hypotheses.",
+                "name": "absurd",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (i : Fin (3 : ℕ)) (j : Fin (3 : ℕ)),\n  i < j ∧\n    {x : ℕ |\n        (0 : ℕ) < x ∧\n          (∃ (p₁ : ℕ) (p₂ : ℕ),\n              Nat.Prime p₁ ∧\n                Nat.Prime p₂ ∧\n                  p₁ ≠ p₂ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                      (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                        ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] i * x + (1 : ℕ) =\n                          ![r₁, r₂, r₃] i * (p₁ * p₂)) ∧\n            ∃ (p₁ : ℕ) (p₂ : ℕ),\n              Nat.Prime p₁ ∧\n                Nat.Prime p₂ ∧\n                  p₁ ≠ p₂ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                      (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                        ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] j * x + (1 : ℕ) =\n                          ![r₁, r₂, r₃] j * (p₁ * p₂)}.Infinite",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "i",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin (3 : ℕ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "j",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin (3 : ℕ)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "i < j",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] i * x + (1 : ℕ) =\n                      ![r₁, r₂, r₃] i * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)] j * x + (1 : ℕ) =\n                      ![r₁, r₂, r₃] j * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s10",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 140,
+        "start_line": 112
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (x : ℕ),\n  (0 : ℕ) < b →\n    (0 : ℕ) < r₁ →\n      (0 : ℕ) < r₂ →\n        (0 : ℕ) < r₃ →\n          (∀ (p : ℕ),\n              Nat.Prime p →\n                p ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ →\n                  p ≤ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃) →\n            (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧\n                        p₁ ≠ p₂ ∧\n                          (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                            (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                              (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n                  ∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧\n                        p₁ ≠ p₂ ∧\n                          (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                            (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                              ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n                (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n                    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n                  (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)) ∧\n              (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧\n                          p₁ ≠ p₂ ∧\n                            (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                              (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                                ((2 : ℕ) * b + (1 : ℕ",
+        "truncated": true
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hS'",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (x : ℕ),\n  (0 : ℕ) < b →\n    (0 : ℕ) < r₁ →\n      (0 : ℕ) < r₂ →\n        (0 : ℕ) < r₃ →\n          (∀ (p : ℕ),\n              Nat.Prime p →\n                p ∣ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ →\n                  p ≤ (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃) →\n            (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧\n                        p₁ ≠ p₂ ∧\n                          (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                            (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                              (2 : ℕ) * b * x + (1 : ℕ) = r₁ * (p₁ * p₂)) ∧\n                  ∃ (p₁ : ℕ) (p₂ : ℕ),\n                    Nat.Prime p₁ ∧\n                      Nat.Prime p₂ ∧\n                        p₁ ≠ p₂ ∧\n                          (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                            (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                              ((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = r₂ * (p₁ * p₂)) →\n                (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n                    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n                  (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)) ∧\n              (((∃ (p₁ : ℕ) (p₂ : ℕ),\n                      Nat.Prime p₁ ∧\n                        Nat.Prime p₂ ∧\n                          p₁ ≠ p₂ ∧\n                            (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                              (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                                ((2 : ℕ) * b + (1 : ℕ",
+              "truncated": true
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "hS'",
+      "kind": "have",
+      "name": "hS'",
+      "span": {
+        "end_line": 141,
+        "start_line": 141
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s12",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 145,
+        "start_line": 145
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Anything follows from two contradictory hypotheses.",
+            "name": "absurd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = ((2 : ℕ) * b + (1 : ℕ)) * y + (1 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ) = ((2 : ℕ) * b + (1 : ℕ)) * y + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "x = y",
+                  "truncated": false
+                }
+              },
+              "id": "s13.s1.h",
+              "kind": "have",
+              "name": "h",
+              "span": {
+                "end_line": 149,
+                "start_line": 149
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Nat.eq_of_mul_eq_mul_left",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "Function.Injective fun (x : ℕ) => (2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "s13.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 150,
+            "start_line": 148
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.eq_of_mul_eq_mul_left",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.succ_injective",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀\n  x ∈\n    {x : ℕ |\n      (0 : ℕ) < x ∧\n        (∃ (p₁ : ℕ) (p₂ : ℕ),\n            Nat.Prime p₁ ∧\n              Nat.Prime p₂ ∧\n                p₁ ≠ p₂ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                      ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                              ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                            x +\n                          (1 : ℕ) =\n                        ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)) ∧\n          ∃ (p₁ : ℕ) (p₂ : ℕ),\n            Nat.Prime p₁ ∧\n              Nat.Prime p₂ ∧\n                p₁ ≠ p₂ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                      ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                              ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                            x +\n                          (1 : ℕ) =\n                        ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)},\n  (0 : ℕ) < (2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) ∧\n    (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n        (↑((2 : ℕ) * b * (((2 : ℕ) * b + (1 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n      (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)",
+              "truncated": false
+            }
+          },
+          "id": "s13.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 152,
+            "start_line": 151
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s13",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 152,
+        "start_line": 146
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+            "name": "Or.inl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = ((2 : ℕ) * b + (2 : ℕ)) * y + (1 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = ((2 : ℕ) * b + (2 : ℕ)) * y + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "x = y",
+                  "truncated": false
+                }
+              },
+              "id": "s14.s1.h",
+              "kind": "have",
+              "name": "h",
+              "span": {
+                "end_line": 156,
+                "start_line": 156
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Nat.eq_of_mul_eq_mul_left",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "Function.Injective fun (x : ℕ) => b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "s14.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 157,
+            "start_line": 155
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.eq_of_mul_eq_mul_left",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.succ_injective",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀\n  x ∈\n    {x : ℕ |\n      (0 : ℕ) < x ∧\n        (∃ (p₁ : ℕ) (p₂ : ℕ),\n            Nat.Prime p₁ ∧\n              Nat.Prime p₂ ∧\n                p₁ ≠ p₂ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                      ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                              ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                            x +\n                          (1 : ℕ) =\n                        ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)) ∧\n          ∃ (p₁ : ℕ) (p₂ : ℕ),\n            Nat.Prime p₁ ∧\n              Nat.Prime p₂ ∧\n                p₁ ≠ p₂ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                      ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                              ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                            x +\n                          (1 : ℕ) =\n                        ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)},\n  (0 : ℕ) < b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) ∧\n    (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n        (↑(b * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n      (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)",
+              "truncated": false
+            }
+          },
+          "id": "s14.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 159,
+            "start_line": 158
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s14",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 159,
+        "start_line": 153
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+            "name": "Or.inr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s15",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 160,
+        "start_line": 160
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Anything follows from two contradictory hypotheses.",
+            "name": "absurd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s16",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 161,
+        "start_line": 161
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Anything follows from two contradictory hypotheses.",
+            "name": "absurd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = ((2 : ℕ) * b + (2 : ℕ)) * y + (1 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ) = ((2 : ℕ) * b + (2 : ℕ)) * y + (1 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "x = y",
+                  "truncated": false
+                }
+              },
+              "id": "s17.s1.h",
+              "kind": "have",
+              "name": "h",
+              "span": {
+                "end_line": 165,
+                "start_line": 165
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Nat.eq_of_mul_eq_mul_left",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "Function.Injective fun (x : ℕ) => ((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))",
+              "truncated": false
+            }
+          },
+          "id": "s17.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 166,
+            "start_line": 164
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.eq_of_mul_eq_mul_left",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.succ_injective",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀\n  x ∈\n    {x : ℕ |\n      (0 : ℕ) < x ∧\n        (∃ (p₁ : ℕ) (p₂ : ℕ),\n            Nat.Prime p₁ ∧\n              Nat.Prime p₂ ∧\n                p₁ ≠ p₂ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                      ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                              ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                            x +\n                          (1 : ℕ) =\n                        ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)) ∧\n          ∃ (p₁ : ℕ) (p₂ : ℕ),\n            Nat.Prime p₁ ∧\n              Nat.Prime p₂ ∧\n                p₁ ≠ p₂ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                    (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                      ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                              ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                            x +\n                          (1 : ℕ) =\n                        ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)},\n  (0 : ℕ) < ((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) ∧\n    (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ)) + (1 : ℕ)).divisors.card : ℚ) /\n        (↑(((2 : ℕ) * b + (1 : ℕ)) * (((2 : ℕ) * b + (2 : ℕ)) * x + (1 : ℕ))).divisors.card : ℚ) =\n      (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) / (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)",
+              "truncated": false
+            }
+          },
+          "id": "s17.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 168,
+            "start_line": 167
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s17",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 168,
+        "start_line": 162
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+            "name": "Or.inr",
+            "tags": []
+          },
+          {
+            "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+            "name": "Or.inl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 0, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s18",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 169,
+        "start_line": 169
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Anything follows from two contradictory hypotheses.",
+            "name": "absurd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 1, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s19",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 170,
+        "start_line": 170
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Anything follows from two contradictory hypotheses.",
+            "name": "absurd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hij",
+            "type": {
+              "printed": "reliable",
+              "text": "(fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩ < (fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hinf",
+            "type": {
+              "printed": "reliable",
+              "text": "{x : ℕ |\n    (0 : ℕ) < x ∧\n      (∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)) ∧\n        ∃ (p₁ : ℕ) (p₂ : ℕ),\n          Nat.Prime p₁ ∧\n            Nat.Prime p₂ ∧\n              p₁ ≠ p₂ ∧\n                (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₁ ∧\n                  (2 : ℕ) * b * ((2 : ℕ) * b + (1 : ℕ)) * ((2 : ℕ) * b + (2 : ℕ)) * r₁ * r₂ * r₃ < p₂ ∧\n                    ![(2 : ℕ) * b, (2 : ℕ) * b + (1 : ℕ), (2 : ℕ) * b + (2 : ℕ)]\n                            ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) *\n                          x +\n                        (1 : ℕ) =\n                      ![r₁, r₂, r₃] ((fun (i : Fin (3 : ℕ)) => i) ⟨nat_lit 2, ⋯⟩) * (p₁ * p₂)}.Infinite",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "{n : ℕ |\n      (0 : ℕ) < n ∧\n        (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n          (↑(((2 : ℕ) * b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑((2 : ℕ) * b * r₂).divisors.card : ℚ)}.Infinite ∨\n  {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑(((2 : ℕ) * b + (2 : ℕ)) * r₂).divisors.card : ℚ) /\n              (↑(((2 : ℕ) * b + (1 : ℕ)) * r₃).divisors.card : ℚ)}.Infinite ∨\n    {n : ℕ |\n        (0 : ℕ) < n ∧\n          (↑(n + (1 : ℕ)).divisors.card : ℚ) / (↑n.divisors.card : ℚ) =\n            (↑((b + (1 : ℕ)) * r₁).divisors.card : ℚ) / (↑(b * r₃).divisors.card : ℚ)}.Infinite",
+          "truncated": false
+        }
+      },
+      "id": "s20",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 171,
+        "start_line": 171
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Anything follows from two contradictory hypotheses.",
+            "name": "absurd",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-964"
+}

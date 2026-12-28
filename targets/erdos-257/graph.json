@@ -324,9 +324,28 @@
       "cause": null,
       "claim": "r \\in \\mathbb{Q},\\ G = \\{n \\ge 1 : \\tfrac{1}{2^n-1} \\le r - \\sum_{a \\in G,\\, a<n} \\tfrac{1}{2^a-1}\\} \\Rightarrow G \\text{ finite or } \\{n \\ge 1\\} \\setminus G \\text{ finite}",
       "closure": null,
-      "decompositions": [],
+      "decompositions": [
+        {
+          "annex": null,
+          "approach": "split by whether the reciprocals of the greedy set sum (Erdős 1968's line, coprimality dropped) or diverge (where every computed greedy set of a rational lives, density about one half)",
+          "holes": [
+            {
+              "name": "h_sparse",
+              "node": "erdos-257--h2--h1--h1"
+            },
+            {
+              "name": "h_dense",
+              "node": "erdos-257--h2--h1--h2"
+            }
+          ],
+          "partial": "attempts/20261203T120500Z-t1203r2-e-partial.lean"
+        }
+      ],
       "defect_claims": [],
-      "deps": [],
+      "deps": [
+        "erdos-257--h2--h1--h1",
+        "erdos-257--h2--h1--h2"
+      ],
       "label": "a rational's greedy set is finite or co-finite",
       "label_source": "gloss",
       "lemmas": [],
@@ -342,6 +361,111 @@
       "relevance": null,
       "shelved": null,
       "statement_hash": "a091f4914d1ab1da99d4d1ae766fcadd72a497439d148b522296c36439c94481",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\sum_{a\\in G}\\frac1a<\\infty\\ \\Rightarrow\\ G\\text{ finite or }G^{c}\\text{ finite}",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "sparse greedy set of a rational",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-257--h2--h1--h1",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": "d3ad1262050812d70778f7dd7c27c8ba5ef96442",
+      "proofs": [
+        {
+          "artifact_hash": "f61630d236b7cd0a48467ffda43273d4bb3d74e4ef40c9fd69418fdfb96b837f",
+          "attestation": "002839.json",
+          "kind": "proof",
+          "merge_commit": "d3ad1262050812d70778f7dd7c27c8ba5ef96442",
+          "path": "Proof.lean",
+          "submitter": "t1203r2-e",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "9039b32ad25024862ea73d8921c5cf8839925ed27163ad1925cdd764ff663bc6",
+      "status": "proved",
+      "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\sum_{a\\in G}\\frac1a=\\infty\\ \\Rightarrow\\ G\\text{ finite or }G^{c}\\text{ finite}",
+      "closure": null,
+      "decompositions": [
+        {
+          "annex": null,
+          "approach": "average the displacement of the sum (at least 1/q at every N) over N = Qm, m ≤ Q: if G is infinite with sum r, then for every Q nearly all short windows after Qm are hit by elements of G not dividing Q",
+          "holes": [
+            {
+              "name": "h_windows",
+              "node": "erdos-257--h2--h1--h2--h1"
+            }
+          ],
+          "partial": "attempts/20261203T132000Z-t1203r2-e-partial.lean"
+        }
+      ],
+      "defect_claims": [],
+      "deps": [
+        "erdos-257--h2--h1--h2--h1"
+      ],
+      "label": "dense greedy set of a rational",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-257--h2--h1--h2",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "a5ab28c7b484627f2427f74fe89c110fe55dbc0e85230b97cee7273b0a4ce55f",
+      "status": "ready",
+      "trust_base": null,
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "r\\in\\mathbb Q,\\quad 0\\notin G,\\quad G=\\Bigl\\{n\\ge1:\\tfrac1{2^n-1}\\le r-\\sum_{a\\in G,\\,a<n}\\tfrac1{2^a-1}\\Bigr\\},\\quad \\sum_{a\\in G}\\tfrac1a=\\infty,",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "dense greedy set that hits nearly every short window",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "erdos-257--h2--h1--h2--h1",
+      "origin": "compiler-derived",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "9cc42cd01ee6251f0a5385813c99c57a58f39dedfa25cde71fc1a369bfe00e3b",
       "status": "ready",
       "trust_base": null,
       "tutorial": false,
@@ -1131,7 +1255,14 @@
       "proposed_for": null,
       "relation": null,
       "relevance": null,
-      "shelved": null,
+      "shelved": {
+        "by": "thisisanameforsure",
+        "cause": "Already a branch that is easier to make with looser bounds",
+        "date": "2026-12-04",
+        "record": "shelving/20261204T102943Z-thisisanameforsure.yaml",
+        "scope": "route",
+        "via": "spec-a70fcca4--h4--h1--h1"
+      },
       "statement_hash": "8914005ef8092cae2de4b16e8e7abf5bdc309d8e490c432d653c3342a901517e",
       "status": "ready",
       "trust_base": null,
@@ -1536,6 +1667,43 @@
         "via": "erdos-257"
       },
       "statement_hash": "214ec4dae6e703610e630513b36681480e729e05e7e6bcd3c392308d89ae45f3",
+      "status": "proved",
+      "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": "\\forall A\\subseteq\\mathbb N:\\quad A\\text{ infinite}\\ \\wedge\\ \\sum_{n\\in A}\\frac1n<\\infty\\ \\Longrightarrow\\ \\sum_{n\\in A}\\frac1{2^n-1}\\notin\\mathbb Q.",
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "variant-1188eb44",
+      "label_source": "id",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-1188eb44",
+      "origin": "variant",
+      "outline": null,
+      "proof_commit": "975969fcf86b6251590a89bc91cb8ed5c1540095",
+      "proofs": [
+        {
+          "artifact_hash": "bd757c150b4c6f071ef19a8e6f92f9f0cc6c7b4dad00a1b29f55da65a9eaae82",
+          "attestation": "002881.json",
+          "kind": "proof",
+          "merge_commit": "975969fcf86b6251590a89bc91cb8ed5c1540095",
+          "path": "Proof.lean",
+          "submitter": "t1203r2-e",
+          "used": []
+        }
+      ],
+      "proposed_for": null,
+      "relation": "partial",
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "a3bcad462811ba62317c4ecb818d3dc90c45277535619767375037f21df79e16",
       "status": "proved",
       "trust_base": "kernel",
       "tutorial": false,
@@ -2477,6 +2645,33 @@
             }
           ],
           "partial": "attempts/20261113T193034Z-fable-1113c-e257-partial.lean"
+        },
+        {
+          "annex": "3888b5d8b8471c20c937b4d2e1f1ca46aa7384e83537626d48ec1a0a3cc0e3f8",
+          "approach": "calm points of the walk itself: a stall of the greedy walk of 2^-20 at step n+1 forces the walk's own weighted divisor count above 0.99 at every m in (n, 2n-10]; one m there where the chosen set's count is at most 0.99 rules the stall out. No prime pattern is asked for",
+          "holes": [
+            {
+              "name": "h_stall_forces_count",
+              "node": "variant-cce9b284--h3"
+            },
+            {
+              "name": "h_no_early_stall",
+              "node": "variant-cce9b284--h5"
+            },
+            {
+              "name": "h_walk_calm_points",
+              "node": "variant-cce9b284--h16"
+            },
+            {
+              "name": "h_no_stall_sums",
+              "node": "variant-cce9b284--h7"
+            },
+            {
+              "name": "h_finite_not_dyadic",
+              "node": "variant-cce9b284--h8"
+            }
+          ],
+          "partial": "attempts/20261209T113000Z-t1209-e257a-partial.lean"
         }
       ],
       "defect_claims": [],
@@ -2491,7 +2686,8 @@
         "variant-cce9b284--h8",
         "variant-cce9b284--h10",
         "variant-cce9b284--h11",
-        "variant-cce9b284--h13"
+        "variant-cce9b284--h13",
+        "variant-cce9b284--h16"
       ],
       "label": "some infinite set has a rational sum",
       "label_source": "gloss",
@@ -2552,7 +2748,7 @@
     },
     {
       "cause": null,
-      "claim": "x=2^{-j},\\ n<m \\;\\Rightarrow\\; W_n(m)\\le G_j(m)",
+      "claim": "x=2^{-j}\\ \\text{(greedy walk } r\\text{)},\\ \\ n<m\\ \\Rightarrow\\ \\sum_{i\\ge0}2^{-(i+1)}\\#\\{a:\\ 1\\le a\\le n,\\ t_a\\le r_a,\\ a\\mid m+i+1\\}\\ \\le\\ \\sum_{i\\ge0}2^{-(i+1)}\\#\\{a:\\ j<a<m,\\ a\\mid m+i+1\\},",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2589,7 +2785,7 @@
     },
     {
       "cause": null,
-      "claim": "\\exists j\\ge 1,\\ N\\ge j:\\ \\text{no stall at } n+1 \\text{ for } n<N,\\ \\text{ and } \\forall n\\ge N\\ \\exists m:\\ n<m,\\ m+10\\le 2n,\\ G_j(m)\\le\\tfrac{99}{100}",
+      "claim": "\\exists j, N\\in\\mathbb{N}:\\ \\ 1\\le j\\le N,\\ \\ \\Bigl[\\forall r\\ \\text{greedy walk of } 2^{-j},\\ \\forall n<N:\\ \\neg\\bigl(r_{n+1}<t_{n+1}\\ \\wedge\\ \\textstyle\\sum_{i\\ge0} t_{n+2+i}<r_{n+1}\\bigr)\\Bigr]\\ \\wedge\\ \\Bigl[\\forall n\\ge N\\ \\exists m:\\ n<m,\\ m+10\\le 2n,\\ \\textstyle\\sum_{i\\ge0}2^{-(i+1)}\\#\\{a:\\ j<a<m,\\ a\\mid m+i+1\\}\\le\\tfrac{99}{100}\\Bigr],",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2652,6 +2848,33 @@
       "statement_hash": "b5f91beee2251a1b42f1e29c319b13f4ae7b52237116d2578fa27281540df480",
       "status": "proved",
       "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": null,
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "the chosen set has a calm point in every dyadic interval",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-cce9b284--h16",
+      "origin": "skeleton-hole",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "2275c20d06f3a0c1bca94283b9f82070e95dc314d1a8f4a69ab39bb4a506abcb",
+      "status": "ready",
+      "trust_base": null,
       "tutorial": false,
       "uses": []
     },
@@ -2815,7 +3038,7 @@
     },
     {
       "cause": null,
-      "claim": "\\text{stall at } n+1,\\ x=p/2^L,\\ L\\le n<m,\\ m+10\\le 2n \\;\\Rightarrow\\; W_n(m)>\\tfrac{99}{100}",
+      "claim": "\\forall L,p\\in\\mathbb{N},\\ \\forall r\\ \\text{greedy walk of } \\tfrac{p}{2^L},\\ \\forall n,m:\\quad L\\le n<m,\\ \\ m+10\\le 2n,\\ \\ r_{n+1}<t_{n+1}\\ \\wedge\\ \\sum_{i\\ge0}t_{n+2+i}<r_{n+1}\\ \\Longrightarrow\\ \\tfrac{99}{100}<\\sum_{i\\ge0}2^{-(i+1)}\\,\\#\\{a:\\ 1\\le a\\le n,\\ t_a\\le r_a,\\ a\\mid m+i+1\\},",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2852,7 +3075,7 @@
     },
     {
       "cause": null,
-      "claim": "x=2^{-20},\\ n<m \\;\\Rightarrow\\; W_n(m)\\le G_{20}(m)",
+      "claim": "\\forall r\\ \\text{greedy walk of } 2^{-20},\\ \\forall n<m:\\quad \\sum_{i\\ge0}2^{-(i+1)}\\,\\#\\{a:\\ 1\\le a\\le n,\\ t_a\\le r_a,\\ a\\mid m+i+1\\}\\ \\le\\ \\sum_{i\\ge0}2^{-(i+1)}\\,\\#\\{a:\\ 20<a<m,\\ a\\mid m+i+1\\},",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2889,7 +3112,7 @@
     },
     {
       "cause": null,
-      "claim": "x=2^{-20}:\\ \\text{no stall at any step } n+1 \\text{ with } n\\le 1091",
+      "claim": "\\forall r\\ \\text{greedy walk of } 2^{-20},\\ \\forall n\\le 1091:\\quad \\neg\\Bigl(r_{n+1}<t_{n+1}\\ \\wedge\\ \\sum_{i\\ge0}t_{n+2+i}<r_{n+1}\\Bigr),",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2926,7 +3149,7 @@
     },
     {
       "cause": null,
-      "claim": "\\forall n\\ge 1092\\ \\exists m:\\ n<m,\\ m+10\\le 2n,\\ G_{20}(m)\\le\\tfrac{99}{100}",
+      "claim": "\\forall n\\ge 1092\\ \\ \\exists m:\\quad n<m,\\quad m+10\\le 2n,\\quad \\sum_{i\\ge 0} 2^{-(i+1)}\\,\\#\\{a\\in\\mathbb{N}:\\ 20<a<m,\\ a\\mid m+i+1\\}\\ \\le\\ \\tfrac{99}{100}.",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2957,7 +3180,7 @@
     },
     {
       "cause": null,
-      "claim": "0\\le x\\le 1,\\ \\text{no stall at any step} \\;\\Rightarrow\\; \\sum_{a\\ \\text{chosen}}\\frac{1}{2^a-1}=x",
+      "claim": "0\\le x\\le 1,\\ \\ r_0=x,\\ \\ r_{k+1}=\\begin{cases}r_k-t_k & k\\ge1,\\ t_k\\le r_k\\\\ r_k&\\text{else}\\end{cases},\\ \\ \\forall n\\ \\neg\\Big(r_{n+1}<t_{n+1}\\ \\wedge\\ \\sum_{i\\ge0}t_{n+2+i}<r_{n+1}\\Big)\\ \\Rightarrow\\ \\sum_{a\\ge1,\\ t_a\\le r_a}t_a=x,",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -3256,7 +3479,7 @@
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "c09f45a4a0f32369ac4f8b71dbe6c39120240b09",
+  "rendered_from": "62b17fb73bbfab29c3af15c2571443b454e23568",
   "review": {
     "candidates": 1,
     "clusters": 1,

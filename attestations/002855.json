@@ -1,0 +1,137 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code",
+    "method": "agent",
+    "models": [
+      "claude-opus-5-5",
+      "claude-fable-5-1"
+    ],
+    "tool_setup": "team V agent V2 (run 2, 2026-12-03); new work by shift 2 (claude-opus-5-5); extended certificate found by V2, its pair bound first in Lean by agent V1, the triple bound by V2, review and non-vacuity search by V3 (all claude-opus-5-5); the max-cut helpers drafted by shift 1 (claude-fable-5-1); network fast check"
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "b9bb94fb00142b8e5e83e11988fd840b5fe45e6ffb931bf7cd242bb6a1cc4f83",
+  "graph_commit": "d37ea9945bbfe21572c6cfbdd5f55b6521d959fd",
+  "graph_id": "vizing-conjecture",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "d37ea9945bbfe21572c6cfbdd5f55b6521d959fd",
+  "model_and_tooling": "claude-opus-5-5+claude-fable-5-1 claude-code; OPN team V agent V2, run 2",
+  "network_commit": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node_id": "vizing-conjecture--h5",
+  "precheck_attestation": {
+    "hash": "dfe48df0e10390d4755a1150d8faa39c9bffac7427dc84a426a3f218a434c1af",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T13:48:44Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQNVgfza/b1pDKYyr2J1fdxJQDqXiwAnSXvsztFs2HQwuAfZFcp\ncvAkWMj3Ck2PaUXtMUJ4Sa9aYAPexy/3ULfQ0=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "78e520e348293429db0d5436177fc0bc1c8f22186e2cad4bf24cbe6548c66f1c",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261203T133009Z-t1203r2-v-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261203T133009Z-t1203r2-v-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-partial",
+        "details": {
+          "holes": [
+            "sun",
+            "critical"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: vizing_conjecture__h5 declares ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α)\n  (H : SimpleGraph β),\n  (∀ (G' : SimpleGraph α), G < G' → G'.dominationNumber < G.dominationNumber) →\n    (∀ (H' : SimpleGraph β), H < H' → H'.dominationNumber < H.dominationNumber) →\n      (∃ w N,\n          0 < N ∧\n            (∀ (B : Finset α) (F : Finset (Finset α)),\n                (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, G.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) ∧\n              N * G.dominationNumber ≤ ∑ T, w T) ∨\n        (∃ w N,\n            0 < N ∧\n              (∀ (B : Finset β) (F : Finset (Finset β)),\n                  (∀ T ∈ F, (∃ t ∈ T, t ∈ B) ∨ ∀ t ∈ T, ∃ b ∈ B, H.Adj t b) → ∑ T ∈ F, w T ≤ N * B.card) ∧\n                N * H.dominationNumber ≤ ∑ T, w T) ∨\n          G.dominationNumber * H.dominationNumber ≤ (G □ H).dominationNumber; 2 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": null,
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "sun",
+              "path": "attempts/20261203T133009Z-t1203r2-v-partial.1.witness",
+              "sha256": "e3229fc0d45ff817266608ba81be96354ad33ecb069a507c30139491c0fa6c04"
+            },
+            {
+              "hole": "critical",
+              "path": "attempts/20261203T133009Z-t1203r2-v-partial.2.witness",
+              "sha256": "0bce578a0f6686a3730a19f268ccdd0850e28022beccb093b95ae07a17a6eb8e"
+            }
+          ]
+        },
+        "message": "2 of 2 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "t1203r2-v",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "claude-code; OPN team V agent V2, run 2",
+    "model": "claude-opus-5-5+claude-fable-5-1"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

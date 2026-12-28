@@ -1,0 +1,203 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "Claude Code",
+    "method": "agent",
+    "models": [
+      "claude-opus-5-5",
+      "claude-fable-5-1",
+      "claude-fable-5-2"
+    ],
+    "tool_setup": "agent K1 of run 2 (2026-12-03), assembled and proved the density theorem (choice of parameters); certificate lemmas by t1203-a (A), product norm, landing lemma, tuning and the assembly design by t1203-b (B), divisor count and cosine sums by K3; network fast check"
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "fc544b47defa1d3fb914e88b19aeb082fba318adfbc3e6aad666b963ed15d888",
+  "graph_commit": "9a0c8b0f096c15585f86f7f3149535c6ac223d15",
+  "graph_id": "erdos-1094",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "9a0c8b0f096c15585f86f7f3149535c6ac223d15",
+  "model_and_tooling": "claude-opus-5-5 with claude-fable-5-1 / claude-fable-5-2 (agents A, B, K1 shift 1) claude-code; agent K1, run 2",
+  "network_commit": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node_id": "erdos-1094--h2--h2--h5--h2--h2--h1--h2",
+  "precheck_attestation": {
+    "hash": "65a67bd6ae3d384e360fead6140eec95816579a55c9d9d25b1280e2547361fd6",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T14:18:10Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQECe+t9/Am4RGIoEjU6BykaTyrq2zrBcRO8v7Gg5djP3138xuz\nbI6q6P36WvNSpZxpglXGPOIcwkMwAxxJd/ZQQ=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "4bb44bd66bc1e47368ebc256da2dfd8302fe92b05f98e20e0be2d3e5445fb965",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261203T134056Z-t1203r2-k-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261203T134056Z-t1203r2-k-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "hole-proofs",
+        "details": {
+          "holes": [
+            "h_top",
+            "h_cos",
+            "h_div"
+          ],
+          "kind": "partial",
+          "proofs": [
+            {
+              "hole": "h_cos",
+              "node": "erdos-1094--h2--h2--h5--h2--h2--h1--h2--h2",
+              "path": "attempts/20261203T134056Z-t1203r2-k-partial.2.proof",
+              "proof_sha256": "9d3e2cb014e0062a20169c0e851f6445e59967069af475926bc0dd7a0d6519d9",
+              "sha256": "839b2f996537b9a856a1791fa43521b29f123a6345f419711e7129331bff08e8"
+            },
+            {
+              "hole": "h_div",
+              "node": "erdos-1094--h2--h2--h5--h2--h2--h1--h2--h3",
+              "path": "attempts/20261203T134056Z-t1203r2-k-partial.3.proof",
+              "proof_sha256": "4ae9f02776ae4a6abe0ca7e9e32ae4041c669f63b2e1c901444657a13333a734",
+              "sha256": "4245e9f4b86daa31c27709bd0ad01994bae80b6f0aa102af2c23d7163b40ed43"
+            }
+          ]
+        },
+        "message": "partial: erdos_1094__h2__h2__h5__h2__h2__h1__h2 declares ∀ (c : ℝ),\n  0 < c →\n    ∃ K,\n      ∀ (n k : ℕ),\n        0 < k →\n          k * k * k ≤ n →\n            Real.exp (c * Real.log ↑k ^ 2) < ↑n →\n              (n.choose k).minFac > n / k →\n                (∀ (p : ℕ), Nat.Prime p → k < p → p ≤ n / k → ∀ (m : ℕ), n - k < m → m ≤ n → ¬p ∣ m) →\n                  ∏ m ∈ Finset.Ioc (n - k) n, ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ m.factorization p =\n                      k.factorial →\n                    (∀ (m : ℕ),\n                        n - k < m →\n                          m ≤ n →\n                            ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ m.factorization p = m ∨\n                              ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ m.factorization p < k) →\n                      n / k ∣ (k - 1).choose (n % k) →\n                        n < k * 2 ^ (k - 1) + k →\n                          (∀ (x : ℕ),\n                              n - k < x →\n                                x ≤ n →\n                                  x ≠ k * (n / k) → ∏ p ∈ Finset.Icc 1 k with Nat.Prime p, p ^ x.factorization p < k) →\n                            k ≤ K; 3 hole(s); 2 hole(s) carry a proof, each built and replayed as the node its hole becomes (F32-R3)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "n % k",
+              "message": "modulo by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "div-zero",
+              "location": "n / k",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "nat-sub",
+              "location": "k - 1",
+              "message": "subtraction on ℕ truncates at 0: a - b is 0 whenever b ≥ a"
+            },
+            {
+              "checker": "nat-sub",
+              "location": "n - k",
+              "message": "subtraction on ℕ truncates at 0: a - b is 0 whenever b ≥ a"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "Finset.Icc 1 k",
+              "message": "Finset.Icc with a literal-adjusted bound: check whether the endpoint is included"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "5 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at n % k: modulo by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "h_top",
+              "path": "attempts/20261203T134056Z-t1203r2-k-partial.1.witness",
+              "sha256": "fd2559e51d5b788685f3304b498d35f000ae2fa3b76138849a1e029c21fe5314"
+            },
+            {
+              "hole": "h_cos",
+              "path": "attempts/20261203T134056Z-t1203r2-k-partial.2.witness",
+              "sha256": "04ad95c9c41020debe8f6a090d2c4cb4d1f3ba8a18caa726289e43cc0a2d3454"
+            },
+            {
+              "hole": "h_div",
+              "path": "attempts/20261203T134056Z-t1203r2-k-partial.3.witness",
+              "sha256": "9708748717a49158339fe0225c0cf304de17d303ffe197cc262cf855e4f307ca"
+            }
+          ]
+        },
+        "message": "3 of 3 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "t1203r2-k",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "claude-code; agent K1, run 2",
+    "model": "claude-opus-5-5 with claude-fable-5-1 / claude-fable-5-2 (agents A, B, K1 shift 1)"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

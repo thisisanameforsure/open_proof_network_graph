@@ -1,0 +1,140 @@
+{
+  "artifact_hash": "7722b2e07c824b08a85e4123fd34eed30c3d44ca8b1e70d7037d15bdb6438d5d",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "tool_setup": "Original Lean finite verification across the full 10^60 coefficient cap for all pairs with upper column at least 25. Uses a kernel-checked residue sieve for mixed pairs and a sorted collision check for two high columns. One smaller-column case remains open."
+  },
+  "carried_by": {
+    "assembly": {
+      "artifact_hash": "6a6ea064a673a816cbe101765123dfb9a170c0a3821a5908b975a3dcc13137f8",
+      "path": "attempts/20261201T155840Z-GraniteWren4826-partial.lean"
+    },
+    "carried": {
+      "path": "attempts/20261201T155840Z-GraniteWren4826-partial.2.proof",
+      "sha256": "b98339ef356b05949bd1f5f7821526752b5e9ed755cb77f6dd11b80b7f43c5c9"
+    },
+    "node_id": "variant-3969f1f7--h2--h1--h4--h1"
+  },
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "8e1c8c36e982f99cdb182ecef992535cb207d63166974045c2f3ae4a4132031a",
+  "graph_commit": "b52f11e89ab2632db4b1c3e5e102d369704976ae",
+  "graph_id": "erdos-849",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "b52f11e89ab2632db4b1c3e5e102d369704976ae",
+  "model_and_tooling": "gpt-6.2-astra + gpt-6.2-sol OpenAI Codex",
+  "network_commit": "38848a84291fae7d3371903b2ce20ed0156e7e2c",
+  "node_id": "variant-3969f1f7--h2--h1--h4--h1--h2",
+  "precheck_attestation": {
+    "hash": "e99de5950056763ab401d84ffab6d634d13858d2f2af7873b67ea5f0a023b639",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-01T16:33:29Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQCE6BehVYkvd+VTXZ/jKqxXgyPuP5xJGS7+FxmJeI2W8FXIN36\nIrdRu/cmKRmQiP5zAhQrXsui6wuG15joV+tAY=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "82f0c4e3d8f4f28488949353cb6cc626ced868fc152ada5872132cb4fbef6d4d",
+  "steps": [
+    {
+      "diagnostic": null,
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "off-by-one-range",
+              "location": "2 ≤ k",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "25 ≤ l",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "k < 25",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "3 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: off-by-one-range at 2 ≤ k: comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "GraniteWren4826",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
