@@ -1,0 +1,4 @@
+import Mathlib
+
+
+theorem witness : (∃ d : ℕ, 0 < d) := ⟨1, by decide⟩

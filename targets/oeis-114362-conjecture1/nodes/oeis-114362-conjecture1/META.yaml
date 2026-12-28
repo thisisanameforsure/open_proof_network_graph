@@ -1,0 +1,20 @@
+schema: meta/v2
+id: oeis-114362-conjecture1
+status: ready
+deps: []
+statement-hash: 96ec4420f0530a3ea8e55ff9b3cd7c681024aefdd982f24f6a8d8105c47c0d7e
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: div-zero
+  location: riemannZeta (2 * ↑n) / riemannZeta ↑n ^ 2
+  justification: 'The divisor ζ(n)^2 is non-zero: hn_gt_one gives n > 1, where ζ(n)
+    = Σ k^{-n} > 1 is a positive real, so the quotient is the source''s ζ(2n)/ζ(n)^2.'
+- checker: off-by-one-range
+  location: 1 < n
+  justification: '''1 < n'' is exclusive as the source states: ''if an integer n >
+    1 is odd, then ζ(2n)/ζ(n)^2 is irrational'' (n = 1 is the pole of ζ).'

@@ -1,0 +1,717 @@
+{
+  "artifact": {
+    "hash": "54af1ed7da78221e654547694e4c31d4cc91fd86324cd254fafd2ff44790971f",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "erdos-61--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x = r",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x = r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "ne.h",
+          "kind": "have",
+          "name": "h",
+          "span": {
+            "end_line": 137,
+            "start_line": 137
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Congruence in the function argument: if `a₁ = a₂` then `f a₁ = f a₂` for any (nondependent) function `f`.",
+                "name": "congrArg",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (x : U) (hx : x ∉ M), out x hx ≠ root",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "ne",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (x : U) (hx : x ∉ M), out x hx ≠ root",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (f : U ↪ V), ∀ (x y : U), H.Adj x y ↔ G.Adj ((f : U → V) x) ((f : U → V) y)",
+          "truncated": false
+        }
+      },
+      "id": "ne",
+      "kind": "have",
+      "name": "ne",
+      "span": {
+        "end_line": 138,
+        "start_line": 135
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (e : A ↪ V) (w : Fin q ↪ V),\n  (∀ (x y : A), K.Adj x y ↔ G.Adj ((e : A → V) x) ((e : A → V) y)) ∧\n    ∀ (i : Fin q) (x : A),\n      x ≠ root → (e : A → V) x ≠ (w : Fin q → V) i ∧ (K.Adj x root ↔ G.Adj ((e : A → V) x) ((w : Fin q → V) i))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "e",
+            "type": {
+              "printed": "reliable",
+              "text": "A ↪ V",
+              "truncated": false
+            }
+          },
+          {
+            "name": "w",
+            "type": {
+              "printed": "reliable",
+              "text": "Fin q ↪ V",
+              "truncated": false
+            }
+          },
+          {
+            "name": "he",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (x y : A), K.Adj x y ↔ G.Adj ((e : A → V) x) ((e : A → V) y)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hw",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (i : Fin q) (x : A),\n  x ≠ root → (e : A → V) x ≠ (w : Fin q → V) i ∧ (K.Adj x root ↔ G.Adj ((e : A → V) x) ((w : Fin q → V) i))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (f : U ↪ V), ∀ (x y : U), H.Adj x y ↔ G.Adj ((f : U → V) x) ((f : U → V) y)",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 141,
+        "start_line": 141
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (f : (↑M : Type) ↪ Fin q),\n  ∀ (x y : (↑M : Type)),\n    H.Adj (↑x : U) (↑y : U) ↔\n      G.Adj ((w : Fin q → V) ((f : (↑M : Type) → Fin q) x)) ((w : Fin q → V) ((f : (↑M : Type) → Fin q) y))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "f",
+            "type": {
+              "printed": "reliable",
+              "text": "(↑M : Type) ↪ Fin q",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hf",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (x y : (↑M : Type)),\n  H.Adj (↑x : U) (↑y : U) ↔\n    G.Adj ((w : Fin q → V) ((f : (↑M : Type) → Fin q) x)) ((w : Fin q → V) ((f : (↑M : Type) → Fin q) y))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (f : U ↪ V), ∀ (x y : U), H.Adj x y ↔ G.Adj ((f : U → V) x) ((f : U → V) y)",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 142,
+        "start_line": 142
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(e : A → V) (out x hx) ≠ (w : Fin q → V) ((f : (↑M : Type) → Fin q) ⟨y, hy⟩) ∧\n  (K.Adj (out x hx) root ↔ G.Adj ((e : A → V) (out x hx)) ((w : Fin q → V) ((f : (↑M : Type) → Fin q) ⟨y, hy⟩)))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(e : A → V) (out x hx) ≠ (w : Fin q → V) ((f : (↑M : Type) → Fin q) ⟨y, hy⟩) ∧\n  (K.Adj (out x hx) root ↔ G.Adj ((e : A → V) (out x hx)) ((w : Fin q → V) ((f : (↑M : Type) → Fin q) ⟨y, hy⟩)))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "c x ≠ c y ∧ (H.Adj x y ↔ G.Adj (c x) (c y))",
+              "truncated": false
+            }
+          },
+          "id": "cross.h",
+          "kind": "have",
+          "name": "h",
+          "span": {
+            "end_line": 147,
+            "start_line": 147
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Subtype.mk",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (x y : U), x ∉ M → y ∈ M → c x ≠ c y ∧ (H.Adj x y ↔ G.Adj (c x) (c y))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "cross",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (x y : U), x ∉ M → y ∈ M → c x ≠ c y ∧ (H.Adj x y ↔ G.Adj (c x) (c y))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (f : U ↪ V), ∀ (x y : U), H.Adj x y ↔ G.Adj ((f : U → V) x) ((f : U → V) y)",
+          "truncated": false
+        }
+      },
+      "id": "cross",
+      "kind": "have",
+      "name": "cross",
+      "span": {
+        "end_line": 150,
+        "start_line": 145
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The adjacency relation of a simple graph.",
+            "name": "SimpleGraph.Adj",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "dif_neg",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "dif_pos",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Iff.trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hy",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "y ∈ M",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "x = y",
+                  "truncated": false
+                }
+              },
+              "id": "inj.s1.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 158,
+                "start_line": 156
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "dif_pos",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Congruence in the function argument: if `a₁ = a₂` then `f a₁ = f a₂` for any (nondependent) function `f`.",
+                    "name": "congrArg",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The value in the underlying type that satisfies the predicate.",
+                    "name": "Subtype.val",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Function.Embedding.injective",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hx",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ∈ M",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "x = y",
+              "truncated": false
+            }
+          },
+          "id": "inj.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 159,
+            "start_line": 155
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`False.elim : False → C` says that from `False`, any desired proposition `C` holds.",
+                "name": "False.elim",
+                "tags": []
+              },
+              {
+                "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+                "name": "Eq.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hy",
+                "type": {
+                  "printed": "reliable",
+                  "text": "y ∈ M",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "x = y",
+              "truncated": false
+            }
+          },
+          "id": "inj.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 161,
+            "start_line": 161
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`False.elim : False → C` says that from `False`, any desired proposition `C` holds.",
+                "name": "False.elim",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Function.Injective c",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "inj",
+            "type": {
+              "printed": "reliable",
+              "text": "Function.Injective c",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (f : U ↪ V), ∀ (x y : U), H.Adj x y ↔ G.Adj ((f : U → V) x) ((f : U → V) y)",
+          "truncated": false
+        }
+      },
+      "id": "inj",
+      "kind": "have",
+      "name": "inj",
+      "span": {
+        "end_line": 164,
+        "start_line": 152
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A function `f : α → β` is called injective if `f x = f y` implies `x = y`.",
+            "name": "Function.Injective",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "dif_neg",
+            "tags": []
+          },
+          {
+            "doc": "Congruence in the function argument: if `a₁ = a₂` then `f a₁ = f a₂` for any (nondependent) function `f`.",
+            "name": "congrArg",
+            "tags": []
+          },
+          {
+            "doc": "The value in the underlying type that satisfies the predicate.",
+            "name": "Subtype.val",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Function.Embedding.injective",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hy",
+                "type": {
+                  "printed": "reliable",
+                  "text": "y ∈ M",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "H.Adj x y ↔ G.Adj (c x) (c y)",
+              "truncated": false
+            }
+          },
+          "id": "s6.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 172,
+            "start_line": 170
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "dif_pos",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Subtype.mk",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hx",
+            "type": {
+              "printed": "reliable",
+              "text": "x ∈ M",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "H.Adj x y ↔ G.Adj (c x) (c y)",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 174,
+        "start_line": 169
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "If `a → b` and `b → a` then `a` and `b` are equivalent.",
+            "name": "Iff.intro",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "SimpleGraph.Adj.symm",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hy",
+            "type": {
+              "printed": "reliable",
+              "text": "y ∈ M",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "H.Adj x y ↔ G.Adj (c x) (c y)",
+          "truncated": false
+        }
+      },
+      "id": "s7",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 176,
+        "start_line": 176
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-61"
+}

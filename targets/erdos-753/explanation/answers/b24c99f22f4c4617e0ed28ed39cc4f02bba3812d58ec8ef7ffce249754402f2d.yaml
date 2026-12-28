@@ -1,0 +1,64 @@
+schema: explanation-answer/v1
+target: erdos-753
+supersedes: null
+author: opn-studio
+drafted_with: script by claude-fable-5-2, scene by claude-opus-5-5 through opn-studio
+date: '2026-12-04'
+licence: CC-BY-4.0
+read_at: 11602bd266cfc613a26eb22805da87f823c15728
+at:
+  explanation: 9ae92eb567452db3f18103bac8159fc4f9f90d65c943a6081582e9e1490e5799
+  part: p4
+  row: p4r5
+question: Lean counts maps instead of using probability. Is that really the same proof?
+asked_by: drafter
+text: 'Yes. A dealing is a map from the colours to the $r$ classes. There are finitely many, $r^N$ for
+  $N$ colours, and the random dealing picks each with the same chance, so the probability of an event
+  is the number of dealings in it divided by $r^N$. Saying a probability is below $1$ says that some dealing
+  is outside the event. For one vertex, the bad dealings send all $k$ colours of its list away from its
+  class: there are $(r-1)^k\,r^{N-k}$ of them. Adding over the $rm$ vertices, the bad dealings number
+  at most $rm\,(r-1)^k\,r^{N-k}$, and this is less than $r^N$ exactly when $rm\,(r-1)^k < r^k$, the inequality
+  on the screen. The paper states it as a probability and Lean as a comparison of two finite counts. They
+  are the same numbers.'
+statements:
+- id: erdos-753--h1--h1--h3
+  hash: e2f1ff04276bcfff334a12883d2b4a567f5a4984da34f7a91377034f4294f6f4
+voice:
+  provider: polly-neural
+  voice_id: Matthew
+  rate: 86
+row_pause: 1.0
+media:
+  video: 0238915c9266a51ffd1dfc49bd1170e9a753a855e8cb506036822a466e9d2b15
+  manifest: b0b787439f0f857bf199d4fd4cb07661b5c025c73c04ec9a7f129c5e1850e6c7
+  captions: a6bfb029dd70f0a8f0b2b12898875e78524ac0f48492d51c1efc4ee3bb69745a
+  seconds: 38.033
+rows:
+- id: r1
+  narration: A dealing is a map from colours to classes. There are finitely many, and a random dealing
+    picks each one with the same chance.
+  screen: 'A row of small boxes, one per dealing; a few are opened to show a tiny colours-to-classes table.
+    A label counts them: $r^N$ dealings.'
+  context: false
+  speaks_formula: false
+- id: r2
+  narration: 'So a chance is a fraction: the dealings where the event happens, over all of them. A chance
+    below one means some dealing escapes.'
+  screen: 'Some boxes shaded. A fraction forms: shaded boxes over all boxes, with ''Pr = shaded / all''.
+    Then ''Pr < 1'' turns into ''shaded < all'', and one unshaded box is circled.'
+  context: false
+  speaks_formula: false
+- id: r3
+  narration: For one vertex, a bad dealing sends every colour of its list elsewhere. Count those, add
+    over all the vertices, and compare with the total.
+  screen: 'One vertex with k cards, each card pointing at any class but its own. The count builds up:
+    $(r-1)^k\,r^{N-k}$ for one vertex, then times $rm$ vertices, then ''$<\; r^N$''.'
+  context: false
+  speaks_formula: false
+- id: r4
+  narration: Cancel the common factor and the inequality on screen is left. The paper reads it as a probability.
+    Lean reads the same numbers as sizes of sets.
+  screen: 'The factor $r^{N-k}$ is struck from both sides, leaving $rm\,(r-1)^k < r^k$. Two labels point
+    at it: ''paper: probability below 1'' and ''Lean: fewer bad maps than maps''.'
+  context: false
+  speaks_formula: false

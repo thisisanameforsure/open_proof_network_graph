@@ -1,0 +1,1045 @@
+{
+  "artifact": {
+    "hash": "e966edbebb777e12564230990006667c614b9375cf39f0845d9255e27e78bbe1",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "manickam-miklos-singhi-conjecture--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Fintype.card ↥U = n - k",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "simp"
+        ]
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcard",
+            "type": {
+              "printed": "reliable",
+              "text": "Fintype.card ↥U = n - k",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ #({T ∈ G | Disjoint S T})",
+          "truncated": false
+        }
+      },
+      "id": "hcard",
+      "kind": "have",
+      "name": "hcard",
+      "span": {
+        "end_line": 32,
+        "start_line": 31
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+            "name": "Fintype.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (j : Fin (n - k)), (g : Fin (n - k) → Fin n) j ∈ U",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hg",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (j : Fin (n - k)), (g : Fin (n - k) → Fin n) j ∈ U",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ #({T ∈ G | Disjoint S T})",
+          "truncated": false
+        }
+      },
+      "id": "hg",
+      "kind": "have",
+      "name": "hg",
+      "span": {
+        "end_line": 36,
+        "start_line": 36
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "The proof that `val` satisfies the predicate `p`.",
+            "name": "Subtype.property",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ a_1 ∈ univ, (g : Fin (n - k) → Fin n) a_1 = a",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "j",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Fin (n - k)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "left✝",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "j ∈ univ",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "ha",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(g : Fin (n - k) → Fin n) j ∈ map g univ",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(g : Fin (n - k) → Fin n) j ∈ U",
+                  "truncated": false
+                }
+              },
+              "id": "hu.s1.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 41,
+                "start_line": 41
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Finset.mem_map",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if.",
+                    "name": "Iff.mp",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "a ∈ map g univ → a ∈ U",
+              "truncated": false
+            }
+          },
+          "id": "hu.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 42,
+            "start_line": 40
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "a ∈ U → a ∈ map g univ",
+              "truncated": false
+            }
+          },
+          "id": "hu.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 45,
+            "start_line": 43
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.mem_map",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              },
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": "Inverse of an equivalence `e : α ≃ β`.",
+                "name": "Equiv.symm",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Subtype.mk",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_univ",
+                "tags": []
+              },
+              {
+                "doc": "Congruence in the function argument: if `a₁ = a₂` then `f a₁ = f a₂` for any (nondependent) function `f`.",
+                "name": "congrArg",
+                "tags": []
+              },
+              {
+                "doc": "The value in the underlying type that satisfies the predicate.",
+                "name": "Subtype.val",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Equiv.apply_symm_apply",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "map g univ = U",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hu",
+            "type": {
+              "printed": "reliable",
+              "text": "map g univ = U",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ #({T ∈ G | Disjoint S T})",
+          "truncated": false
+        }
+      },
+      "id": "hu",
+      "kind": "have",
+      "name": "hu",
+      "span": {
+        "end_line": 45,
+        "start_line": 37
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`univ` is the universal finite set of type `Finset α` implied from the assumption `Fintype α`.",
+            "name": "Finset.univ",
+            "tags": []
+          },
+          {
+            "doc": "When `f` is an embedding of `α` in `β` and `s` is a finset in `α`, then `s.map f` is the image finset in `β`.",
+            "name": "Finset.map",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∑ x_1 ∈ map g univ, x x_1 = ∑ x_1 : Fin (n - k), x ((g : Fin (n - k) → Fin n) x_1)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "heq",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∑ x_1 ∈ map g univ, x x_1 = ∑ x_1 : Fin (n - k), x ((g : Fin (n - k) → Fin n) x_1)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < b",
+              "truncated": false
+            }
+          },
+          "id": "hb.heq",
+          "kind": "have",
+          "name": "heq",
+          "span": {
+            "end_line": 48,
+            "start_line": 48
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.sum_map",
+                "tags": []
+              },
+              {
+                "doc": "`univ` is the universal finite set of type `Finset α` implied from the assumption `Fintype α`.",
+                "name": "Finset.univ",
+                "tags": []
+              },
+              {
+                "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                "name": "Finset",
+                "tags": []
+              },
+              {
+                "doc": "Natural numbers less than some upper bound.",
+                "name": "Fin",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∑ i ∈ S, x i + ∑ i ∈ Sᶜ, x i = ∑ i : Fin n, x i",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "htotal",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∑ i ∈ S, x i + ∑ i ∈ Sᶜ, x i = ∑ i : Fin n, x i",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < b",
+              "truncated": false
+            }
+          },
+          "id": "hb.htotal",
+          "kind": "have",
+          "name": "htotal",
+          "span": {
+            "end_line": 50,
+            "start_line": 50
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Adding the sums of a function over `s` and over `sᶜ` gives the whole sum.",
+                "name": "Finset.sum_add_sum_compl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < b",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hb",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < b",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ #({T ∈ G | Disjoint S T})",
+          "truncated": false
+        }
+      },
+      "id": "hb",
+      "kind": "have",
+      "name": "hb",
+      "span": {
+        "end_line": 55,
+        "start_line": 47
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < m",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hm",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < m",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ #({T ∈ G | Disjoint S T})",
+          "truncated": false
+        }
+      },
+      "id": "hm",
+      "kind": "have",
+      "name": "hm",
+      "span": {
+        "end_line": 59,
+        "start_line": 57
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ i : Fin (n - k), y i = (0 : ℝ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hy",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ i : Fin (n - k), y i = (0 : ℝ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ #({T ∈ G | Disjoint S T})",
+          "truncated": false
+        }
+      },
+      "id": "hy",
+      "kind": "have",
+      "name": "hy",
+      "span": {
+        "end_line": 65,
+        "start_line": 61
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.sum_sub_distrib",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mul_sum",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.sum_const",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.card_univ",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fintype.card_fin",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "nsmul_eq_mul",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "sub_self",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ nonnegSubsetCount (n - k) k y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsmall",
+            "type": {
+              "printed": "reliable",
+              "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ nonnegSubsetCount (n - k) k y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(n - k - (1 : ℕ)).choose (k - (1 : ℕ)) ≤ #({T ∈ G | Disjoint S T})",
+          "truncated": false
+        }
+      },
+      "id": "hsmall",
+      "kind": "have",
+      "name": "hsmall",
+      "span": {
+        "end_line": 66,
+        "start_line": 66
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "T ∈ powersetCard k univ ∧ (0 : ℝ) ≤ ∑ i ∈ T, y i",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hT",
+                "type": {
+                  "printed": "reliable",
+                  "text": "T ∈ powersetCard k univ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hpos",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) ≤ ∑ i ∈ T, y i",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "map g T ∈ (↑({T ∈ G | Disjoint S T}) : Set (Finset (Fin n)))",
+              "truncated": false
+            }
+          },
+          "id": "s8.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 71,
+            "start_line": 71
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.mem_filter",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "#(map g T) = k",
+              "truncated": false
+            }
+          },
+          "id": "s8.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 73,
+            "start_line": 73
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.card_map",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_powersetCard",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) ≤ ∑ i ∈ map g T, x i",
+              "truncated": false
+            }
+          },
+          "id": "s8.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 77,
+            "start_line": 74
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.sum_map",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "mul_nonneg_iff_of_pos_left",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mul_sum",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_trans`.",
+                "name": "LE.le.trans",
+                "tags": []
+              },
+              {
+                "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+                "name": "Finset.sum_le_sum",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of the reverse direction of `sub_le_self_iff`.",
+                "name": "sub_le_self",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_of_lt`.",
+                "name": "LT.lt.le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ a_1 ∈ T, (g : Fin (n - k) → Fin n) a_1 = a",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "j",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Fin (n - k)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "left✝",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "j ∈ T",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "ha",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(g : Fin (n - k) → Fin n) j ∈ S",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "ht",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(g : Fin (n - k) → Fin n) j ∈ map g T",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s8.s4.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 80,
+                "start_line": 80
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Finset.mem_map",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if.",
+                    "name": "Iff.mp",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "Disjoint S (map g T)",
+              "truncated": false
+            }
+          },
+          "id": "s8.s4",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 81,
+            "start_line": 78
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.disjoint_left",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_compl",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "unreliable",
+          "text": "Set.MapsTo (map g) (↑({S ∈ powersetCard k univ | (0 : ℝ) ≤ ∑ i ∈ S, y i}) : Set (Finset (Fin (n - k))))\n  (↑({T ∈ G | Disjoint S T}) : Set (Finset (Fin n)))",
+          "truncated": false
+        }
+      },
+      "id": "s8",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 81,
+        "start_line": 70
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "unreliable",
+          "text": "Set.InjOn (map g) (↑({S ∈ powersetCard k univ | (0 : ℝ) ≤ ∑ i ∈ S, y i}) : Set (Finset (Fin (n - k))))",
+          "truncated": false
+        }
+      },
+      "id": "s9",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 82,
+        "start_line": 82
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.map_injective",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `Set.injOn_of_injective`.",
+            "name": "Function.Injective.injOn",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "manickam-miklos-singhi-conjecture"
+}
