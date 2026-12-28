@@ -1,0 +1,1794 @@
+{
+  "artifact": {
+    "hash": "846d8a4a623b8329d1a6087bf4da0005b59245b9d7c06a97a15376287951a7c3",
+    "kind": "partial",
+    "path": "attempts/20261203T143116Z-t1203r2-v-partial.lean"
+  },
+  "gate": "36c61b98269d9db759f889a6b2c95f1b0c8990d9",
+  "node": "vizing-conjecture--h3",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β),\n  G.dominationNumber = (3 : ℕ) → (3 : ℕ) * H.dominationNumber ≤ (G □ H).dominationNumber",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "sun",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β),\n  G.dominationNumber = (3 : ℕ) → (3 : ℕ) * H.dominationNumber ≤ (G □ H).dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ {α β : Type} [Fintype α] [Fintype β] [inst : DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β)\n  (S : Finset α) (k : ℕ) (D : Finset (α × β)),\n  (3 : ℕ) ≤ k →\n    (∀ (X : Finset α), (∀ s ∈ S, s ∈ X ∨ ∃ x ∈ X, G.Adj s x) → k ≤ X.card) →\n      (∀ s ∈ S, ∃ (X : Finset α), (∀ t ∈ S.erase s, t ∈ X ∨ ∃ x ∈ X, G.Adj t x) ∧ X.card < k) →\n        (∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, G.Adj a b ∧ G.Adj b c ∧ a ≠ c ∧ ¬G.Adj a c) →\n          (∀ (S₁ S₂ : Finset α),\n              S₁.Nonempty →\n                S₂.Nonempty →\n                  S₁ ∪ S₂ = S →\n                    Disjoint S₁ S₂ → ∃ s₁ ∈ S₁, ∃ s₂ ∈ S₂, ∃ (x : α), (x = s₁ ∨ G.Adj s₁ x) ∧ (x = s₂ ∨ G.Adj s₂ x)) →\n            (∀ s ∈ S, ∀ (b : β), (s, b) ∈ D ∨ ∃ p ∈ D, (G □ H).Adj (s, b) p) → k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "sun",
+      "kind": "have",
+      "name": "sun",
+      "span": {
+        "end_line": 1325,
+        "start_line": 1322
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Fintype α` means that `α` is finite, i.e.",
+            "name": "Fintype",
+            "tags": []
+          },
+          {
+            "doc": "Propositional equality is `Decidable` for all elements of a type.",
+            "name": "DecidableEq",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α)\n  (H : SimpleGraph β),\n  G.Connected →\n    H.Connected →\n      (4 : ℕ) ≤ G.dominationNumber →\n        (4 : ℕ) ≤ H.dominationNumber →\n          (∀ (G' : SimpleGraph α), G < G' → G'.dominationNumber < G.dominationNumber) →\n            (∀ (H' : SimpleGraph β), H < H' → H'.dominationNumber < H.dominationNumber) →\n              (∀ (m : ℕ) (G' : SimpleGraph (Fin m)) (f : α → Fin m),\n                  m < Fintype.card α →\n                    Function.Surjective f →\n                      (∀ (a b : α), G.Adj a b → f a = f b ∨ G'.Adj (f a) (f b)) →\n                        G'.dominationNumber < G.dominationNumber) →\n                (∀ (m : ℕ) (H' : SimpleGraph (Fin m)) (f : β → Fin m),\n                    m < Fintype.card β →\n                      Function.Surjective f →\n                        (∀ (a b : β), H.Adj a b → f a = f b ∨ H'.Adj (f a) (f b)) →\n                          H'.dominationNumber < H.dominationNumber) →\n                  (∃ (u : Finset α × Finset α × Finset α → ℕ) (N : ℕ),\n                      (0 : ℕ) < N ∧\n                        (∀ (X : Finset α) (F₁ F₂ : Finset (Finset α × Finset α × Finset α)),\n                            (∀ p ∈ F₁,\n                                ((∃ t ∈ p.1, t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj t b) ∨\n                                  ((∃ t ∈ p.2.1, t ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t b) ∨ ∃ l ∈ p.2.2, l ∈ X) →\n                              (∀ p ∈ F₂,\n                                  ((∃ t ∈ p.1, t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj t b) ∧\n                                    ((∃ t ∈ p.2.1, t ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t b) ∧\n                                      ((∃ t ∈ p.1, t ∈ X) ∨\n                                        (∃ t ∈ p.2.1, t ∈ X) ∨ ∀ l ∈ p.2.2, l ∈ X ∨ ∃ b ∈ X, G.Adj l b)) →\n                                ∑ p ∈ F₁, u p + ∑ p ∈ F₂, u p ≤ N * X.card) ∧\n                          N * G.dominationNumber ≤ (2 : ℕ",
+        "truncated": true
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "critical",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [DecidableEq α] [DecidableEq β] (G : SimpleGraph α)\n  (H : SimpleGraph β),\n  G.Connected →\n    H.Connected →\n      (4 : ℕ) ≤ G.dominationNumber →\n        (4 : ℕ) ≤ H.dominationNumber →\n          (∀ (G' : SimpleGraph α), G < G' → G'.dominationNumber < G.dominationNumber) →\n            (∀ (H' : SimpleGraph β), H < H' → H'.dominationNumber < H.dominationNumber) →\n              (∀ (m : ℕ) (G' : SimpleGraph (Fin m)) (f : α → Fin m),\n                  m < Fintype.card α →\n                    Function.Surjective f →\n                      (∀ (a b : α), G.Adj a b → f a = f b ∨ G'.Adj (f a) (f b)) →\n                        G'.dominationNumber < G.dominationNumber) →\n                (∀ (m : ℕ) (H' : SimpleGraph (Fin m)) (f : β → Fin m),\n                    m < Fintype.card β →\n                      Function.Surjective f →\n                        (∀ (a b : β), H.Adj a b → f a = f b ∨ H'.Adj (f a) (f b)) →\n                          H'.dominationNumber < H.dominationNumber) →\n                  (∃ (u : Finset α × Finset α × Finset α → ℕ) (N : ℕ),\n                      (0 : ℕ) < N ∧\n                        (∀ (X : Finset α) (F₁ F₂ : Finset (Finset α × Finset α × Finset α)),\n                            (∀ p ∈ F₁,\n                                ((∃ t ∈ p.1, t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj t b) ∨\n                                  ((∃ t ∈ p.2.1, t ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t b) ∨ ∃ l ∈ p.2.2, l ∈ X) →\n                              (∀ p ∈ F₂,\n                                  ((∃ t ∈ p.1, t ∈ X) ∨ ∀ t ∈ p.1, ∃ b ∈ X, G.Adj t b) ∧\n                                    ((∃ t ∈ p.2.1, t ∈ X) ∨ ∀ t ∈ p.2.1, ∃ b ∈ X, G.Adj t b) ∧\n                                      ((∃ t ∈ p.1, t ∈ X) ∨\n                                        (∃ t ∈ p.2.1, t ∈ X) ∨ ∀ l ∈ p.2.2, l ∈ X ∨ ∃ b ∈ X, G.Adj l b)) →\n                                ∑ p ∈ F₁, u p + ∑ p ∈ F₂, u p ≤ N * X.card) ∧\n                          N * G.dominationNumber ≤ (2 : ℕ",
+              "truncated": true
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ {α β : Type} [Fintype α] [Fintype β] [inst : DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β)\n  (S : Finset α) (k : ℕ) (D : Finset (α × β)),\n  (3 : ℕ) ≤ k →\n    (∀ (X : Finset α), (∀ s ∈ S, s ∈ X ∨ ∃ x ∈ X, G.Adj s x) → k ≤ X.card) →\n      (∀ s ∈ S, ∃ (X : Finset α), (∀ t ∈ S.erase s, t ∈ X ∨ ∃ x ∈ X, G.Adj t x) ∧ X.card < k) →\n        (∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, G.Adj a b ∧ G.Adj b c ∧ a ≠ c ∧ ¬G.Adj a c) →\n          (∀ (S₁ S₂ : Finset α),\n              S₁.Nonempty →\n                S₂.Nonempty →\n                  S₁ ∪ S₂ = S →\n                    Disjoint S₁ S₂ → ∃ s₁ ∈ S₁, ∃ s₂ ∈ S₂, ∃ (x : α), (x = s₁ ∨ G.Adj s₁ x) ∧ (x = s₂ ∨ G.Adj s₂ x)) →\n            (∀ s ∈ S, ∀ (b : β), (s, b) ∈ D ∨ ∃ p ∈ D, (G □ H).Adj (s, b) p) → k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "critical",
+      "kind": "have",
+      "name": "critical",
+      "span": {
+        "end_line": 1366,
+        "start_line": 1338
+      },
+      "uses": {
+        "defs": [
+          "SimpleGraph.dominationNumber"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Fintype α` means that `α` is finite, i.e.",
+            "name": "Fintype",
+            "tags": []
+          },
+          {
+            "doc": "Propositional equality is `Decidable` for all elements of a type.",
+            "name": "DecidableEq",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "A graph is connected if it's preconnected and contains at least one vertex.",
+            "name": "SimpleGraph.Connected",
+            "tags": []
+          },
+          {
+            "doc": "Natural numbers less than some upper bound.",
+            "name": "Fin",
+            "tags": []
+          },
+          {
+            "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+            "name": "Fintype.card",
+            "tags": []
+          },
+          {
+            "doc": "A function `f : α → β` is called surjective if every `b : β` is equal to `f a` for some `a : α`.",
+            "name": "Function.Surjective",
+            "tags": []
+          },
+          {
+            "doc": "The adjacency relation of a simple graph.",
+            "name": "SimpleGraph.Adj",
+            "tags": []
+          },
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ (G' : SimpleGraph α),\n  G₀ ≤ G' ∧\n    G₀.dominationNumber ≤ G'.dominationNumber ∧\n      ∀ (G'' : SimpleGraph α), G' < G'' → G''.dominationNumber < G'.dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "G",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "SimpleGraph α",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hG₀",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "G₀ ≤ G",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hγG",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "G₀.dominationNumber ≤ G.dominationNumber",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hGmax",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (G'' : SimpleGraph α), G < G'' → G''.dominationNumber < G.dominationNumber",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G₀ H₀",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 1374,
+                "start_line": 1374
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ (G' : SimpleGraph β),\n  H₀ ≤ G' ∧\n    H₀.dominationNumber ≤ G'.dominationNumber ∧\n      ∀ (G'' : SimpleGraph β), G' < G'' → G''.dominationNumber < G'.dominationNumber",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "H",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "SimpleGraph β",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hH₀",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "H₀ ≤ H",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hγH",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "H₀.dominationNumber ≤ H.dominationNumber",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hHmax",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (G'' : SimpleGraph β), H < G'' → G''.dominationNumber < H.dominationNumber",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G₀ H₀",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s2",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 1375,
+                "start_line": 1375
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hG2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "G.dominationNumber ≤ (2 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s3",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1379,
+                "start_line": 1379
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                    "name": "Or.inl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hH2",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "H.dominationNumber ≤ (2 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s4",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1381,
+                "start_line": 1381
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                    "name": "Or.inr",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                    "name": "Or.inl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hG3",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "G.dominationNumber = (3 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s5",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1383,
+                "start_line": 1383
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                    "name": "Or.inr",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hH3",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "H.dominationNumber = (3 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s6",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1385,
+                "start_line": 1385
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                    "name": "Or.inr",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "unreliable",
+                    "text": "∃ (m : ℕ) (G' : SimpleGraph (Fin m)) (f : α → Fin m),\n  m < Fintype.card α ∧\n    Function.Surjective f ∧\n      (∀ (a b : α), G.Adj a b → f a = f b ∨ G'.Adj (f a) (f b)) ∧ G.dominationNumber ≤ G'.dominationNumber",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "m",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "ℕ",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "G'",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "SimpleGraph (Fin m)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "f",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "α → Fin m",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hm",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "m < Fintype.card α",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hf",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Function.Surjective f",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hadj",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "∀ (a b : α), G.Adj a b → f a = f b ∨ G'.Adj (f a) (f b)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hle",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "G.dominationNumber ≤ G'.dominationNumber",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s7.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 1391,
+                    "start_line": 1391
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hGd",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬∀ (m : ℕ) (G' : SimpleGraph (Fin m)) (f : α → Fin m),\n    m < Fintype.card α →\n      Function.Surjective f →\n        (∀ (a b : α), G.Adj a b → f a = f b ∨ G'.Adj (f a) (f b)) → G'.dominationNumber < G.dominationNumber",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s7",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1394,
+                "start_line": 1390
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The identity function.",
+                    "name": "id",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Function.surjective_id",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                    "name": "Or.inr",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The relation `≤` on a preorder is reflexive.",
+                    "name": "le_refl",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+                    "name": "Fintype.card",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Fintype.card_fin",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "unreliable",
+                    "text": "∃ (m : ℕ) (H' : SimpleGraph (Fin m)) (f : β → Fin m),\n  m < Fintype.card β ∧\n    Function.Surjective f ∧\n      (∀ (a b : β), H.Adj a b → f a = f b ∨ H'.Adj (f a) (f b)) ∧ H.dominationNumber ≤ H'.dominationNumber",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "m",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "ℕ",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "H'",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "SimpleGraph (Fin m)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "f",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "β → Fin m",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hm",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "m < Fintype.card β",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hf",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Function.Surjective f",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hadj",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "∀ (a b : β), H.Adj a b → f a = f b ∨ H'.Adj (f a) (f b)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hle",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "H.dominationNumber ≤ H'.dominationNumber",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s8.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 1400,
+                    "start_line": 1400
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hHd",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬∀ (m : ℕ) (H' : SimpleGraph (Fin m)) (f : β → Fin m),\n    m < Fintype.card β →\n      Function.Surjective f →\n        (∀ (a b : β), H.Adj a b → f a = f b ∨ H'.Adj (f a) (f b)) → H'.dominationNumber < H.dominationNumber",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s8",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1403,
+                "start_line": 1399
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The identity function.",
+                    "name": "id",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Function.surjective_id",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                    "name": "Or.inr",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The relation `≤` on a preorder is reflexive.",
+                    "name": "le_refl",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+                    "name": "Fintype.card",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Fintype.card_fin",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "unreliable",
+                    "text": "G.dominationNumber ≤ ∅.card",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "h0",
+                        "type": {
+                          "printed": "unreliable",
+                          "text": "G.dominationNumber ≤ ∅.card",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "False",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.h_x3b1ne.h0",
+                  "kind": "have",
+                  "name": "h0",
+                  "span": {
+                    "end_line": 1406,
+                    "start_line": 1406
+                  },
+                  "uses": {
+                    "defs": [
+                      "SimpleGraph.dominationNumber_le_of_isDominating"
+                    ],
+                    "mathlib": [
+                      {
+                        "doc": "Anything follows from two contradictory hypotheses.",
+                        "name": "absurd",
+                        "tags": []
+                      },
+                      {
+                        "doc": "If `val : α`, then `α` is nonempty.",
+                        "name": "Nonempty.intro",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "reliable",
+                "text": "Nonempty α",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hαne",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Nonempty α",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.h_x3b1ne",
+              "kind": "have",
+              "name": "hαne",
+              "span": {
+                "end_line": 1408,
+                "start_line": 1404
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Nonempty α` is a typeclass that says that `α` is not an empty type, that is, there exists an element in the type.",
+                    "name": "Nonempty",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Finset.card_empty",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "unreliable",
+                    "text": "H.dominationNumber ≤ ∅.card",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "h0",
+                        "type": {
+                          "printed": "unreliable",
+                          "text": "H.dominationNumber ≤ ∅.card",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "False",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.h_x3b2ne.h0",
+                  "kind": "have",
+                  "name": "h0",
+                  "span": {
+                    "end_line": 1411,
+                    "start_line": 1411
+                  },
+                  "uses": {
+                    "defs": [
+                      "SimpleGraph.dominationNumber_le_of_isDominating"
+                    ],
+                    "mathlib": [
+                      {
+                        "doc": "Anything follows from two contradictory hypotheses.",
+                        "name": "absurd",
+                        "tags": []
+                      },
+                      {
+                        "doc": "If `val : α`, then `α` is nonempty.",
+                        "name": "Nonempty.intro",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "reliable",
+                "text": "Nonempty β",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hβne",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Nonempty β",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.h_x3b2ne",
+              "kind": "have",
+              "name": "hβne",
+              "span": {
+                "end_line": 1413,
+                "start_line": 1409
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Nonempty α` is a typeclass that says that `α` is not an empty type, that is, there exists an element in the type.",
+                    "name": "Nonempty",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Finset.card_empty",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ (p : α → Prop),\n  (∃ (a : α), p a) ∧\n    (∃ (a : α), ¬p a) ∧\n      Opn.VSplit G (SimpleGraph.comap (fun (x : { a : α // p a }) => (↑x : α)) G)\n        (SimpleGraph.comap (fun (x : { a : α // ¬p a }) => (↑x : α)) G) (fun (x : { a : α // p a }) => (↑x : α))\n        fun (x : { a : α // ¬p a }) => (↑x : α)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "p",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "α → Prop",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "a",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "α",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "ha",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "p a",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hs",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Opn.VSplit G (SimpleGraph.comap (fun (x : { a : α // p a }) => (↑x : α)) G)\n  (SimpleGraph.comap (fun (x : { a : α // ¬p a }) => (↑x : α)) G) (fun (x : { a : α // p a }) => (↑x : α))\n  fun (x : { a : α // ¬p a }) => (↑x : α)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "b",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "α",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hb",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "¬p b",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s11.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 1416,
+                    "start_line": 1416
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "Fintype.card { x : α // p x } < Fintype.card α",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "c1",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Fintype.card { x : α // p x } < Fintype.card α",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s11.c1",
+                  "kind": "have",
+                  "name": "c1",
+                  "span": {
+                    "end_line": 1417,
+                    "start_line": 1417
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+                        "name": "Fintype.card",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Fintype.card_subtype_lt",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "Fintype.card { x : α // ¬p x } < Fintype.card α",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "c2",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Fintype.card { x : α // ¬p x } < Fintype.card α",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s11.c2",
+                  "kind": "have",
+                  "name": "c2",
+                  "span": {
+                    "end_line": 1418,
+                    "start_line": 1418
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+                        "name": "Fintype.card",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Fintype.card_subtype_lt",
+                        "tags": []
+                      },
+                      {
+                        "doc": "The Double Negation Theorem: `¬¬P` is equivalent to `P`.",
+                        "name": "Classical.not_not",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if, reversed.",
+                        "name": "Iff.mpr",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hGc",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬G.Connected",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s11",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1419,
+                "start_line": 1416
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                    "name": "rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ (p : β → Prop),\n  (∃ (a : β), p a) ∧\n    (∃ (a : β), ¬p a) ∧\n      Opn.VSplit H (SimpleGraph.comap (fun (x : { a : β // p a }) => (↑x : β)) H)\n        (SimpleGraph.comap (fun (x : { a : β // ¬p a }) => (↑x : β)) H) (fun (x : { a : β // p a }) => (↑x : β))\n        fun (x : { a : β // ¬p a }) => (↑x : β)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "p",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "β → Prop",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "a",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "β",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "ha",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "p a",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hs",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Opn.VSplit H (SimpleGraph.comap (fun (x : { a : β // p a }) => (↑x : β)) H)\n  (SimpleGraph.comap (fun (x : { a : β // ¬p a }) => (↑x : β)) H) (fun (x : { a : β // p a }) => (↑x : β))\n  fun (x : { a : β // ¬p a }) => (↑x : β)",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "b",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "β",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hb",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "¬p b",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s12.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 1422,
+                    "start_line": 1422
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "Fintype.card { x : β // p x } < Fintype.card β",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "c1",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Fintype.card { x : β // p x } < Fintype.card β",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s12.c1",
+                  "kind": "have",
+                  "name": "c1",
+                  "span": {
+                    "end_line": 1423,
+                    "start_line": 1423
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+                        "name": "Fintype.card",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Fintype.card_subtype_lt",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "Fintype.card { x : β // ¬p x } < Fintype.card β",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "c2",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Fintype.card { x : β // ¬p x } < Fintype.card β",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Opn.VGoal G H",
+                      "truncated": false
+                    }
+                  },
+                  "id": "main.s1.s12.c2",
+                  "kind": "have",
+                  "name": "c2",
+                  "span": {
+                    "end_line": 1424,
+                    "start_line": 1424
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+                        "name": "Fintype.card",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Fintype.card_subtype_lt",
+                        "tags": []
+                      },
+                      {
+                        "doc": "The Double Negation Theorem: `¬¬P` is equivalent to `P`.",
+                        "name": "Classical.not_not",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if, reversed.",
+                        "name": "Iff.mpr",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hHc",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬H.Connected",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "Opn.VGoal G H",
+                  "truncated": false
+                }
+              },
+              "id": "main.s1.s12",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 1426,
+                "start_line": 1422
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                    "name": "rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "n",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ih",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ m < n,\n  ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α] [inst_3 : DecidableEq β]\n    (G : SimpleGraph α) (H : SimpleGraph β), Fintype.card α + Fintype.card β = m → Opn.VGoal G H",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α] [inst_3 : DecidableEq β]\n  (G : SimpleGraph α) (H : SimpleGraph β), Fintype.card α + Fintype.card β = n → Opn.VGoal G H",
+              "truncated": false
+            }
+          },
+          "id": "main.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 1427,
+            "start_line": 1371
+          },
+          "uses": {
+            "defs": [
+              "SimpleGraph.dominationNumber"
+            ],
+            "mathlib": [
+              {
+                "doc": "The identity function.",
+                "name": "id",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Function.surjective_id",
+                "tags": []
+              },
+              {
+                "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+                "name": "Or.inr",
+                "tags": []
+              },
+              {
+                "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+                "name": "SimpleGraph",
+                "tags": []
+              },
+              {
+                "doc": "Natural numbers less than some upper bound.",
+                "name": "Fin",
+                "tags": []
+              },
+              {
+                "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+                "name": "Fintype.card",
+                "tags": []
+              },
+              {
+                "doc": "A function `f : α → β` is called surjective if every `b : β` is equal to `f a` for some `a : α`.",
+                "name": "Function.Surjective",
+                "tags": []
+              },
+              {
+                "doc": "The adjacency relation of a simple graph.",
+                "name": "SimpleGraph.Adj",
+                "tags": []
+              },
+              {
+                "doc": "A graph is connected if it's preconnected and contains at least one vertex.",
+                "name": "SimpleGraph.Connected",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n : ℕ) {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α] [inst_3 : DecidableEq β]\n  (G : SimpleGraph α) (H : SimpleGraph β), Fintype.card α + Fintype.card β = n → Opn.VGoal G H",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "main",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ) {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] [inst_2 : DecidableEq α] [inst_3 : DecidableEq β]\n  (G : SimpleGraph α) (H : SimpleGraph β), Fintype.card α + Fintype.card β = n → Opn.VGoal G H",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ {α β : Type} [Fintype α] [Fintype β] [inst : DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β)\n  (S : Finset α) (k : ℕ) (D : Finset (α × β)),\n  (3 : ℕ) ≤ k →\n    (∀ (X : Finset α), (∀ s ∈ S, s ∈ X ∨ ∃ x ∈ X, G.Adj s x) → k ≤ X.card) →\n      (∀ s ∈ S, ∃ (X : Finset α), (∀ t ∈ S.erase s, t ∈ X ∨ ∃ x ∈ X, G.Adj t x) ∧ X.card < k) →\n        (∃ a ∈ S, ∃ b ∈ S, ∃ c ∈ S, G.Adj a b ∧ G.Adj b c ∧ a ≠ c ∧ ¬G.Adj a c) →\n          (∀ (S₁ S₂ : Finset α),\n              S₁.Nonempty →\n                S₂.Nonempty →\n                  S₁ ∪ S₂ = S →\n                    Disjoint S₁ S₂ → ∃ s₁ ∈ S₁, ∃ s₂ ∈ S₂, ∃ (x : α), (x = s₁ ∨ G.Adj s₁ x) ∧ (x = s₂ ∨ G.Adj s₂ x)) →\n            (∀ s ∈ S, ∀ (b : β), (s, b) ∈ D ∨ ∃ p ∈ D, (G □ H).Adj (s, b) p) → k * H.dominationNumber ≤ D.card",
+          "truncated": false
+        }
+      },
+      "id": "main",
+      "kind": "have",
+      "name": "main",
+      "span": {
+        "end_line": 1427,
+        "start_line": 1367
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Fintype α` means that `α` is finite, i.e.",
+            "name": "Fintype",
+            "tags": []
+          },
+          {
+            "doc": "Propositional equality is `Decidable` for all elements of a type.",
+            "name": "DecidableEq",
+            "tags": []
+          },
+          {
+            "doc": "A simple graph is an irreflexive symmetric relation `Adj` on a vertex type `V`.",
+            "name": "SimpleGraph",
+            "tags": []
+          },
+          {
+            "doc": "`card α` is the number of elements in `α`, defined when `α` is a fintype.",
+            "name": "Fintype.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.strong_induction_on",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "Opn.VExt K",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "K.dominationNumber * H.dominationNumber ≤ (K □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 1431,
+        "start_line": 1431
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "Opn.VExt H",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "K.dominationNumber * H.dominationNumber ≤ (K □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s5",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 1433,
+        "start_line": 1432
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Nat.mul_comm",
+            "tags": []
+          },
+          {
+            "doc": "The relation `≤` on a preorder is transitive.",
+            "name": "le_trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "K.dominationNumber * H.dominationNumber ≤ (K □ H).dominationNumber",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "K.dominationNumber * H.dominationNumber ≤ (K □ H).dominationNumber",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 1434,
+        "start_line": 1434
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "vizing-conjecture"
+}

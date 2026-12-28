@@ -1,0 +1,746 @@
+{
+  "artifact": {
+    "hash": "7c442b6266a93f3195c78bf4b682a5784431033dc0c5befd378464cbd6a4ec4d",
+    "kind": "partial",
+    "path": "attempts/20261227T190549Z-Ranbaixin-partial.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "green-28",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "green-28--h1",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (X Y : PMF ℤ),\n  X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n    IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n      ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n        (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n          (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n            (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n              (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                ((x ∈ A ∧\n                      y ∈ B ∧\n                        x + d ∈ A ∧\n                          y + d ∈ B ∧\n                            (0 : ℤ) < d ∧\n                              (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                  a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                    u ∈ A ∧\n                      v ∈ B ∧\n                        (∀ i ∈ A, i ≤ u) ∧\n                          (∀ j ∈ B, j ≤ v) ∧\n                            (0 : ℤ) < e ∧\n                              d ≠ e ∧\n                                u - x ≠ v - y ∧\n                                  d + e ≤ min (u - x) (v - y) ∧\n                                    u - e ∈ A ∧\n                                      v - e ∈ B ∧\n                                        (∀ (r : ℤ),\n                                            (0 : ℤ) < r →\n                                              x + r ∈ A →\n                                                y + r ∈ B →\n                                                  d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                          (∀ (s : ℤ),\n                                              (0 : ℤ) < s →\n                                                u - s ∈ A →\n                                                  v - s ∈ B →\n                                                    e ≤ s ∧ d + s ≤ min (u -",
+                "truncated": true
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "endpointOffsets",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (X Y : PMF ℤ),\n  X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n    IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n      ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n        (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n          (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n            (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n              (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                ((x ∈ A ∧\n                      y ∈ B ∧\n                        x + d ∈ A ∧\n                          y + d ∈ B ∧\n                            (0 : ℤ) < d ∧\n                              (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                  a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                    u ∈ A ∧\n                      v ∈ B ∧\n                        (∀ i ∈ A, i ≤ u) ∧\n                          (∀ j ∈ B, j ≤ v) ∧\n                            (0 : ℤ) < e ∧\n                              d ≠ e ∧\n                                u - x ≠ v - y ∧\n                                  d + e ≤ min (u - x) (v - y) ∧\n                                    u - e ∈ A ∧\n                                      v - e ∈ B ∧\n                                        (∀ (r : ℤ),\n                                            (0 : ℤ) < r →\n                                              x + r ∈ A →\n                                                y + r ∈ B →\n                                                  d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                          (∀ (s : ℤ),\n                                              (0 : ℤ) < s →\n                                                u - s ∈ A →\n                                                  v - s ∈ B →\n                                                    e ≤ s ∧ d + s ≤ min (u -",
+                      "truncated": true
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (X Y : PMF ℤ),\n  X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n    IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n      ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n        (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n          (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n            (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n              (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                ((x ∈ A ∧\n                      y ∈ B ∧\n                        x + d ∈ A ∧\n                          y + d ∈ B ∧\n                            (0 : ℤ) < d ∧\n                              (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                  a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                    u ∈ A ∧\n                      v ∈ B ∧\n                        (∀ i ∈ A, i ≤ u) ∧\n                          (∀ j ∈ B, j ≤ v) ∧\n                            (0 : ℤ) < e ∧\n                              d ≠ e ∧\n                                u - x ≠ v - y ∧\n                                  d + e ≤ min (u - x) (v - y) ∧\n                                    u - e ∈ A ∧\n                                      v - e ∈ B ∧\n                                        (∀ (r : ℤ),\n                                            (0 : ℤ) < r →\n                                              x + r ∈ A →\n                                                y + r ∈ B →\n                                                  d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                          (∀ (s : ℤ),\n                                              (0 : ℤ) < s →\n                                                u - s ∈ A →\n                                                  v - s ∈ B →\n                                                    e ≤ s ∧ d + s ≤ min (u -",
+                  "truncated": true
+                }
+              },
+              "id": "pieces.s1.endpointOffsets",
+              "kind": "hole",
+              "name": "endpointOffsets",
+              "span": {
+                "end_line": 132,
+                "start_line": 105
+              },
+              "uses": {
+                "defs": [
+                  "Green28.IsUniformOnSupport",
+                  "Green28.indepSum"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "A probability mass function, or discrete probability measures is a function `α → ℝ≥0∞` such that the values have (infinite) sum `1`.",
+                    "name": "PMF",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The support of a `PMF` is the set where it is nonzero.",
+                    "name": "PMF.support",
+                    "tags": []
+                  },
+                  {
+                    "doc": "A set is finite if the corresponding `Subtype` is finite, i.e., if there exists a natural `n : ℕ` and an equivalence `s ≃ Fin n`.",
+                    "name": "Set.Finite",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`toReal x` returns `x` if it is real, `0` otherwise.",
+                    "name": "ENNReal.toReal",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Returns the lesser of its two arguments.",
+                    "name": "Min.min",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Returns the greater of its two arguments.",
+                    "name": "Max.max",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                    "name": "Finset.filter",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                    "name": "Finset.card",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`product s t` is the set of pairs `(a, b)` such that `a ∈ s` and `b ∈ t`.",
+                    "name": "Finset.product",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (X Y : PMF ℤ),\n  X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n    IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n      ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n        (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n          (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n            (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n              (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                ((x ∈ A ∧\n                      y ∈ B ∧\n                        x + d ∈ A ∧\n                          y + d ∈ B ∧\n                            (0 : ℤ) < d ∧\n                              (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                  a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                    u ∈ A ∧\n                      v ∈ B ∧\n                        (∀ i ∈ A, i ≤ u) ∧\n                          (∀ j ∈ B, j ≤ v) ∧\n                            (0 : ℤ) < e ∧\n                              d ≠ e ∧\n                                u - x ≠ v - y ∧\n                                  d + e ≤ min (u - x) (v - y) ∧\n                                    u - e ∈ A ∧\n                                      v - e ∈ B ∧\n                                        (∀ (r : ℤ),\n                                            (0 : ℤ) < r →\n                                              x + r ∈ A →\n                                                y + r ∈ B →\n                                                  d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                          (∀ (s : ℤ),\n                                              (0 : ℤ) < s →\n                                                u - s ∈ A →\n                                                  v - s ∈ B →\n                                                    e ≤ s ∧ d + s ≤ min (u -",
+              "truncated": true
+            }
+          },
+          "id": "pieces.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 133,
+            "start_line": 102
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "green-28--h2",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d : ℤ),\n  (x ∈ A ∧\n        y ∈ B ∧\n          x + d ∈ A ∧\n            y + d ∈ B ∧\n              (0 : ℤ) < d ∧\n                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n      ∑ p ∈ A.product B with p.1 + p.2 = x + y + (2 : ℤ) * d, a p.1 * b p.2 = a x * b y →\n    ∃ (z : ℝ),\n      z =\n          ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n            ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n        z + a (x + d) * b (y + d) = a x * b y ∧\n          (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "secondBandMass",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d : ℤ),\n  (x ∈ A ∧\n        y ∈ B ∧\n          x + d ∈ A ∧\n            y + d ∈ B ∧\n              (0 : ℤ) < d ∧\n                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n      ∑ p ∈ A.product B with p.1 + p.2 = x + y + (2 : ℤ) * d, a p.1 * b p.2 = a x * b y →\n    ∃ (z : ℝ),\n      z =\n          ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n            ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n        z + a (x + d) * b (y + d) = a x * b y ∧\n          (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d : ℤ),\n  (x ∈ A ∧\n        y ∈ B ∧\n          x + d ∈ A ∧\n            y + d ∈ B ∧\n              (0 : ℤ) < d ∧\n                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n      ∑ p ∈ A.product B with p.1 + p.2 = x + y + (2 : ℤ) * d, a p.1 * b p.2 = a x * b y →\n    ∃ (z : ℝ),\n      z =\n          ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n            ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n        z + a (x + d) * b (y + d) = a x * b y ∧\n          (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s2.secondBandMass",
+              "kind": "hole",
+              "name": "secondBandMass",
+              "span": {
+                "end_line": 146,
+                "start_line": 137
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`product s t` is the set of pairs `(a, b)` such that `a ∈ s` and `b ∈ t`.",
+                    "name": "Finset.product",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                    "name": "Finset.filter",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Returns the greater of its two arguments.",
+                    "name": "Max.max",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d : ℤ),\n  (x ∈ A ∧\n        y ∈ B ∧\n          x + d ∈ A ∧\n            y + d ∈ B ∧\n              (0 : ℤ) < d ∧\n                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n      ∑ p ∈ A.product B with p.1 + p.2 = x + y + (2 : ℤ) * d, a p.1 * b p.2 = a x * b y →\n    ∃ (z : ℝ),\n      z =\n          ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n            ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n        z + a (x + d) * b (y + d) = a x * b y ∧\n          (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 147,
+            "start_line": 134
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "green-28--h3",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d u v e : ℤ),\n  (((x ∈ A ∧\n          y ∈ B ∧\n            x + d ∈ A ∧\n              y + d ∈ B ∧\n                (0 : ℤ) < d ∧\n                  (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                    (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                      a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n        u ∈ A ∧\n          v ∈ B ∧\n            (∀ i ∈ A, i ≤ u) ∧\n              (∀ j ∈ B, j ≤ v) ∧\n                (0 : ℤ) < e ∧\n                  d ≠ e ∧\n                    u - x ≠ v - y ∧\n                      d + e ≤ min (u - x) (v - y) ∧\n                        u - e ∈ A ∧\n                          v - e ∈ B ∧\n                            (∀ (r : ℤ),\n                                (0 : ℤ) < r →\n                                  x + r ∈ A → y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                              (∀ (s : ℤ),\n                                  (0 : ℤ) < s →\n                                    u - s ∈ A →\n                                      v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                (v - y < u - x →\n                                    max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                      {i ∈ A | x + u - i ∉ A}.card) ∧\n                                  (u - x < v - y →\n                                      max {j ∈ B | y < j ∧ x + (j - y) ∈ A}.card\n                                          {j ∈ B | j < v ∧ u - (v - j) ∈ A}.card <\n                                        {j ∈ B | y + v - j ∉ B}.card) ∧\n                                    ((∀ i ∈ A, x + u - i ∉ A → ∀ k ∈ A, x + u - k ∉ A → i = k) →\n                                      d + e = u - x ∧\n                                        d + e < v - y ∧\n                                          a (x + d) < a x ∧\n                                       ",
+                "truncated": true
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "excludeRemainingWeights",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d u v e : ℤ),\n  (((x ∈ A ∧\n          y ∈ B ∧\n            x + d ∈ A ∧\n              y + d ∈ B ∧\n                (0 : ℤ) < d ∧\n                  (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                    (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                      a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n        u ∈ A ∧\n          v ∈ B ∧\n            (∀ i ∈ A, i ≤ u) ∧\n              (∀ j ∈ B, j ≤ v) ∧\n                (0 : ℤ) < e ∧\n                  d ≠ e ∧\n                    u - x ≠ v - y ∧\n                      d + e ≤ min (u - x) (v - y) ∧\n                        u - e ∈ A ∧\n                          v - e ∈ B ∧\n                            (∀ (r : ℤ),\n                                (0 : ℤ) < r →\n                                  x + r ∈ A → y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                              (∀ (s : ℤ),\n                                  (0 : ℤ) < s →\n                                    u - s ∈ A →\n                                      v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                (v - y < u - x →\n                                    max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                      {i ∈ A | x + u - i ∉ A}.card) ∧\n                                  (u - x < v - y →\n                                      max {j ∈ B | y < j ∧ x + (j - y) ∈ A}.card\n                                          {j ∈ B | j < v ∧ u - (v - j) ∈ A}.card <\n                                        {j ∈ B | y + v - j ∉ B}.card) ∧\n                                    ((∀ i ∈ A, x + u - i ∉ A → ∀ k ∈ A, x + u - k ∉ A → i = k) →\n                                      d + e = u - x ∧\n                                        d + e < v - y ∧\n                                          a (x + d) < a x ∧\n                                       ",
+                      "truncated": true
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d u v e : ℤ),\n  (((x ∈ A ∧\n          y ∈ B ∧\n            x + d ∈ A ∧\n              y + d ∈ B ∧\n                (0 : ℤ) < d ∧\n                  (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                    (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                      a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n        u ∈ A ∧\n          v ∈ B ∧\n            (∀ i ∈ A, i ≤ u) ∧\n              (∀ j ∈ B, j ≤ v) ∧\n                (0 : ℤ) < e ∧\n                  d ≠ e ∧\n                    u - x ≠ v - y ∧\n                      d + e ≤ min (u - x) (v - y) ∧\n                        u - e ∈ A ∧\n                          v - e ∈ B ∧\n                            (∀ (r : ℤ),\n                                (0 : ℤ) < r →\n                                  x + r ∈ A → y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                              (∀ (s : ℤ),\n                                  (0 : ℤ) < s →\n                                    u - s ∈ A →\n                                      v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                (v - y < u - x →\n                                    max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                      {i ∈ A | x + u - i ∉ A}.card) ∧\n                                  (u - x < v - y →\n                                      max {j ∈ B | y < j ∧ x + (j - y) ∈ A}.card\n                                          {j ∈ B | j < v ∧ u - (v - j) ∈ A}.card <\n                                        {j ∈ B | y + v - j ∉ B}.card) ∧\n                                    ((∀ i ∈ A, x + u - i ∉ A → ∀ k ∈ A, x + u - k ∉ A → i = k) →\n                                      d + e = u - x ∧\n                                        d + e < v - y ∧\n                                          a (x + d) < a x ∧\n                                       ",
+                  "truncated": true
+                }
+              },
+              "id": "pieces.s3.excludeRemainingWeights",
+              "kind": "hole",
+              "name": "excludeRemainingWeights",
+              "span": {
+                "end_line": 177,
+                "start_line": 151
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Returns the lesser of its two arguments.",
+                    "name": "Min.min",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Returns the greater of its two arguments.",
+                    "name": "Max.max",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                    "name": "Finset.filter",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                    "name": "Finset.card",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`product s t` is the set of pairs `(a, b)` such that `a ∈ s` and `b ∈ t`.",
+                    "name": "Finset.product",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d u v e : ℤ),\n  (((x ∈ A ∧\n          y ∈ B ∧\n            x + d ∈ A ∧\n              y + d ∈ B ∧\n                (0 : ℤ) < d ∧\n                  (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                    (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                      a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n        u ∈ A ∧\n          v ∈ B ∧\n            (∀ i ∈ A, i ≤ u) ∧\n              (∀ j ∈ B, j ≤ v) ∧\n                (0 : ℤ) < e ∧\n                  d ≠ e ∧\n                    u - x ≠ v - y ∧\n                      d + e ≤ min (u - x) (v - y) ∧\n                        u - e ∈ A ∧\n                          v - e ∈ B ∧\n                            (∀ (r : ℤ),\n                                (0 : ℤ) < r →\n                                  x + r ∈ A → y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                              (∀ (s : ℤ),\n                                  (0 : ℤ) < s →\n                                    u - s ∈ A →\n                                      v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                (v - y < u - x →\n                                    max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                      {i ∈ A | x + u - i ∉ A}.card) ∧\n                                  (u - x < v - y →\n                                      max {j ∈ B | y < j ∧ x + (j - y) ∈ A}.card\n                                          {j ∈ B | j < v ∧ u - (v - j) ∈ A}.card <\n                                        {j ∈ B | y + v - j ∉ B}.card) ∧\n                                    ((∀ i ∈ A, x + u - i ∉ A → ∀ k ∈ A, x + u - k ∉ A → i = k) →\n                                      d + e = u - x ∧\n                                        d + e < v - y ∧\n                                          a (x + d) < a x ∧\n                                       ",
+              "truncated": true
+            }
+          },
+          "id": "pieces.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 178,
+            "start_line": 148
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∀ (X Y : PMF ℤ),\n    X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n      IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n        ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n          (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n            (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n              (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n                (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                  ((x ∈ A ∧\n                        y ∈ B ∧\n                          x + d ∈ A ∧\n                            y + d ∈ B ∧\n                              (0 : ℤ) < d ∧\n                                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                      u ∈ A ∧\n                        v ∈ B ∧\n                          (∀ i ∈ A, i ≤ u) ∧\n                            (∀ j ∈ B, j ≤ v) ∧\n                              (0 : ℤ) < e ∧\n                                d ≠ e ∧\n                                  u - x ≠ v - y ∧\n                                    d + e ≤ min (u - x) (v - y) ∧\n                                      u - e ∈ A ∧\n                                        v - e ∈ B ∧\n                                          (∀ (r : ℤ),\n                                              (0 : ℤ) < r →\n                                                x + r ∈ A →\n                                                  y + r ∈ B →\n                                                    d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                            (∀ (s : ℤ),\n                                                (0 : ℤ) < s →\n                                                  u - s ∈ A →\n                                                    v - s ∈ B →\n       ",
+        "truncated": true
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pieces",
+            "type": {
+              "printed": "reliable",
+              "text": "(∀ (X Y : PMF ℤ),\n    X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n      IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n        ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n          (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n            (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n              (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n                (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                  ((x ∈ A ∧\n                        y ∈ B ∧\n                          x + d ∈ A ∧\n                            y + d ∈ B ∧\n                              (0 : ℤ) < d ∧\n                                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                      u ∈ A ∧\n                        v ∈ B ∧\n                          (∀ i ∈ A, i ≤ u) ∧\n                            (∀ j ∈ B, j ≤ v) ∧\n                              (0 : ℤ) < e ∧\n                                d ≠ e ∧\n                                  u - x ≠ v - y ∧\n                                    d + e ≤ min (u - x) (v - y) ∧\n                                      u - e ∈ A ∧\n                                        v - e ∈ B ∧\n                                          (∀ (r : ℤ),\n                                              (0 : ℤ) < r →\n                                                x + r ∈ A →\n                                                  y + r ∈ B →\n                                                    d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                            (∀ (s : ℤ),\n                                                (0 : ℤ) < s →\n                                                  u - s ∈ A →\n                                                    v - s ∈ B →\n       ",
+              "truncated": true
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (X Y : PMF ℤ),\n  X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) → IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+          "truncated": false
+        }
+      },
+      "id": "pieces",
+      "kind": "have",
+      "name": "pieces",
+      "span": {
+        "end_line": 178,
+        "start_line": 36
+      },
+      "uses": {
+        "defs": [
+          "Green28.IsUniformOnSupport",
+          "Green28.indepSum"
+        ],
+        "mathlib": [
+          {
+            "doc": "A probability mass function, or discrete probability measures is a function `α → ℝ≥0∞` such that the values have (infinite) sum `1`.",
+            "name": "PMF",
+            "tags": []
+          },
+          {
+            "doc": "The support of a `PMF` is the set where it is nonzero.",
+            "name": "PMF.support",
+            "tags": []
+          },
+          {
+            "doc": "A set is finite if the corresponding `Subtype` is finite, i.e., if there exists a natural `n : ℕ` and an equivalence `s ≃ Fin n`.",
+            "name": "Set.Finite",
+            "tags": []
+          },
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "`toReal x` returns `x` if it is real, `0` otherwise.",
+            "name": "ENNReal.toReal",
+            "tags": []
+          },
+          {
+            "doc": "Returns the lesser of its two arguments.",
+            "name": "Min.min",
+            "tags": []
+          },
+          {
+            "doc": "Returns the greater of its two arguments.",
+            "name": "Max.max",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`product s t` is the set of pairs `(a, b)` such that `a ∈ s` and `b ∈ t`.",
+            "name": "Finset.product",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∀ (X Y : PMF ℤ),\n    X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n      IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n        ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n          (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n            (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n              (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n                (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                  ((x ∈ A ∧\n                        y ∈ B ∧\n                          x + d ∈ A ∧\n                            y + d ∈ B ∧\n                              (0 : ℤ) < d ∧\n                                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                      u ∈ A ∧\n                        v ∈ B ∧\n                          (∀ i ∈ A, i ≤ u) ∧\n                            (∀ j ∈ B, j ≤ v) ∧\n                              (0 : ℤ) < e ∧\n                                d ≠ e ∧\n                                  u - x ≠ v - y ∧\n                                    d + e ≤ min (u - x) (v - y) ∧\n                                      u - e ∈ A ∧\n                                        v - e ∈ B ∧\n                                          (∀ (r : ℤ),\n                                              (0 : ℤ) < r →\n                                                x + r ∈ A →\n                                                  y + r ∈ B →\n                                                    d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                            (∀ (s : ℤ),\n                                                (0 : ℤ) < s →\n                                                  u - s ∈ A →\n                                                    v - s ∈ B →\n       ",
+        "truncated": true
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "obstruction",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (X Y : PMF ℤ),\n  X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) →\n    IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n      ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n        (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n          (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n            (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n              (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n                ((x ∈ A ∧\n                      y ∈ B ∧\n                        x + d ∈ A ∧\n                          y + d ∈ B ∧\n                            (0 : ℤ) < d ∧\n                              (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                                (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                                  a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                    u ∈ A ∧\n                      v ∈ B ∧\n                        (∀ i ∈ A, i ≤ u) ∧\n                          (∀ j ∈ B, j ≤ v) ∧\n                            (0 : ℤ) < e ∧\n                              d ≠ e ∧\n                                u - x ≠ v - y ∧\n                                  d + e ≤ min (u - x) (v - y) ∧\n                                    u - e ∈ A ∧\n                                      v - e ∈ B ∧\n                                        (∀ (r : ℤ),\n                                            (0 : ℤ) < r →\n                                              x + r ∈ A →\n                                                y + r ∈ B →\n                                                  d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                          (∀ (s : ℤ),\n                                              (0 : ℤ) < s →\n                                                u - s ∈ A →\n                                                  v - s ∈ B →\n                                                    e ≤ s ∧ d + s ≤ min (u -",
+              "truncated": true
+            }
+          },
+          {
+            "name": "replenish",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d : ℤ),\n  (x ∈ A ∧\n        y ∈ B ∧\n          x + d ∈ A ∧\n            y + d ∈ B ∧\n              (0 : ℤ) < d ∧\n                (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                  (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                    a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n      ∑ p ∈ A.product B with p.1 + p.2 = x + y + (2 : ℤ) * d, a p.1 * b p.2 = a x * b y →\n    ∃ (z : ℝ),\n      z =\n          ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n            ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n        z + a (x + d) * b (y + d) = a x * b y ∧\n          (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+              "truncated": false
+            }
+          },
+          {
+            "name": "noFit",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (A B : Finset ℤ) (a b : ℤ → ℝ) (x y d u v e : ℤ),\n  (((x ∈ A ∧\n          y ∈ B ∧\n            x + d ∈ A ∧\n              y + d ∈ B ∧\n                (0 : ℤ) < d ∧\n                  (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                    (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                      a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n        u ∈ A ∧\n          v ∈ B ∧\n            (∀ i ∈ A, i ≤ u) ∧\n              (∀ j ∈ B, j ≤ v) ∧\n                (0 : ℤ) < e ∧\n                  d ≠ e ∧\n                    u - x ≠ v - y ∧\n                      d + e ≤ min (u - x) (v - y) ∧\n                        u - e ∈ A ∧\n                          v - e ∈ B ∧\n                            (∀ (r : ℤ),\n                                (0 : ℤ) < r →\n                                  x + r ∈ A → y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                              (∀ (s : ℤ),\n                                  (0 : ℤ) < s →\n                                    u - s ∈ A →\n                                      v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                (v - y < u - x →\n                                    max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                      {i ∈ A | x + u - i ∉ A}.card) ∧\n                                  (u - x < v - y →\n                                      max {j ∈ B | y < j ∧ x + (j - y) ∈ A}.card\n                                          {j ∈ B | j < v ∧ u - (v - j) ∈ A}.card <\n                                        {j ∈ B | y + v - j ∉ B}.card) ∧\n                                    ((∀ i ∈ A, x + u - i ∉ A → ∀ k ∈ A, x + u - k ∉ A → i = k) →\n                                      d + e = u - x ∧\n                                        d + e < v - y ∧\n                                          a (x + d) < a x ∧\n                                       ",
+              "truncated": true
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (X Y : PMF ℤ),\n  X.support.Finite ∧ Y.support.Finite ∧ IsUniformOnSupport (indepSum X Y) → IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 179,
+        "start_line": 179
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "done",
+            "type": {
+              "printed": "reliable",
+              "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+          "truncated": false
+        }
+      },
+      "id": "s3",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 183,
+        "start_line": 183
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ p ∈ A.product B with p.1 + p.2 = x + y + (2 : ℤ) * d, a p.1 * b p.2 = a x * b y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hdiag",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ p ∈ A.product B with p.1 + p.2 = x + y + (2 : ℤ) * d, a p.1 * b p.2 = a x * b y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+          "truncated": false
+        }
+      },
+      "id": "hdiag",
+      "kind": "have",
+      "name": "hdiag",
+      "span": {
+        "end_line": 187,
+        "start_line": 184
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`product s t` is the set of pairs `(a, b)` such that `a ∈ s` and `b ∈ t`.",
+            "name": "Finset.product",
+            "tags": []
+          },
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hz",
+            "type": {
+              "printed": "reliable",
+              "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+          "truncated": false
+        }
+      },
+      "id": "hz",
+      "kind": "have",
+      "name": "hz",
+      "span": {
+        "end_line": 188,
+        "start_line": 188
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ i ∈ A, ∃ j ∈ B, ∑ p ∈ A.product B with p.1 + p.2 = i + j, a p.1 * b p.2 ≠ a x * b y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "i",
+            "type": {
+              "printed": "reliable",
+              "text": "ℤ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hi",
+            "type": {
+              "printed": "reliable",
+              "text": "i ∈ A",
+              "truncated": false
+            }
+          },
+          {
+            "name": "j",
+            "type": {
+              "printed": "reliable",
+              "text": "ℤ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hj",
+            "type": {
+              "printed": "reliable",
+              "text": "j ∈ B",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hbad",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ p ∈ A.product B with p.1 + p.2 = i + j, a p.1 * b p.2 ≠ a x * b y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 189,
+        "start_line": 189
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 190,
+        "start_line": 190
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`False.elim : False → C` says that from `False`, any desired proposition `C` holds.",
+            "name": "False.elim",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "green-28"
+}
