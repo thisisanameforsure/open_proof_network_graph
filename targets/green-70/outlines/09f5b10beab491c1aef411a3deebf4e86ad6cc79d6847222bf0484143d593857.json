@@ -1,0 +1,2508 @@
+{
+  "artifact": {
+    "hash": "09f5b10beab491c1aef411a3deebf4e86ad6cc79d6847222bf0484143d593857",
+    "kind": "partial",
+    "path": "attempts/20261227T173251Z-Ranbaixin-partial.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "green-70",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "green-70--h1",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)), k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "visibilityBoundary",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)), k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)), k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s1.visibilityBoundary",
+              "kind": "hole",
+              "name": "visibilityBoundary",
+              "span": {
+                "end_line": 50,
+                "start_line": 49
+              },
+              "uses": {
+                "defs": [
+                  "Green70.HasCollinear",
+                  "Green70.HasMutuallyVisible"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Returns the greater of its two arguments.",
+                    "name": "Max.max",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                    "name": "Finset.card",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)), k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 51,
+            "start_line": 46
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "green-70--h2",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n  (1 : ℕ) ≤ m →\n    (∀ (U : Finset (ℝ × ℝ)),\n        (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n          #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n      ∀ (W : Finset (ℝ × ℝ)),\n        (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n          ∑ j ∈ Finset.range #W, j / m ≤\n              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n            ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "islandObstructions",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n  (1 : ℕ) ≤ m →\n    (∀ (U : Finset (ℝ × ℝ)),\n        (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n          #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n      ∀ (W : Finset (ℝ × ℝ)),\n        (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n          ∑ j ∈ Finset.range #W, j / m ≤\n              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n            ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n  (1 : ℕ) ≤ m →\n    (∀ (U : Finset (ℝ × ℝ)),\n        (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n          #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n      ∀ (W : Finset (ℝ × ℝ)),\n        (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n          ∑ j ∈ Finset.range #W, j / m ≤\n              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n            ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s2.islandObstructions",
+              "kind": "hole",
+              "name": "islandObstructions",
+              "span": {
+                "end_line": 59,
+                "start_line": 55
+              },
+              "uses": {
+                "defs": [
+                  "Green70.Visible"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The convex hull of a set `s` is the minimal convex set that includes `s`.",
+                    "name": "convexHull",
+                    "tags": []
+                  },
+                  {
+                    "doc": "A set is a collection of elements of some type `α`.",
+                    "name": "Set",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                    "name": "Finset.card",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`range n` is the set of natural numbers less than `n`.",
+                    "name": "Finset.range",
+                    "tags": []
+                  },
+                  {
+                    "doc": "A set of points is collinear if their `vectorSpan` has dimension at most `1`.",
+                    "name": "Collinear",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The cardinality of `s : Set α` .",
+                    "name": "Set.ncard",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n  (1 : ℕ) ≤ m →\n    (∀ (U : Finset (ℝ × ℝ)),\n        (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n          #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n      ∀ (W : Finset (ℝ × ℝ)),\n        (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n          ∑ j ∈ Finset.range #W, j / m ≤\n              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n            ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 60,
+            "start_line": 52
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "green-70--h3",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (k m : ℕ),\n  (4 : ℕ) ≤ k →\n    (1 : ℕ) ≤ m →\n      ∃ (n₀ : ℕ),\n        ∀ (P : Finset (ℝ × ℝ)),\n          n₀ ≤ #P →\n            ¬HasCollinear k P →\n              ∃ (W : Finset (ℝ × ℝ)),\n                (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                  (2 : ℕ) * m ≤ #W ∧\n                    ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                        #W ^ (2 : ℕ) ∨\n                      ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "islandSparsity",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (k m : ℕ),\n  (4 : ℕ) ≤ k →\n    (1 : ℕ) ≤ m →\n      ∃ (n₀ : ℕ),\n        ∀ (P : Finset (ℝ × ℝ)),\n          n₀ ≤ #P →\n            ¬HasCollinear k P →\n              ∃ (W : Finset (ℝ × ℝ)),\n                (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                  (2 : ℕ) * m ≤ #W ∧\n                    ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                        #W ^ (2 : ℕ) ∨\n                      ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (k m : ℕ),\n  (4 : ℕ) ≤ k →\n    (1 : ℕ) ≤ m →\n      ∃ (n₀ : ℕ),\n        ∀ (P : Finset (ℝ × ℝ)),\n          n₀ ≤ #P →\n            ¬HasCollinear k P →\n              ∃ (W : Finset (ℝ × ℝ)),\n                (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                  (2 : ℕ) * m ≤ #W ∧\n                    ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                        #W ^ (2 : ℕ) ∨\n                      ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s3.islandSparsity",
+              "kind": "hole",
+              "name": "islandSparsity",
+              "span": {
+                "end_line": 67,
+                "start_line": 64
+              },
+              "uses": {
+                "defs": [
+                  "Green70.HasCollinear",
+                  "Green70.Visible"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                    "name": "Finset",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                    "name": "Finset.card",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The convex hull of a set `s` is the minimal convex set that includes `s`.",
+                    "name": "convexHull",
+                    "tags": []
+                  },
+                  {
+                    "doc": "A set is a collection of elements of some type `α`.",
+                    "name": "Set",
+                    "tags": []
+                  },
+                  {
+                    "doc": "A set of points is collinear if their `vectorSpan` has dimension at most `1`.",
+                    "name": "Collinear",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The cardinality of `s : Set α` .",
+                    "name": "Set.ncard",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (k m : ℕ),\n  (4 : ℕ) ≤ k →\n    (1 : ℕ) ≤ m →\n      ∃ (n₀ : ℕ),\n        ∀ (P : Finset (ℝ × ℝ)),\n          n₀ ≤ #P →\n            ¬HasCollinear k P →\n              ∃ (W : Finset (ℝ × ℝ)),\n                (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                  (2 : ℕ) * m ≤ #W ∧\n                    ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                        #W ^ (2 : ℕ) ∨\n                      ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 68,
+            "start_line": 61
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)),\n    k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P) ∧\n  (∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n      (1 : ℕ) ≤ m →\n        (∀ (U : Finset (ℝ × ℝ)),\n            (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n              #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n          ∀ (W : Finset (ℝ × ℝ)),\n            (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n              ∑ j ∈ Finset.range #W, j / m ≤\n                  {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n                ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard) ∧\n    ∀ (k m : ℕ),\n      (4 : ℕ) ≤ k →\n        (1 : ℕ) ≤ m →\n          ∃ (n₀ : ℕ),\n            ∀ (P : Finset (ℝ × ℝ)),\n              n₀ ≤ #P →\n                ¬HasCollinear k P →\n                  ∃ (W : Finset (ℝ × ℝ)),\n                    (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                      (2 : ℕ) * m ≤ #W ∧\n                        ((8 : ℕ) * m *\n                              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                            #W ^ (2 : ℕ) ∨\n                          ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pieces",
+            "type": {
+              "printed": "reliable",
+              "text": "(∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)),\n    k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P) ∧\n  (∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n      (1 : ℕ) ≤ m →\n        (∀ (U : Finset (ℝ × ℝ)),\n            (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n              #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n          ∀ (W : Finset (ℝ × ℝ)),\n            (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n              ∑ j ∈ Finset.range #W, j / m ≤\n                  {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n                ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard) ∧\n    ∀ (k m : ℕ),\n      (4 : ℕ) ≤ k →\n        (1 : ℕ) ≤ m →\n          ∃ (n₀ : ℕ),\n            ∀ (P : Finset (ℝ × ℝ)),\n              n₀ ≤ #P →\n                ¬HasCollinear k P →\n                  ∃ (W : Finset (ℝ × ℝ)),\n                    (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                      (2 : ℕ) * m ≤ #W ∧\n                        ((8 : ℕ) * m *\n                              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                            #W ^ (2 : ℕ) ∨\n                          ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (k ℓ : ℕ), ∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+          "truncated": false
+        }
+      },
+      "id": "pieces",
+      "kind": "have",
+      "name": "pieces",
+      "span": {
+        "end_line": 68,
+        "start_line": 34
+      },
+      "uses": {
+        "defs": [
+          "Green70.HasCollinear",
+          "Green70.HasMutuallyVisible",
+          "Green70.Visible"
+        ],
+        "mathlib": [
+          {
+            "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+            "name": "Finset",
+            "tags": []
+          },
+          {
+            "doc": "Returns the greater of its two arguments.",
+            "name": "Max.max",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "The convex hull of a set `s` is the minimal convex set that includes `s`.",
+            "name": "convexHull",
+            "tags": []
+          },
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "`range n` is the set of natural numbers less than `n`.",
+            "name": "Finset.range",
+            "tags": []
+          },
+          {
+            "doc": "A set of points is collinear if their `vectorSpan` has dimension at most `1`.",
+            "name": "Collinear",
+            "tags": []
+          },
+          {
+            "doc": "The cardinality of `s : Set α` .",
+            "name": "Set.ncard",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)),\n    k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P) ∧\n  (∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n      (1 : ℕ) ≤ m →\n        (∀ (U : Finset (ℝ × ℝ)),\n            (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n              #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n          ∀ (W : Finset (ℝ × ℝ)),\n            (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n              ∑ j ∈ Finset.range #W, j / m ≤\n                  {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n                ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard) ∧\n    ∀ (k m : ℕ),\n      (4 : ℕ) ≤ k →\n        (1 : ℕ) ≤ m →\n          ∃ (n₀ : ℕ),\n            ∀ (P : Finset (ℝ × ℝ)),\n              n₀ ≤ #P →\n                ¬HasCollinear k P →\n                  ∃ (W : Finset (ℝ × ℝ)),\n                    (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                      (2 : ℕ) * m ≤ #W ∧\n                        ((8 : ℕ) * m *\n                              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                            #W ^ (2 : ℕ) ∨\n                          ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "boundary",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (k ℓ : ℕ) (P : Finset (ℝ × ℝ)), k ≤ (3 : ℕ) ∨ ℓ ≤ (3 : ℕ) → max k ℓ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+              "truncated": false
+            }
+          },
+          {
+            "name": "obstruction",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n  (1 : ℕ) ≤ m →\n    (∀ (U : Finset (ℝ × ℝ)),\n        (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n          #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n      ∀ (W : Finset (ℝ × ℝ)),\n        (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n          ∑ j ∈ Finset.range #W, j / m ≤\n              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n            ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+              "truncated": false
+            }
+          },
+          {
+            "name": "sparse",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (k m : ℕ),\n  (4 : ℕ) ≤ k →\n    (1 : ℕ) ≤ m →\n      ∃ (n₀ : ℕ),\n        ∀ (P : Finset (ℝ × ℝ)),\n          n₀ ≤ #P →\n            ¬HasCollinear k P →\n              ∃ (W : Finset (ℝ × ℝ)),\n                (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n                  (2 : ℕ) * m ≤ #W ∧\n                    ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                        #W ^ (2 : ℕ) ∨\n                      ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (k ℓ : ℕ), ∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 69,
+        "start_line": 69
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "n % m + m * (n / m) = n",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "n % m + m * (n / m) = n",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ≤ (2 : ℕ) * m * (n / m)",
+              "truncated": false
+            }
+          },
+          "id": "floorHalf.h",
+          "kind": "have",
+          "name": "h",
+          "span": {
+            "end_line": 72,
+            "start_line": 72
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.mod_add_div",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "n % m < m",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht",
+                "type": {
+                  "printed": "reliable",
+                  "text": "n % m < m",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ≤ (2 : ℕ) * m * (n / m)",
+              "truncated": false
+            }
+          },
+          "id": "floorHalf.ht",
+          "kind": "have",
+          "name": "ht",
+          "span": {
+            "end_line": 73,
+            "start_line": 73
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.mod_lt",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(1 : ℕ) ≤ n / m",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hlo",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) ≤ n / m",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ≤ (2 : ℕ) * m * (n / m)",
+              "truncated": false
+            }
+          },
+          "id": "floorHalf.hlo",
+          "kind": "have",
+          "name": "hlo",
+          "span": {
+            "end_line": 74,
+            "start_line": 74
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.le_div_iff_mul_le",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "m * (1 : ℕ) ≤ m * (n / m)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hx",
+                "type": {
+                  "printed": "reliable",
+                  "text": "m * (1 : ℕ) ≤ m * (n / m)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ≤ (2 : ℕ) * m * (n / m)",
+              "truncated": false
+            }
+          },
+          "id": "floorHalf.hx",
+          "kind": "have",
+          "name": "hx",
+          "span": {
+            "end_line": 75,
+            "start_line": 75
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.mul_le_mul_left",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (m n : ℕ), (1 : ℕ) ≤ m → m ≤ n → n ≤ (2 : ℕ) * m * (n / m)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "floorHalf",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m n : ℕ), (1 : ℕ) ≤ m → m ≤ n → n ≤ (2 : ℕ) * m * (n / m)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (k ℓ : ℕ), ∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+          "truncated": false
+        }
+      },
+      "id": "floorHalf",
+      "kind": "have",
+      "name": "floorHalf",
+      "span": {
+        "end_line": 78,
+        "start_line": 71
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Nat.mul_one",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "mul_assoc",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "simp"
+                ]
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∑ j ∈ Finset.range (0 : ℕ), ((2 : ℕ) * j + (1 : ℕ)) = (0 : ℕ) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "dense.square.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 83,
+                "start_line": 83
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Zero, the smallest natural number.",
+                    "name": "Nat.zero",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "t",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "ℕ",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "ih",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∑ j ∈ Finset.range t, ((2 : ℕ) * j + (1 : ℕ)) = t ^ (2 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∑ j ∈ Finset.range (t + (1 : ℕ)), ((2 : ℕ) * j + (1 : ℕ)) = (t + (1 : ℕ)) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "dense.square.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 86,
+                "start_line": 84
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "The successor of a natural number `n`.",
+                    "name": "Nat.succ",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Finset.sum_range_succ",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (t : ℕ), ∑ j ∈ Finset.range t, ((2 : ℕ) * j + (1 : ℕ)) = t ^ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "square",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (t : ℕ), ∑ j ∈ Finset.range t, ((2 : ℕ) * j + (1 : ℕ)) = t ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ^ (2 : ℕ) ≤ (8 : ℕ) * m * ∑ j ∈ Finset.range n, j / m",
+              "truncated": false
+            }
+          },
+          "id": "dense.square",
+          "kind": "have",
+          "name": "square",
+          "span": {
+            "end_line": 86,
+            "start_line": 81
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`range n` is the set of natural numbers less than `n`.",
+                "name": "Finset.range",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "{j ∈ Finset.range n | j < m} = Finset.range m",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "eq",
+                "type": {
+                  "printed": "reliable",
+                  "text": "{j ∈ Finset.range n | j < m} = Finset.range m",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ^ (2 : ℕ) ≤ (8 : ℕ) * m * ∑ j ∈ Finset.range n, j / m",
+              "truncated": false
+            }
+          },
+          "id": "dense.eq",
+          "kind": "have",
+          "name": "eq",
+          "span": {
+            "end_line": 90,
+            "start_line": 87
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`range n` is the set of natural numbers less than `n`.",
+                "name": "Finset.range",
+                "tags": []
+              },
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_filter",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_range",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "j < m",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) * j + (1 : ℕ) ≤ (4 : ℕ) * m * (j / m) + if j < m then (2 : ℕ) * m else (0 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "dense.hs.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 99,
+                "start_line": 98
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "if_pos",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "(1 : ℕ) ≤ j / m",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "hx",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "(1 : ℕ) ≤ j / m",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "(2 : ℕ) * j + (1 : ℕ) ≤ (4 : ℕ) * m * (j / m) + (0 : ℕ)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "dense.hs.s2.hx",
+                  "kind": "have",
+                  "name": "hx",
+                  "span": {
+                    "end_line": 101,
+                    "start_line": 101
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Nat.le_div_iff_mul_le",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if, reversed.",
+                        "name": "Iff.mpr",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "le_of_not_gt",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "m * (1 : ℕ) ≤ m * (j / m)",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "hh",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "m * (1 : ℕ) ≤ m * (j / m)",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "(2 : ℕ) * j + (1 : ℕ) ≤ (4 : ℕ) * m * (j / m) + (0 : ℕ)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "dense.hs.s2.hh",
+                  "kind": "have",
+                  "name": "hh",
+                  "span": {
+                    "end_line": 102,
+                    "start_line": 102
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Nat.mul_le_mul_left",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "j % m + m * (j / m) = j",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "e",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "j % m + m * (j / m) = j",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "(2 : ℕ) * j + (1 : ℕ) ≤ (4 : ℕ) * m * (j / m) + (0 : ℕ)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "dense.hs.s2.e",
+                  "kind": "have",
+                  "name": "e",
+                  "span": {
+                    "end_line": 103,
+                    "start_line": 103
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Nat.mod_add_div",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                },
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "j % m < m",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "t",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "j % m < m",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "(2 : ℕ) * j + (1 : ℕ) ≤ (4 : ℕ) * m * (j / m) + (0 : ℕ)",
+                      "truncated": false
+                    }
+                  },
+                  "id": "dense.hs.s2.t",
+                  "kind": "have",
+                  "name": "t",
+                  "span": {
+                    "end_line": 104,
+                    "start_line": 104
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": null,
+                        "name": "Nat.mod_lt",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬j < m",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) * j + (1 : ℕ) ≤ (4 : ℕ) * m * (j / m) + if j < m then (2 : ℕ) * m else (0 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "dense.hs.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 107,
+                "start_line": 100
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "if_neg",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Nat.add_zero",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Nat.mul_one",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "mul_assoc",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "n ^ (2 : ℕ) ≤ (4 : ℕ) * m * ∑ j ∈ Finset.range n, j / m + m * ((2 : ℕ) * m)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hs",
+                "type": {
+                  "printed": "reliable",
+                  "text": "n ^ (2 : ℕ) ≤ (4 : ℕ) * m * ∑ j ∈ Finset.range n, j / m + m * ((2 : ℕ) * m)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ^ (2 : ℕ) ≤ (8 : ℕ) * m * ∑ j ∈ Finset.range n, j / m",
+              "truncated": false
+            }
+          },
+          "id": "dense.hs",
+          "kind": "have",
+          "name": "hs",
+          "span": {
+            "end_line": 107,
+            "start_line": 91
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`range n` is the set of natural numbers less than `n`.",
+                "name": "Finset.range",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mul_sum",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_filter",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_const",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.card_range",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "smul_eq_mul",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_add_distrib",
+                "tags": []
+              },
+              {
+                "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+                "name": "Finset.sum_le_sum",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(2 : ℕ) * m * ((2 : ℕ) * m) ≤ n * n",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hh",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) * m * ((2 : ℕ) * m) ≤ n * n",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "n ^ (2 : ℕ) ≤ (8 : ℕ) * m * ∑ j ∈ Finset.range n, j / m",
+              "truncated": false
+            }
+          },
+          "id": "dense.hh",
+          "kind": "have",
+          "name": "hh",
+          "span": {
+            "end_line": 108,
+            "start_line": 108
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.mul_le_mul",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (m n : ℕ), (1 : ℕ) ≤ m → (2 : ℕ) * m ≤ n → n ^ (2 : ℕ) ≤ (8 : ℕ) * m * ∑ j ∈ Finset.range n, j / m",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "dense",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (m n : ℕ), (1 : ℕ) ≤ m → (2 : ℕ) * m ≤ n → n ^ (2 : ℕ) ≤ (8 : ℕ) * m * ∑ j ∈ Finset.range n, j / m",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ (k ℓ : ℕ), ∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+          "truncated": false
+        }
+      },
+      "id": "dense",
+      "kind": "have",
+      "name": "dense",
+      "span": {
+        "end_line": 110,
+        "start_line": 79
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`range n` is the set of natural numbers less than `n`.",
+            "name": "Finset.range",
+            "tags": []
+          },
+          {
+            "doc": "Note that most of the lemmas about powers of two refer to it as `sq`.",
+            "name": "pow_two",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible (0 : ℕ) P",
+          "truncated": false
+        }
+      },
+      "id": "s5",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 114,
+        "start_line": 113
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Zero, the smallest natural number.",
+            "name": "Nat.zero",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "Returns the greater of its two arguments.",
+            "name": "Max.max",
+            "tags": []
+          },
+          {
+            "doc": "`Or.inr` is \"right injection\" into an `Or`.",
+            "name": "Or.inr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "low",
+                "type": {
+                  "printed": "reliable",
+                  "text": "k ≤ (3 : ℕ) ∨ ℓ + (1 : ℕ) ≤ (3 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible (ℓ + (1 : ℕ)) P",
+              "truncated": false
+            }
+          },
+          "id": "s6.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 117,
+            "start_line": 117
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": "Returns the greater of its two arguments.",
+                "name": "Max.max",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "m₀",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ih",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (P : Finset (ℝ × ℝ)), m₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible (ℓ + (1 : ℕ)) P",
+              "truncated": false
+            }
+          },
+          "id": "s6.s2",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 118,
+            "start_line": 118
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(1 : ℕ) ≤ m",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hm",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(1 : ℕ) ≤ m",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible (ℓ + (1 : ℕ)) P",
+              "truncated": false
+            }
+          },
+          "id": "s6.hm",
+          "kind": "have",
+          "name": "hm",
+          "span": {
+            "end_line": 120,
+            "start_line": 120
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "le_max_left",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (n₀ : ℕ),\n  ∀ (P : Finset (ℝ × ℝ)),\n    n₀ ≤ #P →\n      ¬HasCollinear k P →\n        ∃ (W : Finset (ℝ × ℝ)),\n          (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n            (2 : ℕ) * m ≤ #W ∧\n              ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                  #W ^ (2 : ℕ) ∨\n                ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "n₀",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hlarge",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (P : Finset (ℝ × ℝ)),\n  n₀ ≤ #P →\n    ¬HasCollinear k P →\n      ∃ (W : Finset (ℝ × ℝ)),\n        (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n          (2 : ℕ) * m ≤ #W ∧\n            ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard <\n                #W ^ (2 : ℕ) ∨\n              ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible (ℓ + (1 : ℕ)) P",
+              "truncated": false
+            }
+          },
+          "id": "s6.s4",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 121,
+            "start_line": 121
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hc",
+                "type": {
+                  "printed": "reliable",
+                  "text": "HasCollinear k P",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "HasCollinear k P ∨ HasMutuallyVisible (ℓ + (1 : ℕ)) P",
+              "truncated": false
+            }
+          },
+          "id": "s6.s5",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 125,
+            "start_line": 125
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+                "name": "Or.inl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "¬HasCollinear k U",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hnc",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬HasCollinear k U",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s6.blocked.hnc",
+              "kind": "have",
+              "name": "hnc",
+              "span": {
+                "end_line": 135,
+                "start_line": 133
+              },
+              "uses": {
+                "defs": [
+                  "Green70.HasCollinear"
+                ],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": "**Alias** of `le_trans`.",
+                    "name": "LE.le.trans",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ q ∈ U, Visible P p q",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hgood",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ q ∈ U, Visible P p q",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s6.blocked.hgood",
+              "kind": "have",
+              "name": "hgood",
+              "span": {
+                "end_line": 137,
+                "start_line": 136
+              },
+              "uses": {
+                "defs": [
+                  "Green70.Visible"
+                ],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Classical.byContradiction",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "HasMutuallyVisible ℓ U",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "T",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Finset (ℝ × ℝ)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "ht",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "T ⊆ U",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hsize",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "#T = ℓ",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hcl",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(↑T : Set (ℝ × ℝ)).Pairwise (Visible U)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "s6.blocked.s3",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 139,
+                "start_line": 138
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "le_max_right",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Or.resolve_left",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ))",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "xin",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ))",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "False",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s6.blocked.s4.xin",
+                  "kind": "have",
+                  "name": "xin",
+                  "span": {
+                    "end_line": 148,
+                    "start_line": 146
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The convex hull of a set `s` is the minimal convex set that includes `s`.",
+                        "name": "convexHull",
+                        "tags": []
+                      },
+                      {
+                        "doc": "A set is a collection of elements of some type `α`.",
+                        "name": "Set",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "convex_convexHull",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Convex.openSegment_subset",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "subset_convexHull",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(↑T : Set (ℝ × ℝ)).Pairwise (Visible P)",
+                  "truncated": false
+                }
+              },
+              "id": "s6.blocked.s4",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 149,
+                "start_line": 145
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "Visible P p u",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "seen",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "Visible P p u",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "Visible P p u ∧ Visible P u p",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s6.blocked.s5.seen",
+                  "kind": "have",
+                  "name": "seen",
+                  "span": {
+                    "end_line": 151,
+                    "start_line": 151
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ b ∈ (↑T : Set (ℝ × ℝ)), p ≠ b → Visible P p b ∧ Visible P b p",
+                  "truncated": false
+                }
+              },
+              "id": "s6.blocked.s5",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 155,
+                "start_line": 150
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                    "name": "And.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "openSegment_symm",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (U : Finset (ℝ × ℝ)),\n  (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n    #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "blocked",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (U : Finset (ℝ × ℝ)),\n  (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n    #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s6.blocked",
+          "kind": "have",
+          "name": "blocked",
+          "span": {
+            "end_line": 155,
+            "start_line": 128
+          },
+          "uses": {
+            "defs": [
+              "Green70.Visible"
+            ],
+            "mathlib": [
+              {
+                "doc": "`Finset α` is the type of finite sets of elements of `α`.",
+                "name": "Finset",
+                "tags": []
+              },
+              {
+                "doc": "The convex hull of a set `s` is the minimal convex set that includes `s`.",
+                "name": "convexHull",
+                "tags": []
+              },
+              {
+                "doc": "A set is a collection of elements of some type `α`.",
+                "name": "Set",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": "`insert x xs` inserts the element `x` into the collection `xs`.",
+                "name": "Insert.insert",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.insert_subset",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_trans`.",
+                "name": "LE.le.trans",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.card_insert_of_notMem",
+                "tags": []
+              },
+              {
+                "doc": "Equality is transitive: if `a = b` and `b = c` then `a = c`.",
+                "name": "Eq.trans",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.coe_insert",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.pairwise_insert",
+                "tags": []
+              },
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (W : Finset (ℝ × ℝ)),\n  (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) ∧\n    (2 : ℕ) * m ≤ #W ∧\n      ((8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard < #W ^ (2 : ℕ) ∨\n        ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "W",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Finset (ℝ × ℝ)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hw",
+                "type": {
+                  "printed": "reliable",
+                  "text": "W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hsize",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) * m ≤ #W",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "deficit",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard < #W ^ (2 : ℕ) ∨\n  ∃ p ∈ P, p ∉ W ∧ (2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s6.s7",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 156,
+            "start_line": 156
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∑ j ∈ Finset.range #W, j / m ≤ {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n  ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "t",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∑ j ∈ Finset.range #W, j / m ≤ {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "b",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s6.s8",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 157,
+            "start_line": 157
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "lowT",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(8 : ℕ) * m * {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard < #W ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s6.s9",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 159,
+            "start_line": 159
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "**Alias** of `not_le_of_gt`.",
+                "name": "LT.lt.not_ge",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_trans`.",
+                "name": "LE.le.trans",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.mul_le_mul_left",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "p",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℝ × ℝ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hp",
+                "type": {
+                  "printed": "reliable",
+                  "text": "p ∈ P",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hout",
+                "type": {
+                  "printed": "reliable",
+                  "text": "p ∉ W",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "lowB",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(2 : ℕ) * m * {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard < #W",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s6.s10",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 161,
+            "start_line": 160
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "**Alias** of `not_le_of_gt`.",
+                "name": "LT.lt.not_ge",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_trans`.",
+                "name": "LE.le.trans",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.mul_le_mul_left",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "ℓ",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "ih",
+            "type": {
+              "printed": "reliable",
+              "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible ℓ P",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (n₀ : ℕ), ∀ (P : Finset (ℝ × ℝ)), n₀ ≤ #P → HasCollinear k P ∨ HasMutuallyVisible (ℓ + (1 : ℕ)) P",
+          "truncated": false
+        }
+      },
+      "id": "s6",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 161,
+        "start_line": 115
+      },
+      "uses": {
+        "defs": [
+          "Green70.HasCollinear"
+        ],
+        "mathlib": [
+          {
+            "doc": "The successor of a natural number `n`.",
+            "name": "Nat.succ",
+            "tags": []
+          },
+          {
+            "doc": "Returns the greater of its two arguments.",
+            "name": "Max.max",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "green-70"
+}

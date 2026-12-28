@@ -1,0 +1,139 @@
+{
+  "artifact_hash": "1212e84e2659d7a7364d35c83e264465c84381d202bc4a0f82334fd4ff094da9",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": {
+    "assembly": {
+      "artifact_hash": "7d2a1d3c26bf270d2242496392846197c125dae4c9c15a82601c1f39ee763a65",
+      "path": "attempts/20261227T013527Z-Ranbaixin-partial.lean"
+    },
+    "carried": {
+      "path": "attempts/20261227T013527Z-Ranbaixin-partial.2.proof",
+      "sha256": "4b044b60d71df4a6c2001fc2e89679da098c7566e7621d9378f573c9952f7d67"
+    },
+    "node_id": "lennon-pittel-conjecture"
+  },
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "7e02e6268b9b6e442b551b8db275baa72822f7b0b8bff47b1284cdc7e6309eac",
+  "graph_commit": "c7537560fc7cb7c0c7fe5587dfddb19c3c39ec14",
+  "graph_id": "lennon-pittel-conjecture",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "c7537560fc7cb7c0c7fe5587dfddb19c3c39ec14",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "lennon-pittel-conjecture--h2",
+  "precheck_attestation": {
+    "hash": "28b161f4d2703d4ed1d2e8a665f7047d4ca11b0b392bf3bcfdd1583f6737c326",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-27T02:06:00Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQJ/lCSNDGhXPBTK1krJ+69lE6t8L+A6rQYgWoKIMchWrh4hGjj\np6PqmGTL6CLLMUp6bv1bdchZk7PR9hzmz60g4=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "73846c0ca3df97f7739c368c2614fde4cff2febd1ebb65b931987e438d417280",
+  "steps": [
+    {
+      "diagnostic": null,
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "div-zero",
+              "location": "1 / ↑k",
+              "message": "division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "F n t ≤ 1",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "y < 1",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "3 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: div-zero at 1 / ↑k: division by a divisor that is not syntactically non-zero: Lean's / and % are total and give a junk value at 0"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

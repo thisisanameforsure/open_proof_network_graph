@@ -1,0 +1,344 @@
+{
+  "artifact": {
+    "hash": "eb846ab925d800e23a7a36e6a26096a0a04c94f35fa5bd9468b55a861cccfcc4",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "rectangles-pack-unit-square--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (N : ℕ), IsClosed (t N)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "cl",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (N : ℕ), IsClosed (t N)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n  (∀ (i : ℕ), x i ∈ A i) ∧ ∀ (i j : ℕ), i ≠ j → (x i, x j) ∈ B i j",
+              "truncated": false
+            }
+          },
+          "id": "s1.cl",
+          "kind": "have",
+          "name": "cl",
+          "span": {
+            "end_line": 47,
+            "start_line": 41
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set is closed if its complement is open",
+                "name": "IsClosed",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.ofPred_and",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.ofPred_forall",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "IsClosed.inter",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "isClosed_iInter",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "IsClosed.preimage",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "continuous_apply",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Continuous.prodMk",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (N : ℕ), t (N + (1 : ℕ)) ⊆ t N",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "decr",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (N : ℕ), t (N + (1 : ℕ)) ⊆ t N",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n  (∀ (i : ℕ), x i ∈ A i) ∧ ∀ (i j : ℕ), i ≠ j → (x i, x j) ∈ B i j",
+              "truncated": false
+            }
+          },
+          "id": "s1.decr",
+          "kind": "have",
+          "name": "decr",
+          "span": {
+            "end_line": 51,
+            "start_line": 48
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.lt_succ_of_lt",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(⋂ (i : ℕ), t i).Nonempty",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "x",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hx",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ∈ ⋂ (i : ℕ), t i",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n  (∀ (i : ℕ), x i ∈ A i) ∧ ∀ (i j : ℕ), i ≠ j → (x i, x j) ∈ B i j",
+              "truncated": false
+            }
+          },
+          "id": "s1.s3",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 53,
+            "start_line": 52
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Cantor's intersection theorem for sequences indexed by `ℕ`: the intersection of a decreasing sequence of nonempty compact closed sets is nonempty.",
+                "name": "IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "IsClosed.isCompact",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (i : ℕ), x ∈ t i",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (i : ℕ), x ∈ t i",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n  (∀ (i : ℕ), x i ∈ A i) ∧ ∀ (i j : ℕ), i ≠ j → (x i, x j) ∈ B i j",
+              "truncated": false
+            }
+          },
+          "id": "s1.h",
+          "kind": "have",
+          "name": "h",
+          "span": {
+            "end_line": 54,
+            "start_line": 54
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Set.mem_iInter",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(∀ (N : ℕ),\n    ∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n      (∀ i < N, x i ∈ A i) ∧ ∀ i < N, ∀ j < N, i ≠ j → (x i, x j) ∈ B i j) →\n  ∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n    (∀ (i : ℕ), x i ∈ A i) ∧ ∀ (i j : ℕ), i ≠ j → (x i, x j) ∈ B i j",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 57,
+        "start_line": 38
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The unit interval `[0,1]` in ℝ.",
+            "name": "unitInterval",
+            "tags": []
+          },
+          {
+            "doc": "The type of angles",
+            "name": "Real.Angle",
+            "tags": []
+          },
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n    (∀ (i : ℕ), x i ∈ A i) ∧ ∀ (i j : ℕ), i ≠ j → (x i, x j) ∈ B i j) →\n  ∀ (N : ℕ),\n    ∃ (x : ℕ → ((↑unitInterval : Type) × (↑unitInterval : Type)) × Angle),\n      (∀ i < N, x i ∈ A i) ∧ ∀ i < N, ∀ j < N, i ≠ j → (x i, x j) ∈ B i j",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 59,
+        "start_line": 58
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "rectangles-pack-unit-square"
+}

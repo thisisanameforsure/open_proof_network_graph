@@ -1,0 +1,24 @@
+schema: meta/v2
+id: oeis-218656-conjecture-4
+status: ready
+deps: []
+statement-hash: 383f958d4581f18ac3f0d104dc9cc2c5a3b94e60b17d72357fb87895f0c996d2
+origin: authored
+provenance:
+  author: upstream
+  model: null
+  source: null
+tutorial: false
+acknowledged_hazards:
+- checker: nat-sub
+  location: 2 * n + 1 - x
+  justification: '2 * n + 1 - x cannot truncate: the statement requires x ≤ n, so
+    2n + 1 - x ≥ n + 1 ≥ 2; it is the source''s y = 2n + 1 - x with x < y.'
+- checker: off-by-one-range
+  location: 1 ≤ n
+  justification: '''1 ≤ n'' is the source''s own range: the docstring reads ''the
+    count is positive for all $n \ge 1$ except for $2n + 1 \in \{5, 9\}$''.'
+- checker: off-by-one-range
+  location: 1 ≤ x
+  justification: '''1 ≤ x'' is the source''s $0 < x$ in ''write $2n + 1$ as $x + y$
+    with $0 < x < y$'' (and x ≤ n is x < y).'

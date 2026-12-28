@@ -1,0 +1,6 @@
+import Mathlib
+
+
+theorem witness : (∃ S : Set ℕ, ∀ d : ℕ, 0 < d → ∀ᶠ n : ℕ in Filter.atTop, n ∈ S → n+d ∉ S) := by
+  refine ⟨∅, ?_⟩
+  simp
