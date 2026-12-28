@@ -1,0 +1,1075 @@
+{
+  "artifact": {
+    "hash": "09601ad38d55619739abc50720a8e42ec76f631661eafede6b5bb37ea589fec6",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "green-28--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(x + d, y + d) ∈ S",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h0",
+            "type": {
+              "printed": "reliable",
+              "text": "(x + d, y + d) ∈ S",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "h0",
+      "kind": "have",
+      "name": "h0",
+      "span": {
+        "end_line": 87,
+        "start_line": 86
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_product",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(¬(i = x + d ∧ j = y + d) ∧ (i, j) ∈ S) ∧ x + d < i → (i, j) ∈ S ∧ x + d < i",
+              "truncated": false
+            }
+          },
+          "id": "fst.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 92,
+            "start_line": 92
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(i, j) ∈ S ∧ x + d < i → (¬(i = x + d ∧ j = y + d) ∧ (i, j) ∈ S) ∧ x + d < i",
+              "truncated": false
+            }
+          },
+          "id": "fst.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 94,
+            "start_line": 93
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "{p ∈ D | x + d < p.1} = {p ∈ S | x + d < p.1}",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "fst",
+            "type": {
+              "printed": "reliable",
+              "text": "{p ∈ D | x + d < p.1} = {p ∈ S | x + d < p.1}",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "fst",
+      "kind": "have",
+      "name": "fst",
+      "span": {
+        "end_line": 94,
+        "start_line": 88
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_erase",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ne_eq",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Prod.mk.injEq",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "(¬(i = x + d ∧ j = y + d) ∧ (i, j) ∈ A.product B ∧ i + j = x + y + (2 : ℤ) * d) ∧ ¬x + d < i →\n  ((i, j) ∈ A.product B ∧ i + j = x + y + (2 : ℤ) * d) ∧ y + d < j",
+              "truncated": false
+            }
+          },
+          "id": "snd.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 100,
+            "start_line": 99
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "((i, j) ∈ A.product B ∧ i + j = x + y + (2 : ℤ) * d) ∧ y + d < j →\n  (¬(i = x + d ∧ j = y + d) ∧ (i, j) ∈ A.product B ∧ i + j = x + y + (2 : ℤ) * d) ∧ ¬x + d < i",
+              "truncated": false
+            }
+          },
+          "id": "snd.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 102,
+            "start_line": 101
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "{p ∈ D | ¬x + d < p.1} = {p ∈ S | y + d < p.2}",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "snd",
+            "type": {
+              "printed": "reliable",
+              "text": "{p ∈ D | ¬x + d < p.1} = {p ∈ S | y + d < p.2}",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "snd",
+      "kind": "have",
+      "name": "snd",
+      "span": {
+        "end_line": 102,
+        "start_line": 95
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_filter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_erase",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "ne_eq",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Prod.mk.injEq",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "z + a (x + d) * b (y + d) = a x * b y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hz",
+            "type": {
+              "printed": "reliable",
+              "text": "z + a (x + d) * b (y + d) = a x * b y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "hz",
+      "kind": "have",
+      "name": "hz",
+      "span": {
+        "end_line": 105,
+        "start_line": 104
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A variant of `Finset.add_sum_erase` with the addition swapped.",
+            "name": "Finset.sum_erase_add",
+            "tags": []
+          },
+          {
+            "doc": "Equality is transitive: if `a = b` and `b = c` then `a = c`.",
+            "name": "Eq.trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < a x",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pa",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < a x",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "pa",
+      "kind": "have",
+      "name": "pa",
+      "span": {
+        "end_line": 106,
+        "start_line": 106
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < b y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pb",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < b y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "pb",
+      "kind": "have",
+      "name": "pb",
+      "span": {
+        "end_line": 107,
+        "start_line": 107
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < a (x + d)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pi",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < a (x + d)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "pi",
+      "kind": "have",
+      "name": "pi",
+      "span": {
+        "end_line": 108,
+        "start_line": 108
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(0 : ℝ) < b (y + d)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pj",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℝ) < b (y + d)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (z : ℝ),\n  z =\n      ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n        ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j ∧\n    z + a (x + d) * b (y + d) = a x * b y ∧\n      (3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z ∧ max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "pj",
+      "kind": "have",
+      "name": "pj",
+      "span": {
+        "end_line": 109,
+        "start_line": 109
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "z =\n  ∑ i ∈ A with x + d < i ∧ x + y + (2 : ℤ) * d - i ∈ B, a i * b y +\n    ∑ j ∈ B with y + d < j ∧ x + y + (2 : ℤ) * d - j ∈ A, a x * b j",
+          "truncated": false
+        }
+      },
+      "id": "s9",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 114,
+        "start_line": 111
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.sum_filter_add_sum_filter_not",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "congrArg₂",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(a (x + d) * b y + a x * b (y + d)) ^ (2 : ℕ) = (a x * b y) ^ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hsq",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(a (x + d) * b y + a x * b (y + d)) ^ (2 : ℕ) = (a x * b y) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z",
+              "truncated": false
+            }
+          },
+          "id": "s10.hsq",
+          "kind": "have",
+          "name": "hsq",
+          "span": {
+            "end_line": 115,
+            "start_line": 115
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Congruence in the function argument: if `a₁ = a₂` then `f a₁ = f a₂` for any (nondependent) function `f`.",
+                "name": "congrArg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(4 : ℝ) * (a (x + d) * b (y + d)) * (a x * b y) ≤ (a x * b y) ^ (2 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "nlinarith"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hmul",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(4 : ℝ) * (a (x + d) * b (y + d)) * (a x * b y) ≤ (a x * b y) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z",
+              "truncated": false
+            }
+          },
+          "id": "s10.hmul",
+          "kind": "have",
+          "name": "hmul",
+          "span": {
+            "end_line": 117,
+            "start_line": 116
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "sq_nonneg",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(0 : ℝ) < a x * b y",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hp",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) < a x * b y",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z",
+              "truncated": false
+            }
+          },
+          "id": "s10.hp",
+          "kind": "have",
+          "name": "hp",
+          "span": {
+            "end_line": 118,
+            "start_line": 118
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "**Alias** of `Left.mul_pos`.",
+                "name": "mul_pos",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(4 : ℝ) * (a (x + d) * b (y + d)) ≤ a x * b y",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hk",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(4 : ℝ) * (a (x + d) * b (y + d)) ≤ a x * b y",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z",
+              "truncated": false
+            }
+          },
+          "id": "s10.hk",
+          "kind": "have",
+          "name": "hk",
+          "span": {
+            "end_line": 120,
+            "start_line": 119
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "le_of_mul_le_mul_right",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_of_le_of_eq`.",
+                "name": "LE.le.trans_eq",
+                "tags": []
+              },
+              {
+                "doc": "Note that most of the lemmas about powers of two refer to it as `sq`.",
+                "name": "pow_two",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(3 : ℝ) * (a x * b y) ≤ (4 : ℝ) * z",
+          "truncated": false
+        }
+      },
+      "id": "s10",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 121,
+        "start_line": 115
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "a (x + d) < a x",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ai",
+                "type": {
+                  "printed": "reliable",
+                  "text": "a (x + d) < a x",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "max (a (x + d) * b y) (a x * b (y + d)) < z",
+              "truncated": false
+            }
+          },
+          "id": "s11.ai",
+          "kind": "have",
+          "name": "ai",
+          "span": {
+            "end_line": 124,
+            "start_line": 122
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "lt_of_mul_lt_mul_right",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_of_lt`.",
+                "name": "LT.lt.le",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `Left.mul_pos`.",
+                "name": "mul_pos",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "b (y + d) < b y",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "bj",
+                "type": {
+                  "printed": "reliable",
+                  "text": "b (y + d) < b y",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "max (a (x + d) * b y) (a x * b (y + d)) < z",
+              "truncated": false
+            }
+          },
+          "id": "s11.bj",
+          "kind": "have",
+          "name": "bj",
+          "span": {
+            "end_line": 127,
+            "start_line": 125
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "lt_of_mul_lt_mul_left",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_of_lt`.",
+                "name": "LT.lt.le",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `Left.mul_pos`.",
+                "name": "mul_pos",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "linarith"
+            ]
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "a (x + d) * b y < z",
+              "truncated": false
+            }
+          },
+          "id": "s11.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 129,
+            "start_line": 129
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_lt_mul_of_pos_right",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "linarith"
+            ]
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "a x * b (y + d) < z",
+              "truncated": false
+            }
+          },
+          "id": "s11.s4",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 130,
+            "start_line": 130
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mul_lt_mul_of_pos_left",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "max (a (x + d) * b y) (a x * b (y + d)) < z",
+          "truncated": false
+        }
+      },
+      "id": "s11",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 130,
+        "start_line": 122
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "max_lt",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "green-28"
+}

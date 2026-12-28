@@ -1,0 +1,398 @@
+{
+  "artifact": {
+    "hash": "88daf3c33ac518ec3e1b4f3cbbf3d604627e102583d8585520c931830aeb3444",
+    "kind": "partial",
+    "path": "attempts/20261227T012134Z-Ranbaixin-partial.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "flint-hills-series-converges",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "flint-hills-series-converges--h1",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (d : ℕ),\n  (0 : ℕ) < d →\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n        (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "separation",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (d : ℕ),\n  (0 : ℕ) < d →\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n        (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (d : ℕ),\n  (0 : ℕ) < d →\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n        (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s1.separation",
+              "kind": "hole",
+              "name": "separation",
+              "span": {
+                "end_line": 43,
+                "start_line": 41
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The real sine function, defined as the real part of the complex sine",
+                    "name": "Real.sin",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (d : ℕ),\n  (0 : ℕ) < d →\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n        (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 44,
+            "start_line": 38
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "flint-hills-series-converges--h2",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (g : ℕ → ℝ),\n  (∀ (d : ℕ),\n      (0 : ℕ) < d →\n        ∀ᶠ (n : ℕ) in Filter.atTop,\n          ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ) < (1 : ℝ) → (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * g (n + d) ^ (2 : ℕ)) →\n    ((Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))) ↔\n      ∀ (S : Set ℕ),\n        (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n          Summable (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "sparseTest",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (g : ℕ → ℝ),\n  (∀ (d : ℕ),\n      (0 : ℕ) < d →\n        ∀ᶠ (n : ℕ) in Filter.atTop,\n          ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ) < (1 : ℝ) → (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * g (n + d) ^ (2 : ℕ)) →\n    ((Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))) ↔\n      ∀ (S : Set ℕ),\n        (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n          Summable (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (g : ℕ → ℝ),\n  (∀ (d : ℕ),\n      (0 : ℕ) < d →\n        ∀ᶠ (n : ℕ) in Filter.atTop,\n          ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ) < (1 : ℝ) → (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * g (n + d) ^ (2 : ℕ)) →\n    ((Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))) ↔\n      ∀ (S : Set ℕ),\n        (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n          Summable (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))))",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s2.sparseTest",
+              "kind": "hole",
+              "name": "sparseTest",
+              "span": {
+                "end_line": 53,
+                "start_line": 48
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Summable f` means that `f` has some (infinite) sum with respect to `L`.",
+                    "name": "Summable",
+                    "tags": []
+                  },
+                  {
+                    "doc": "A set is a collection of elements of some type `α`.",
+                    "name": "Set",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Set.indicator s f a` is `f a` if `a ∈ s`, `0` otherwise.",
+                    "name": "Set.indicator",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (g : ℕ → ℝ),\n  (∀ (d : ℕ),\n      (0 : ℕ) < d →\n        ∀ᶠ (n : ℕ) in Filter.atTop,\n          ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ) < (1 : ℝ) → (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * g (n + d) ^ (2 : ℕ)) →\n    ((Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))) ↔\n      ∀ (S : Set ℕ),\n        (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n          Summable (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))))",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 54,
+            "start_line": 45
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": "flint-hills-series-converges--h3",
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∀ (S : Set ℕ),\n  (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n    Summable\n      (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)))",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "hole",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "spikes",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "∀ (S : Set ℕ),\n  (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n    Summable\n      (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)))",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∀ (S : Set ℕ),\n  (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n    Summable\n      (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)))",
+                  "truncated": false
+                }
+              },
+              "id": "pieces.s3.spikes",
+              "kind": "hole",
+              "name": "spikes",
+              "span": {
+                "end_line": 59,
+                "start_line": 58
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "A set is a collection of elements of some type `α`.",
+                    "name": "Set",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+                    "name": "Filter.atTop",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Summable f` means that `f` has some (infinite) sum with respect to `L`.",
+                    "name": "Summable",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`Set.indicator s f a` is `f a` if `a ∈ s`, `0` otherwise.",
+                    "name": "Set.indicator",
+                    "tags": []
+                  },
+                  {
+                    "doc": "The real sine function, defined as the real part of the complex sine",
+                    "name": "Real.sin",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (S : Set ℕ),\n  (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n    Summable\n      (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)))",
+              "truncated": false
+            }
+          },
+          "id": "pieces.s3",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 60,
+            "start_line": 55
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "(∀ (d : ℕ),\n    (0 : ℕ) < d →\n      ∀ᶠ (n : ℕ) in Filter.atTop,\n        ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n          (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)) ∧\n  (∀ (g : ℕ → ℝ),\n      (∀ (d : ℕ),\n          (0 : ℕ) < d →\n            ∀ᶠ (n : ℕ) in Filter.atTop,\n              ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ) < (1 : ℝ) →\n                (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * g (n + d) ^ (2 : ℕ)) →\n        ((Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))) ↔\n          ∀ (S : Set ℕ),\n            (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n              Summable (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))))) ∧\n    ∀ (S : Set ℕ),\n      (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n        Summable\n          (S.indicator fun (n : ℕ) =>\n            (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "pieces",
+            "type": {
+              "printed": "reliable",
+              "text": "(∀ (d : ℕ),\n    (0 : ℕ) < d →\n      ∀ᶠ (n : ℕ) in Filter.atTop,\n        ((↑n : ℝ) + (1 : ℝ)) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) < (1 : ℝ) →\n          (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * Real.sin ((↑(n + d) : ℝ) + (1 : ℝ)) ^ (2 : ℕ)) ∧\n  (∀ (g : ℕ → ℝ),\n      (∀ (d : ℕ),\n          (0 : ℕ) < d →\n            ∀ᶠ (n : ℕ) in Filter.atTop,\n              ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ) < (1 : ℝ) →\n                (1 : ℝ) ≤ ((↑(n + d) : ℝ) + (1 : ℝ)) * g (n + d) ^ (2 : ℕ)) →\n        ((Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))) ↔\n          ∀ (S : Set ℕ),\n            (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n              Summable (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))))) ∧\n    ∀ (S : Set ℕ),\n      (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n        Summable\n          (S.indicator fun (n : ℕ) =>\n            (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ))",
+          "truncated": false
+        }
+      },
+      "id": "pieces",
+      "kind": "have",
+      "name": "pieces",
+      "span": {
+        "end_line": 60,
+        "start_line": 26
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`atTop` is the filter representing the limit `→ ∞` on an ordered set.",
+            "name": "Filter.atTop",
+            "tags": []
+          },
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          },
+          {
+            "doc": "`Summable f` means that `f` has some (infinite) sum with respect to `L`.",
+            "name": "Summable",
+            "tags": []
+          },
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "`Set.indicator s f a` is `f a` if `a ∈ s`, `0` otherwise.",
+            "name": "Set.indicator",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * Real.sin ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 61,
+        "start_line": 61
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The real sine function, defined as the real part of the complex sine",
+            "name": "Real.sin",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "flint-hills-series-converges"
+}
