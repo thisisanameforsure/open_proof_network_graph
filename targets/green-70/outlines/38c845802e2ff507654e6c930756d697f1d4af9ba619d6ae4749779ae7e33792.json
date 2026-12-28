@@ -1,0 +1,55 @@
+{
+  "artifact": {
+    "hash": "38c845802e2ff507654e6c930756d697f1d4af9ba619d6ae4749779ae7e33792",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "green-70--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (P : Finset (ℝ × ℝ)) (m : ℕ),\n  (1 : ℕ) ≤ m →\n    (∀ (U : Finset (ℝ × ℝ)),\n        (U ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑U : Set (ℝ × ℝ)) → x ∈ U) →\n          #U = m → ∀ p ∈ P, p ∉ U → ∃ q ∈ U, ¬Visible P p q) →\n      ∀ (W : Finset (ℝ × ℝ)),\n        (W ⊆ P ∧ ∀ x ∈ P, x ∈ (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) (↑W : Set (ℝ × ℝ)) → x ∈ W) →\n          ∑ j ∈ Finset.range #W, j / m ≤\n              {T : Finset (ℝ × ℝ) | T ⊆ W ∧ #T = (3 : ℕ) ∧ Collinear ℝ (↑T : Set (ℝ × ℝ))}.ncard ∧\n            ∀ p ∈ P, p ∉ W → #W / m ≤ {q : ℝ × ℝ | q ∈ W ∧ ¬Visible P p q}.ncard",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 288,
+        "start_line": 287
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "green-70"
+}

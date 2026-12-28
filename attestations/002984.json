@@ -1,0 +1,158 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "f5a40074e73250af944f992ac945da0466a3265013bf0e3200169e743d689de5",
+  "graph_commit": "f39029d5a21db9d38ed51f46ddbf176854c2fdd1",
+  "graph_id": "erdos-120",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "f39029d5a21db9d38ed51f46ddbf176854c2fdd1",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "erdos-120",
+  "precheck_attestation": {
+    "hash": "86dfe5c493a3dff9b4baa960ce61b0a20ae87990adc87c95d4990c01ff6c49d7",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-27T20:11:32Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQLswMt8SRRDaV4uBZzlwEDIQ2/AemG4hl6x/pKWIHyLXqTivDn\npjBQxt8Zb0ojzIwHTJRVJv+an3HHnbsvf6mgA=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "78d7c8defbd7b08f29ae5f7ee0efc075d2e9618ea3aff11fedb14e435e79fa0a",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261227T192442Z-Ranbaixin-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261227T192442Z-Ranbaixin-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "hole-proofs",
+        "details": {
+          "holes": [
+            "controlledChains",
+            "proportionalGaps",
+            "gappedCase"
+          ],
+          "kind": "partial",
+          "proofs": [
+            {
+              "hole": "controlledChains",
+              "node": "erdos-120--h1",
+              "path": "attempts/20261227T192442Z-Ranbaixin-partial.1.proof",
+              "proof_sha256": "274efbffea0a9f6b333a3ad7decc37925cea066d037f59bf7d1b80ad75d4842f",
+              "sha256": "146fc485daa5682456b97b85ca23785116540026260635ef23bd507532fc5cb1"
+            },
+            {
+              "hole": "proportionalGaps",
+              "node": "erdos-120--h2",
+              "path": "attempts/20261227T192442Z-Ranbaixin-partial.2.proof",
+              "proof_sha256": "f6568c4235307116ed72fa9c334cb24bd2737f6280f3b9344482a8ebcc4b65fa",
+              "sha256": "ece7952f9d04ee4d723689fd739d28463e079d54d23dfbcbead10f322be29aee"
+            }
+          ]
+        },
+        "message": "partial: Opn.erdos_120 declares ∀ (A : Set ℝ), A.Infinite → Erdos120.Erdos120For A; 3 hole(s); 2 hole(s) carry a proof, each built and replayed as the node its hole becomes (F32-R3)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": null,
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "controlledChains",
+              "path": "attempts/20261227T192442Z-Ranbaixin-partial.1.witness",
+              "sha256": "0fa25bbddfc1eb022cd7c0be0639e5ca780064b2a8a958a79f9fc9848dff1d3f"
+            },
+            {
+              "hole": "proportionalGaps",
+              "path": "attempts/20261227T192442Z-Ranbaixin-partial.2.witness",
+              "sha256": "95582487da084b8af210919e7be05b898d606b586f05ee7a1c05550aec50fbe6"
+            },
+            {
+              "hole": "gappedCase",
+              "path": "attempts/20261227T192442Z-Ranbaixin-partial.3.witness",
+              "sha256": "ea0aeeccae2fb3d1aceb0be5fd9a5cd59dc67f034c1bf9c72e068f86fc5b692c"
+            }
+          ]
+        },
+        "message": "3 of 3 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

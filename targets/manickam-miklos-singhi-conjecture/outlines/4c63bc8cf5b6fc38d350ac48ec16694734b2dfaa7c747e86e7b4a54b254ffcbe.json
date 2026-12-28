@@ -1,0 +1,949 @@
+{
+  "artifact": {
+    "hash": "4c63bc8cf5b6fc38d350ac48ec16694734b2dfaa7c747e86e7b4a54b254ffcbe",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "manickam-miklos-singhi-conjecture--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "G ⊆ U",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hsub",
+            "type": {
+              "printed": "reliable",
+              "text": "G ⊆ U",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * n.choose k * (n - k).choose k + (n - k) * ∑ S ∈ G, #({T ∈ G | Disjoint S T}) ≤ n * #G * (n - k).choose k",
+          "truncated": false
+        }
+      },
+      "id": "hsub",
+      "kind": "have",
+      "name": "hsub",
+      "span": {
+        "end_line": 28,
+        "start_line": 28
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "#T = k",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ht'",
+                "type": {
+                  "printed": "reliable",
+                  "text": "#T = k",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "#({S ∈ U | Disjoint S T}) = (n - k).choose k",
+              "truncated": false
+            }
+          },
+          "id": "hcol.ht'",
+          "kind": "have",
+          "name": "ht'",
+          "span": {
+            "end_line": 31,
+            "start_line": 31
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_powersetCard",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "{S ∈ U | Disjoint S T} = powersetCard k Tᶜ",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "eq",
+                "type": {
+                  "printed": "reliable",
+                  "text": "{S ∈ U | Disjoint S T} = powersetCard k Tᶜ",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "#({S ∈ U | Disjoint S T}) = (n - k).choose k",
+              "truncated": false
+            }
+          },
+          "id": "hcol.eq",
+          "kind": "have",
+          "name": "eq",
+          "span": {
+            "end_line": 34,
+            "start_line": 32
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": "Two elements of a lattice are disjoint if their inf is the bottom element.",
+                "name": "Disjoint",
+                "tags": []
+              },
+              {
+                "doc": "Given an integer `n` and a finset `s`, then `powersetCard n s` is the finset of subsets of `s` of cardinality `n`.",
+                "name": "Finset.powersetCard",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.mem_powersetCard",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.subset_compl_iff_disjoint_right",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "and_comm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ T ∈ G, #({S ∈ U | Disjoint S T}) = (n - k).choose k",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hcol",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ T ∈ G, #({S ∈ U | Disjoint S T}) = (n - k).choose k",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * n.choose k * (n - k).choose k + (n - k) * ∑ S ∈ G, #({T ∈ G | Disjoint S T}) ≤ n * #G * (n - k).choose k",
+          "truncated": false
+        }
+      },
+      "id": "hcol",
+      "kind": "have",
+      "name": "hcol",
+      "span": {
+        "end_line": 35,
+        "start_line": 29
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+            "name": "Finset.filter",
+            "tags": []
+          },
+          {
+            "doc": "Two elements of a lattice are disjoint if their inf is the bottom element.",
+            "name": "Disjoint",
+            "tags": []
+          },
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          },
+          {
+            "doc": "**Formula for the Number of Combinations**",
+            "name": "Finset.card_powersetCard",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.card_compl",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Fintype.card_fin",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∑ S ∈ U, f S = ∑ S ∈ U, ∑ T ∈ G, if Disjoint S T then (1 : ℕ) else (0 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "simp"
+            ]
+          },
+          "goal": null,
+          "id": "total.s1",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 39,
+            "start_line": 38
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Two elements of a lattice are disjoint if their inf is the bottom element.",
+                "name": "Disjoint",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_boole",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(∑ S ∈ U, ∑ T ∈ G, if Disjoint S T then (1 : ℕ) else (0 : ℕ)) =\n  ∑ T ∈ G, ∑ S ∈ U, if Disjoint S T then (1 : ℕ) else (0 : ℕ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "total.s2",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 40,
+            "start_line": 40
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Two elements of a lattice are disjoint if their inf is the bottom element.",
+                "name": "Disjoint",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_comm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "total.s3",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 45,
+            "start_line": 41
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+                "name": "Nat.choose",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_congr",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Finset.sum_boole",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Nat.cast_id",
+                "tags": []
+              },
+              {
+                "doc": "`Finset.filter p s` is the set of elements of `s` that satisfy `p`.",
+                "name": "Finset.filter",
+                "tags": []
+              },
+              {
+                "doc": "Two elements of a lattice are disjoint if their inf is the bottom element.",
+                "name": "Disjoint",
+                "tags": []
+              },
+              {
+                "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+                "name": "Finset.card",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": null,
+          "id": "total.s4",
+          "kind": "calc",
+          "name": null,
+          "span": {
+            "end_line": 46,
+            "start_line": 46
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Finset.sum_const",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "smul_eq_mul",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∑ S ∈ U, f S = #G * (n - k).choose k",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "total",
+            "type": {
+              "printed": "reliable",
+              "text": "∑ S ∈ U, f S = #G * (n - k).choose k",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * n.choose k * (n - k).choose k + (n - k) * ∑ S ∈ G, #({T ∈ G | Disjoint S T}) ≤ n * #G * (n - k).choose k",
+          "truncated": false
+        }
+      },
+      "id": "total",
+      "kind": "have",
+      "name": "total",
+      "span": {
+        "end_line": 46,
+        "start_line": 36
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(n - k - (1 : ℕ) + (1 : ℕ)) * (n - k - (1 : ℕ)).choose (k - (1 : ℕ)) =\n  (n - k - (1 : ℕ) + (1 : ℕ)).choose (k - (1 : ℕ) + (1 : ℕ)) * (k - (1 : ℕ) + (1 : ℕ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(n - k - (1 : ℕ) + (1 : ℕ)) * (n - k - (1 : ℕ)).choose (k - (1 : ℕ)) =\n  (n - k - (1 : ℕ) + (1 : ℕ)).choose (k - (1 : ℕ) + (1 : ℕ)) * (k - (1 : ℕ) + (1 : ℕ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(n - k) * c = d * k",
+              "truncated": false
+            }
+          },
+          "id": "recid.h",
+          "kind": "have",
+          "name": "h",
+          "span": {
+            "end_line": 50,
+            "start_line": 50
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.add_one_mul_choose_eq",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "(n - k) * c = d * k",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "recid",
+            "type": {
+              "printed": "reliable",
+              "text": "(n - k) * c = d * k",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * n.choose k * (n - k).choose k + (n - k) * ∑ S ∈ G, #({T ∈ G | Disjoint S T}) ≤ n * #G * (n - k).choose k",
+          "truncated": false
+        }
+      },
+      "id": "recid",
+      "kind": "have",
+      "name": "recid",
+      "span": {
+        "end_line": 52,
+        "start_line": 49
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Nat.sub_add_cancel",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "#(U \\ G) * c ≤ ∑ S ∈ U \\ G, f S",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hlow",
+            "type": {
+              "printed": "reliable",
+              "text": "#(U \\ G) * c ≤ ∑ S ∈ U \\ G, f S",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * n.choose k * (n - k).choose k + (n - k) * ∑ S ∈ G, #({T ∈ G | Disjoint S T}) ≤ n * #G * (n - k).choose k",
+          "truncated": false
+        }
+      },
+      "id": "hlow",
+      "kind": "have",
+      "name": "hlow",
+      "span": {
+        "end_line": 55,
+        "start_line": 53
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "smul_eq_mul",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.sum_const",
+            "tags": []
+          },
+          {
+            "doc": "In an ordered additive commutative monoid, if each summand `f i` of one finite sum is less than or equal to the corresponding summand `g i` of another finite sum, then `∑ i ∈ s, f i ≤ ∑ i ∈ s, g i`.",
+            "name": "Finset.sum_le_sum",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.mem_sdiff",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "#(U \\ G) * c + ∑ S ∈ G, f S ≤ #G * d",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "joined",
+            "type": {
+              "printed": "reliable",
+              "text": "#(U \\ G) * c + ∑ S ∈ G, f S ≤ #G * d",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * n.choose k * (n - k).choose k + (n - k) * ∑ S ∈ G, #({T ∈ G | Disjoint S T}) ≤ n * #G * (n - k).choose k",
+          "truncated": false
+        }
+      },
+      "id": "joined",
+      "kind": "have",
+      "name": "joined",
+      "span": {
+        "end_line": 58,
+        "start_line": 56
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.sum_sdiff",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.add_le_add_right",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "#(U \\ G) + #G = n.choose k",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "chunks",
+            "type": {
+              "printed": "reliable",
+              "text": "#(U \\ G) + #G = n.choose k",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "k * n.choose k * (n - k).choose k + (n - k) * ∑ S ∈ G, #({T ∈ G | Disjoint S T}) ≤ n * #G * (n - k).choose k",
+          "truncated": false
+        }
+      },
+      "id": "chunks",
+      "kind": "have",
+      "name": "chunks",
+      "span": {
+        "end_line": 61,
+        "start_line": 59
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": "`choose n k` is the number of `k`-element subsets in an `n`-element set.",
+            "name": "Nat.choose",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Finset.card_sdiff_add_card_eq_card",
+            "tags": []
+          },
+          {
+            "doc": "**Formula for the Number of Combinations**",
+            "name": "Finset.card_powersetCard",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "k * n.choose k * d + (n - k) * ∑ S ∈ G, f S = #(U \\ G) * ((n - k) * c) + (n - k) * ∑ S ∈ G, f S + k * #G * d",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s8",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 66,
+        "start_line": 64
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "ring"
+        ]
+      },
+      "goal": null,
+      "id": "s9",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 67,
+        "start_line": 67
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "(n - k) * (#(U \\ G) * c + ∑ S ∈ G, f S) + k * #G * d ≤ (n - k) * (#G * d) + k * #G * d",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s10",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 68,
+        "start_line": 68
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.add_le_add_right",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Nat.mul_le_mul_left",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "automation",
+        "tactics": [
+          "ring"
+        ]
+      },
+      "goal": null,
+      "id": "s11",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 69,
+        "start_line": 69
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`s.card` is the number of elements of `s`, aka its cardinality.",
+            "name": "Finset.card",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "s12",
+      "kind": "calc",
+      "name": null,
+      "span": {
+        "end_line": 70,
+        "start_line": 70
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Nat.sub_add_cancel",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "manickam-miklos-singhi-conjecture"
+}
