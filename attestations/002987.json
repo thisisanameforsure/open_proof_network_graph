@@ -1,0 +1,115 @@
+{
+  "artifact_hash": "d5553e3bd44239757ec291bb32abb6c1b1de29393c0ddeac8105b1d8174b3e42",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "5eafb028fc7905710364cace206c0e95a5ae53da6a2630a8cda66b578e9af61e",
+  "graph_commit": "fb9bb920f34f4079a50ead5087810c1b093a7bc2",
+  "graph_id": "oeis-179524-conjecture4",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "fb9bb920f34f4079a50ead5087810c1b093a7bc2",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "oeis-179524-conjecture4",
+  "precheck_attestation": {
+    "hash": "b99a3010a97341b4a88b5f1f3a8656d26adddf22190414f48bb5e7be6513b9ec",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "pr-approval",
+    "reference": null,
+    "reviewer": "thisisanameforsure"
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-28T20:50:47Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQGU8/h0/+e6XnTIIJkab/zM0UazUdHuaTt5ZMYEhgl1QGM59OO\nYz7Vz2wEGuWjjddCBhd462nuc3D8HndEnfngg=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "e43316674f4577cdde38d4c0312a939e1f58e043334e8e1204c6652aef518603",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "off-by-one-range",
+              "justification": "verbatim range from the docstring: 'Σ_{k=0}^{n-1}(20k+17)a(k) ≡ 0 (mod n) for all n = 1, 2, 3, …'.",
+              "location": "1 ≤ n"
+            }
+          ]
+        },
+        "message": "1 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
