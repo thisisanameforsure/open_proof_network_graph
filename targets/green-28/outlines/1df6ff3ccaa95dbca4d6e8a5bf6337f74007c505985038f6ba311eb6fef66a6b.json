@@ -1,0 +1,2004 @@
+{
+  "artifact": {
+    "hash": "1df6ff3ccaa95dbca4d6e8a5bf6337f74007c505985038f6ba311eb6fef66a6b",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "green-28--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "A.Nonempty",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hA",
+            "type": {
+              "printed": "reliable",
+              "text": "A.Nonempty",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "hA",
+      "kind": "have",
+      "name": "hA",
+      "span": {
+        "end_line": 637,
+        "start_line": 637
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+            "name": "Finset.Nonempty",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Finite.toFinset_nonempty",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "PMF.support_nonempty",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "B.Nonempty",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hB",
+            "type": {
+              "printed": "reliable",
+              "text": "B.Nonempty",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "hB",
+      "kind": "have",
+      "name": "hB",
+      "span": {
+        "end_line": 638,
+        "start_line": 638
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The property `s.Nonempty` expresses the fact that the finset `s` is not empty.",
+            "name": "Finset.Nonempty",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Finite.toFinset_nonempty",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "PMF.support_nonempty",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "x ∈ A",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hx",
+            "type": {
+              "printed": "reliable",
+              "text": "x ∈ A",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "hx",
+      "kind": "have",
+      "name": "hx",
+      "span": {
+        "end_line": 643,
+        "start_line": 643
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.min'_mem",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "y ∈ B",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hy",
+            "type": {
+              "printed": "reliable",
+              "text": "y ∈ B",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "hy",
+      "kind": "have",
+      "name": "hy",
+      "span": {
+        "end_line": 644,
+        "start_line": 644
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.min'_mem",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ i ∈ A, x ≤ i",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hxmin",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ i ∈ A, x ≤ i",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "hxmin",
+      "kind": "have",
+      "name": "hxmin",
+      "span": {
+        "end_line": 645,
+        "start_line": 645
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.min'_le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ j ∈ B, y ≤ j",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hymin",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ j ∈ B, y ≤ j",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "hymin",
+      "kind": "have",
+      "name": "hymin",
+      "span": {
+        "end_line": 646,
+        "start_line": 646
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Finset.min'_le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ i ∈ A, (0 : ℝ) < a i",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "ha",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ i ∈ A, (0 : ℝ) < a i",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "ha",
+      "kind": "have",
+      "name": "ha",
+      "span": {
+        "end_line": 647,
+        "start_line": 647
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ j ∈ B, (0 : ℝ) < b j",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hb",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ j ∈ B, (0 : ℝ) < b j",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "hb",
+      "kind": "have",
+      "name": "hb",
+      "span": {
+        "end_line": 648,
+        "start_line": 648
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (w : ℝ),\n  ∀ i ∈ sx.toFinset,\n    ∀ j ∈ sy.toFinset,\n      ∑ p ∈ sx.toFinset ×ˢ sy.toFinset with p.1 + p.2 = i + j,\n          ((X : ℤ → ENNReal) p.1).toReal * ((Y : ℤ → ENNReal) p.2).toReal =\n        w",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "w",
+            "type": {
+              "printed": "reliable",
+              "text": "ℝ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hw",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ i ∈ sx.toFinset,\n  ∀ j ∈ sy.toFinset,\n    ∑ p ∈ sx.toFinset ×ˢ sy.toFinset with p.1 + p.2 = i + j,\n        ((X : ℤ → ENNReal) p.1).toReal * ((Y : ℤ → ENNReal) p.2).toReal =\n      w",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "s9",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 649,
+        "start_line": 649
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hn",
+            "type": {
+              "printed": "reliable",
+              "text": "(∀ i ∈ A, a i = a x) ∧ ∀ j ∈ B, b j = b y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "IsUniformOnSupport X ∧ IsUniformOnSupport Y ∨\n  ∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n    (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n      (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n        (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n          (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n            ((x ∈ A ∧\n                  y ∈ B ∧\n                    x + d ∈ A ∧\n                      y + d ∈ B ∧\n                        (0 : ℤ) < d ∧\n                          (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                            (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                              a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n                u ∈ A ∧\n                  v ∈ B ∧\n                    (∀ i ∈ A, i ≤ u) ∧\n                      (∀ j ∈ B, j ≤ v) ∧\n                        (0 : ℤ) < e ∧\n                          d ≠ e ∧\n                            u - x ≠ v - y ∧\n                              d + e ≤ min (u - x) (v - y) ∧\n                                u - e ∈ A ∧\n                                  v - e ∈ B ∧\n                                    (∀ (r : ℤ),\n                                        (0 : ℤ) < r →\n                                          x + r ∈ A →\n                                            y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                      (∀ (s : ℤ),\n                                          (0 : ℤ) < s →\n                                            u - s ∈ A →\n                                              v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                        (v - y < u - x →\n                                            max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                                {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                              {i ∈ ",
+          "truncated": true
+        }
+      },
+      "id": "s10",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 651,
+        "start_line": 651
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Or.inl` is \"left injection\" into an `Or`.",
+            "name": "Or.inl",
+            "tags": []
+          },
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "glCells A B a b w",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "cells",
+            "type": {
+              "printed": "reliable",
+              "text": "glCells A B a b w",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "cells",
+      "kind": "have",
+      "name": "cells",
+      "span": {
+        "end_line": 653,
+        "start_line": 653
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x ≤ i",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ≤ i",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "i = x ∧ j = y",
+              "truncated": false
+            }
+          },
+          "id": "hbase.s1",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 657,
+            "start_line": 657
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "y ≤ j",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "y ≤ j",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "i = x ∧ j = y",
+              "truncated": false
+            }
+          },
+          "id": "hbase.s2",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 658,
+            "start_line": 658
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "a x * b y = w",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hbase",
+            "type": {
+              "printed": "reliable",
+              "text": "a x * b y = w",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "hbase",
+      "kind": "have",
+      "name": "hbase",
+      "span": {
+        "end_line": 659,
+        "start_line": 654
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (d : ℤ) (e : ℤ),\n  (0 : ℤ) < d ∧\n    (0 : ℤ) < e ∧\n      d ≠ e ∧\n        A.max' hA - A.min' hA ≠ B.max' hB - B.min' hB ∧\n          d + e ≤ min (A.max' hA - A.min' hA) (B.max' hB - B.min' hB) ∧\n            A.min' hA + d ∈ A ∧\n              B.min' hB + d ∈ B ∧\n                A.max' hA - e ∈ A ∧\n                  B.max' hB - e ∈ B ∧\n                    (∀ (r : ℤ),\n                        (0 : ℤ) < r →\n                          A.min' hA + r ∈ A →\n                            B.min' hB + r ∈ B →\n                              d ≤ r ∧\n                                r + e ≤ min (A.max' hA - A.min' hA) (B.max' hB - B.min' hB) ∧\n                                  A.max' hA - r ∉ A ∧ B.max' hB - r ∉ B) ∧\n                      ∀ (s : ℤ),\n                        (0 : ℤ) < s →\n                          A.max' hA - s ∈ A →\n                            B.max' hB - s ∈ B →\n                              e ≤ s ∧\n                                d + s ≤ min (A.max' hA - A.min' hA) (B.max' hB - B.min' hB) ∧\n                                  A.min' hA + s ∉ A ∧ B.min' hB + s ∉ B",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "d",
+            "type": {
+              "printed": "reliable",
+              "text": "ℤ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "e",
+            "type": {
+              "printed": "reliable",
+              "text": "ℤ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hd",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℤ) < d",
+              "truncated": false
+            }
+          },
+          {
+            "name": "he",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℤ) < e",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hde",
+            "type": {
+              "printed": "reliable",
+              "text": "d ≠ e",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hne",
+            "type": {
+              "printed": "reliable",
+              "text": "A.max' hA - A.min' hA ≠ B.max' hB - B.min' hB",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hs",
+            "type": {
+              "printed": "reliable",
+              "text": "d + e ≤ min (A.max' hA - A.min' hA) (B.max' hB - B.min' hB)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "had",
+            "type": {
+              "printed": "reliable",
+              "text": "A.min' hA + d ∈ A",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hbd",
+            "type": {
+              "printed": "reliable",
+              "text": "B.min' hB + d ∈ B",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hae",
+            "type": {
+              "printed": "reliable",
+              "text": "A.max' hA - e ∈ A",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hbe",
+            "type": {
+              "printed": "reliable",
+              "text": "B.max' hB - e ∈ B",
+              "truncated": false
+            }
+          },
+          {
+            "name": "low",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (r : ℤ),\n  (0 : ℤ) < r →\n    A.min' hA + r ∈ A →\n      B.min' hB + r ∈ B →\n        d ≤ r ∧ r + e ≤ min (A.max' hA - A.min' hA) (B.max' hB - B.min' hB) ∧ A.max' hA - r ∉ A ∧ B.max' hB - r ∉ B",
+              "truncated": false
+            }
+          },
+          {
+            "name": "high",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (s : ℤ),\n  (0 : ℤ) < s →\n    A.max' hA - s ∈ A →\n      B.max' hB - s ∈ B →\n        e ≤ s ∧ d + s ≤ min (A.max' hA - A.min' hA) (B.max' hB - B.min' hB) ∧ A.min' hA + s ∉ A ∧ B.min' hB + s ∉ B",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "s13",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 661,
+        "start_line": 660
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (d : ℤ) (e : ℤ),\n  ((0 : ℤ) < d ∧\n      (0 : ℤ) < e ∧\n        d ≠ e ∧\n          A.max' hA - A.min' hA ≠ B.max' hB - B.min' hB ∧\n            d + e ≤ A.max' hA - A.min' hA ∧\n              d + e ≤ B.max' hB - B.min' hB ∧\n                A.min' hA + d ∈ A ∧\n                  B.min' hB + d ∈ B ∧\n                    A.max' hA - e ∈ A ∧\n                      B.max' hB - e ∈ B ∧\n                        A.max' hA - d ∉ A ∧ B.max' hB - d ∉ B ∧ A.min' hA + e ∉ A ∧ B.min' hB + e ∉ B) ∧\n    a (A.min' hA + d) ≠ a (A.min' hA) ∧\n      b (B.min' hB + d) ≠ b (B.min' hB) ∧\n        (∀ i ∈ A, a i ≠ a (A.min' hA) → A.min' hA + d ≤ i ∧ i ≤ A.max' hA - e) ∧\n          ∀ j ∈ B, b j ≠ b (B.min' hB) → B.min' hB + d ≤ j ∧ j ≤ B.max' hB - e",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "δ",
+            "type": {
+              "printed": "reliable",
+              "text": "ℤ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "ε",
+            "type": {
+              "printed": "reliable",
+              "text": "ℤ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hδ",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℤ) < δ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "(0 : ℤ) < ε",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "δ ≠ ε",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "A.max' hA - A.min' hA ≠ B.max' hB - B.min' hB",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "δ + ε ≤ A.max' hA - A.min' hA",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "δ + ε ≤ B.max' hB - B.min' hB",
+              "truncated": false
+            }
+          },
+          {
+            "name": "haδ",
+            "type": {
+              "printed": "reliable",
+              "text": "A.min' hA + δ ∈ A",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hbδ",
+            "type": {
+              "printed": "reliable",
+              "text": "B.min' hB + δ ∈ B",
+              "truncated": false
+            }
+          },
+          {
+            "name": "right✝",
+            "type": {
+              "printed": "reliable",
+              "text": "A.max' hA - ε ∈ A ∧ B.max' hB - ε ∈ B ∧ A.max' hA - δ ∉ A ∧ B.max' hB - δ ∉ B ∧ A.min' hA + ε ∉ A ∧ B.min' hB + ε ∉ B",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "a (A.min' hA + δ) ≠ a (A.min' hA)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "left✝",
+            "type": {
+              "printed": "reliable",
+              "text": "b (B.min' hB + δ) ≠ b (B.min' hB)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "pa",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ i ∈ A, a i ≠ a (A.min' hA) → A.min' hA + δ ≤ i ∧ i ≤ A.max' hA - ε",
+              "truncated": false
+            }
+          },
+          {
+            "name": "pb",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ j ∈ B, b j ≠ b (B.min' hB) → B.min' hB + δ ≤ j ∧ j ≤ B.max' hB - ε",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "s14",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 667,
+        "start_line": 666
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "d ≤ δ",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "dle",
+            "type": {
+              "printed": "reliable",
+              "text": "d ≤ δ",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "dle",
+      "kind": "have",
+      "name": "dle",
+      "span": {
+        "end_line": 668,
+        "start_line": 668
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x + δ ≤ i",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "q",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x + δ ≤ i",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "frontA.q",
+          "kind": "have",
+          "name": "q",
+          "span": {
+            "end_line": 672,
+            "start_line": 672
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ i ∈ A, i < x + d → a i = a x",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "frontA",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ i ∈ A, i < x + d → a i = a x",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "frontA",
+      "kind": "have",
+      "name": "frontA",
+      "span": {
+        "end_line": 673,
+        "start_line": 669
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "y + δ ≤ j",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "q",
+                "type": {
+                  "printed": "reliable",
+                  "text": "y + δ ≤ j",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "frontB.q",
+          "kind": "have",
+          "name": "q",
+          "span": {
+            "end_line": 677,
+            "start_line": 677
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ j ∈ B, j < y + d → b j = b y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "frontB",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ j ∈ B, j < y + d → b j = b y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "frontB",
+      "kind": "have",
+      "name": "frontB",
+      "span": {
+        "end_line": 678,
+        "start_line": 674
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x ≤ i",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ≤ i",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "split.s1",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 683,
+            "start_line": 683
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "y ≤ j",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "y ≤ j",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "split.s2",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 684,
+            "start_line": 684
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "a i * b j = w",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "full",
+                "type": {
+                  "printed": "reliable",
+                  "text": "a i * b j = w",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "split.full",
+          "kind": "have",
+          "name": "full",
+          "span": {
+            "end_line": 686,
+            "start_line": 685
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x + d = i ∧ y = j",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x + d = i ∧ y = j",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "split.s4",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 687,
+            "start_line": 687
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              },
+              {
+                "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+                "name": "Eq.symm",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "a (x + d) * b y + a x * b (y + d) = a x * b y",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "split",
+            "type": {
+              "printed": "reliable",
+              "text": "a (x + d) * b y + a x * b (y + d) = a x * b y",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (A : Finset ℤ) (B : Finset ℤ) (a : ℤ → ℝ) (b : ℤ → ℝ) (x : ℤ) (y : ℤ) (d : ℤ) (u : ℤ) (v : ℤ) (e : ℤ),\n  (∀ (i : ℤ), i ∈ A ↔ i ∈ X.support) ∧\n    (∀ (j : ℤ), j ∈ B ↔ j ∈ Y.support) ∧\n      (∀ (i : ℤ), a i = ((X : ℤ → ENNReal) i).toReal) ∧\n        (∀ (j : ℤ), b j = ((Y : ℤ → ENNReal) j).toReal) ∧\n          ((x ∈ A ∧\n                y ∈ B ∧\n                  x + d ∈ A ∧\n                    y + d ∈ B ∧\n                      (0 : ℤ) < d ∧\n                        (∀ i ∈ A, x ≤ i ∧ (0 : ℝ) < a i ∧ (i < x + d → a i = a x)) ∧\n                          (∀ j ∈ B, y ≤ j ∧ (0 : ℝ) < b j ∧ (j < y + d → b j = b y)) ∧\n                            a (x + d) * b y + a x * b (y + d) = a x * b y) ∧\n              u ∈ A ∧\n                v ∈ B ∧\n                  (∀ i ∈ A, i ≤ u) ∧\n                    (∀ j ∈ B, j ≤ v) ∧\n                      (0 : ℤ) < e ∧\n                        d ≠ e ∧\n                          u - x ≠ v - y ∧\n                            d + e ≤ min (u - x) (v - y) ∧\n                              u - e ∈ A ∧\n                                v - e ∈ B ∧\n                                  (∀ (r : ℤ),\n                                      (0 : ℤ) < r →\n                                        x + r ∈ A →\n                                          y + r ∈ B → d ≤ r ∧ r + e ≤ min (u - x) (v - y) ∧ u - r ∉ A ∧ v - r ∉ B) ∧\n                                    (∀ (s : ℤ),\n                                        (0 : ℤ) < s →\n                                          u - s ∈ A →\n                                            v - s ∈ B → e ≤ s ∧ d + s ≤ min (u - x) (v - y) ∧ x + s ∉ A ∧ y + s ∉ B) ∧\n                                      (v - y < u - x →\n                                          max {i ∈ A | x < i ∧ y + (i - x) ∈ B}.card\n                                              {i ∈ A | i < u ∧ v - (u - i) ∈ B}.card <\n                                            {i ∈ A | x + u - i ∉ A}.card) ∧\n                                        (u - x < v - y →\n                                ",
+          "truncated": true
+        }
+      },
+      "id": "split",
+      "kind": "have",
+      "name": "split",
+      "span": {
+        "end_line": 688,
+        "start_line": 679
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "u - x < v - y →\n  max {j ∈ B | y < j ∧ x + (j - y) ∈ A}.card {j ∈ B | j < v ∧ u - (v - j) ∈ A}.card < {j ∈ B | y + v - j ∉ B}.card",
+          "truncated": false
+        }
+      },
+      "id": "s19",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 696,
+        "start_line": 695
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (d : ℤ) (e : ℤ),\n  (0 : ℤ) < d ∧\n    (0 : ℤ) < e ∧\n      d ≠ e ∧\n        d + e = A.max' hA - A.min' hA ∧\n          d + e < B.max' hB - B.min' hB ∧\n            A.min' hA + d ∈ A ∧\n              A.max' hA - d ∉ A ∧\n                B.min' hB + d ∈ B ∧\n                  B.max' hB - e ∈ B ∧\n                    B.max' hB - d ∉ B ∧\n                      B.min' hB + e ∉ B ∧\n                        a (A.min' hA + d) < a (A.min' hA) ∧\n                          (∀ i ∈ A, i ≠ A.min' hA + d → a i = a (A.min' hA)) ∧\n                            b (B.min' hB + d) < b (B.min' hB) ∧\n                              b (B.min' hB + d) = b (B.max' hB - e) ∧\n                                (∀ j ∈ B, b j ≠ b (B.min' hB) → B.min' hB + d ≤ j ∧ j ≤ B.max' hB - e) ∧\n                                  a (A.min' hA + d) * b (B.min' hB) + a (A.min' hA) * b (B.min' hB + d) = w",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "r",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℤ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "s",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℤ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hr",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℤ) < r",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ht",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(0 : ℤ) < s",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "left✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "r ≠ s",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hfit",
+                "type": {
+                  "printed": "reliable",
+                  "text": "r + s = A.max' hA - A.min' hA",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hlt",
+                "type": {
+                  "printed": "reliable",
+                  "text": "r + s < B.max' hB - B.min' hB",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "har",
+                "type": {
+                  "printed": "reliable",
+                  "text": "A.min' hA + r ∈ A",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hna",
+                "type": {
+                  "printed": "reliable",
+                  "text": "A.max' hA - r ∉ A",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "left✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "B.min' hB + r ∈ B",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "left✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "B.max' hB - s ∈ B",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "left✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "B.max' hB - r ∉ B",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "left✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "B.min' hB + s ∉ B",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hla",
+                "type": {
+                  "printed": "reliable",
+                  "text": "a (A.min' hA + r) < a (A.min' hA)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hfix",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ i ∈ A, i ≠ A.min' hA + r → a i = a (A.min' hA)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hlb",
+                "type": {
+                  "printed": "reliable",
+                  "text": "b (B.min' hB + r) < b (B.min' hB)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "heq",
+                "type": {
+                  "printed": "reliable",
+                  "text": "b (B.min' hB + r) = b (B.max' hB - s)",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "right✝",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(∀ j ∈ B, b j ≠ b (B.min' hB) → B.min' hB + r ≤ j ∧ j ≤ B.max' hB - s) ∧\n  a (A.min' hA + r) * b (B.min' hB) + a (A.min' hA) * b (B.min' hB + r) = w",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 699,
+            "start_line": 698
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∀ (i : ℤ), (0 : ℤ) < i → x + i ∈ A → y + i ∈ B → u - i ∉ A",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "l",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (i : ℤ), (0 : ℤ) < i → x + i ∈ A → y + i ∈ B → u - i ∉ A",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.l",
+          "kind": "have",
+          "name": "l",
+          "span": {
+            "end_line": 701,
+            "start_line": 700
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x + u - (x + d) ∉ A",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "p",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x + u - (x + d) ∉ A",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.p",
+          "kind": "have",
+          "name": "p",
+          "span": {
+            "end_line": 704,
+            "start_line": 702
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x + u - (u - e) ∉ A",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "q",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x + u - (u - e) ∉ A",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.q",
+          "kind": "have",
+          "name": "q",
+          "span": {
+            "end_line": 707,
+            "start_line": 705
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x + u - (x + r) ∉ A",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "t",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x + u - (x + r) ∉ A",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.t",
+          "kind": "have",
+          "name": "t",
+          "span": {
+            "end_line": 710,
+            "start_line": 708
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x + d = x + r",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hr'",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x + d = x + r",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.hr'",
+          "kind": "have",
+          "name": "hr'",
+          "span": {
+            "end_line": 711,
+            "start_line": 711
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x + d = u - e",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "he'",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x + d = u - e",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.he'",
+          "kind": "have",
+          "name": "he'",
+          "span": {
+            "end_line": 712,
+            "start_line": 712
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "r = d",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "r = d",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.s8",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 714,
+            "start_line": 714
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "s = e",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "automation",
+            "tactics": [
+              "omega"
+            ]
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "this",
+                "type": {
+                  "printed": "reliable",
+                  "text": "s = e",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "d + e = u - x ∧\n  d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+              "truncated": false
+            }
+          },
+          "id": "s20.s9",
+          "kind": "have",
+          "name": "this",
+          "span": {
+            "end_line": 716,
+            "start_line": 716
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(∀ i ∈ A, x + u - i ∉ A → ∀ k ∈ A, x + u - k ∉ A → i = k) →\n  d + e = u - x ∧\n    d + e < v - y ∧ a (x + d) < a x ∧ (∀ i ∈ A, i ≠ x + d → a i = a x) ∧ b (y + d) = b (v - e) ∧ b (y + d) < b y",
+          "truncated": false
+        }
+      },
+      "id": "s20",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 718,
+        "start_line": 697
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+            "name": "And.intro",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "green-28"
+}
