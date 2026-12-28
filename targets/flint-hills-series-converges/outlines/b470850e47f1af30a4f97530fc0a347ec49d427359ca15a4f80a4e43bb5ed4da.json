@@ -1,0 +1,552 @@
+{
+  "artifact": {
+    "hash": "b470850e47f1af30a4f97530fc0a347ec49d427359ca15a4f80a4e43bb5ed4da",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "flint-hills-series-converges--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))) →\n  ∀ (S : Set ℕ),\n    (∀ (d : ℕ), (0 : ℕ) < d → ∀ᶠ (n : ℕ) in Filter.atTop, n ∈ S → n + d ∉ S) →\n      Summable (S.indicator fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ)))",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 19,
+        "start_line": 18
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Summable.indicator",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Summable (S.indicator f)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hx",
+            "type": {
+              "printed": "reliable",
+              "text": "Summable (S.indicator f)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))",
+          "truncated": false
+        }
+      },
+      "id": "hx",
+      "kind": "have",
+      "name": "hx",
+      "span": {
+        "end_line": 27,
+        "start_line": 23
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Summable f` means that `f` has some (infinite) sum with respect to `L`.",
+            "name": "Summable",
+            "tags": []
+          },
+          {
+            "doc": "`Set.indicator s f a` is `f a` if `a ∈ s`, `0` otherwise.",
+            "name": "Set.indicator",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "not_lt",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Summable fun (n : ℕ) => (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "hy",
+            "type": {
+              "printed": "reliable",
+              "text": "Summable fun (n : ℕ) => (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))",
+          "truncated": false
+        }
+      },
+      "id": "hy",
+      "kind": "have",
+      "name": "hy",
+      "span": {
+        "end_line": 30,
+        "start_line": 28
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Summable f` means that `f` has some (infinite) sum with respect to `L`.",
+            "name": "Summable",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "summable_nat_add_iff",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": "Test for convergence of the `p`-series: the real-valued series `∑' n : ℕ, 1 / n ^ p` converges if and only if `1 < p`.",
+            "name": "Real.summable_one_div_nat_pow",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "automation",
+                "tactics": [
+                  "simp"
+                ]
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "n ∈ S",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) ≤ f n - S.indicator f n",
+                  "truncated": false
+                }
+              },
+              "id": "ht.s1.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 35,
+                "start_line": 35
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "n ∉ S",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "(0 : ℝ) ≤ f n - S.indicator f n",
+                  "truncated": false
+                }
+              },
+              "id": "ht.s1.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 38,
+                "start_line": 36
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Set.indicator_of_notMem",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "sub_zero",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (b : ℕ), (0 : ℝ) ≤ f b - S.indicator f b",
+              "truncated": false
+            }
+          },
+          "id": "ht.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 38,
+            "start_line": 33
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "h",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "n ∈ S",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "f n - S.indicator f n ≤ (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "ht.s2.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 42,
+                "start_line": 41
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "Set.indicator_of_mem",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "sub_self",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "(1 : ℝ) ≤ ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "hn",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "(1 : ℝ) ≤ ((↑n : ℝ) + (1 : ℝ)) * g n ^ (2 : ℕ)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "((↑n : ℝ) + (1 : ℝ)) ^ (2 : ℕ) ≤ ((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ)",
+                  "truncated": false
+                }
+              },
+              "id": "ht.s2.hn",
+              "kind": "have",
+              "name": "hn",
+              "span": {
+                "end_line": 45,
+                "start_line": 45
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "not_lt",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if.",
+                    "name": "Iff.mp",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ (b : ℕ), f b - S.indicator f b ≤ (1 : ℝ) / ((↑b : ℝ) + (1 : ℝ)) ^ (2 : ℕ)",
+              "truncated": false
+            }
+          },
+          "id": "ht.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 47,
+            "start_line": 39
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Set.indicator_of_notMem",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "sub_zero",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "one_div_le_one_div_of_le",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "pow_succ",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "mul_assoc",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "le_mul_of_one_le_right",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Summable fun (n : ℕ) => f n - S.indicator f n",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "ht",
+            "type": {
+              "printed": "reliable",
+              "text": "Summable fun (n : ℕ) => f n - S.indicator f n",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))",
+          "truncated": false
+        }
+      },
+      "id": "ht",
+      "kind": "have",
+      "name": "ht",
+      "span": {
+        "end_line": 47,
+        "start_line": 31
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "`Summable f` means that `f` has some (infinite) sum with respect to `L`.",
+            "name": "Summable",
+            "tags": []
+          },
+          {
+            "doc": "`Set.indicator s f a` is `f a` if `a ∈ s`, `0` otherwise.",
+            "name": "Set.indicator",
+            "tags": []
+          },
+          {
+            "doc": "Comparison test of convergence of series of non-negative real numbers.",
+            "name": "Summable.of_nonneg_of_le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Summable fun (n : ℕ) => (1 : ℝ) / (((↑n : ℝ) + (1 : ℝ)) ^ (3 : ℕ) * g n ^ (2 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 48,
+        "start_line": 48
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "sub_add_cancel",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Summable.add",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "flint-hills-series-converges"
+}

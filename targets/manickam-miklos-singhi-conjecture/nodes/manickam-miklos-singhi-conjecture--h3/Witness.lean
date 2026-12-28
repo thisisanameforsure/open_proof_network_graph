@@ -1,0 +1,14 @@
+import Mathlib
+import Defs.AlgebraWeylAlgebra
+import Defs.AnalysisSpecialFunctionsAdditiveCharacter
+import Defs.CombinatoricsSimpleGraphClique
+import Defs.CombinatoricsSimpleGraphColoringVertex
+import Defs.FieldTheoryMilnorKTheory
+import Defs.GroupTheoryRationalClasses
+import Defs.Local
+open Finset
+open ManickamMiklosSinghiConjecture
+
+
+theorem witness : (∃ (n : ℕ) (x : Fin n → ℝ), 8 ≤ n ∧ ∑ i, x i = 0) := by
+  exact ⟨8, fun _ => 0, le_rfl, by simp⟩
