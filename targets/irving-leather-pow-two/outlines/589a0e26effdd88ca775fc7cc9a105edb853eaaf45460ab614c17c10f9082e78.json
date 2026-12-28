@@ -1,0 +1,203 @@
+{
+  "artifact": {
+    "hash": "589a0e26effdd88ca775fc7cc9a105edb853eaaf45460ab614c17c10f9082e78",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "irving-leather-pow-two--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (Z : Type) (x : Fintype Z) (r : Z → Z → ℕ),\n  Fintype.card Z = (2 : ℕ) ^ j ∧\n    validRankTable ((2 : ℕ) ^ j) r ∧\n      (pool r (0 : ℕ) ((2 : ℕ) ^ j)).card = irvingLeatherCount j ∧\n        (pool (dbl ((2 : ℕ) ^ j) r) (0 : ℕ) ((2 : ℕ) ^ j + (2 : ℕ) ^ j)).card = irvingLeatherCount (j + (1 : ℕ))",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "Z",
+            "type": {
+              "printed": "reliable",
+              "text": "Type",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hZ",
+            "type": {
+              "printed": "reliable",
+              "text": "Fintype Z",
+              "truncated": false
+            }
+          },
+          {
+            "name": "r",
+            "type": {
+              "printed": "reliable",
+              "text": "Z → Z → ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hc",
+            "type": {
+              "printed": "reliable",
+              "text": "Fintype.card Z = (2 : ℕ) ^ j",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hr",
+            "type": {
+              "printed": "reliable",
+              "text": "validRankTable ((2 : ℕ) ^ j) r",
+              "truncated": false
+            }
+          },
+          {
+            "name": "ha",
+            "type": {
+              "printed": "reliable",
+              "text": "(pool r (0 : ℕ) ((2 : ℕ) ^ j)).card = irvingLeatherCount j",
+              "truncated": false
+            }
+          },
+          {
+            "name": "right✝",
+            "type": {
+              "printed": "reliable",
+              "text": "(pool (dbl ((2 : ℕ) ^ j) r) (0 : ℕ) ((2 : ℕ) ^ j + (2 : ℕ) ^ j)).card = irvingLeatherCount (j + (1 : ℕ))",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (p : StableMarriage.Profile ((2 : ℕ) ^ j)), StableMarriage.numStableMatchings p = irvingLeatherCount j",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 539,
+        "start_line": 538
+      },
+      "uses": {
+        "defs": [
+          "IrvingLeather.irvingLeatherCount"
+        ],
+        "mathlib": [
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "unreliable",
+        "text": "∃ (p : StableMarriage.Profile ((2 : ℕ) ^ j)), (pool r (0 : ℕ) ((2 : ℕ) ^ j)).card = StableMarriage.numStableMatchings p",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "p",
+            "type": {
+              "printed": "reliable",
+              "text": "StableMarriage.Profile ((2 : ℕ) ^ j)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hp",
+            "type": {
+              "printed": "reliable",
+              "text": "(pool r (0 : ℕ) ((2 : ℕ) ^ j)).card = StableMarriage.numStableMatchings p",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "∃ (p : StableMarriage.Profile ((2 : ℕ) ^ j)), StableMarriage.numStableMatchings p = irvingLeatherCount j",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 540,
+        "start_line": 540
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (p : StableMarriage.Profile ((2 : ℕ) ^ j)), StableMarriage.numStableMatchings p = irvingLeatherCount j",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": null,
+      "id": "close",
+      "kind": "term",
+      "name": null,
+      "span": {
+        "end_line": 541,
+        "start_line": 541
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          },
+          {
+            "doc": "Equality is transitive: if `a = b` and `b = c` then `a = c`.",
+            "name": "Eq.trans",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "irving-leather-pow-two"
+}

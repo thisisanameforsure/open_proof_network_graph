@@ -2645,6 +2645,33 @@
             }
           ],
           "partial": "attempts/20261113T193034Z-fable-1113c-e257-partial.lean"
+        },
+        {
+          "annex": "3888b5d8b8471c20c937b4d2e1f1ca46aa7384e83537626d48ec1a0a3cc0e3f8",
+          "approach": "calm points of the walk itself: a stall of the greedy walk of 2^-20 at step n+1 forces the walk's own weighted divisor count above 0.99 at every m in (n, 2n-10]; one m there where the chosen set's count is at most 0.99 rules the stall out. No prime pattern is asked for",
+          "holes": [
+            {
+              "name": "h_stall_forces_count",
+              "node": "variant-cce9b284--h3"
+            },
+            {
+              "name": "h_no_early_stall",
+              "node": "variant-cce9b284--h5"
+            },
+            {
+              "name": "h_walk_calm_points",
+              "node": "variant-cce9b284--h16"
+            },
+            {
+              "name": "h_no_stall_sums",
+              "node": "variant-cce9b284--h7"
+            },
+            {
+              "name": "h_finite_not_dyadic",
+              "node": "variant-cce9b284--h8"
+            }
+          ],
+          "partial": "attempts/20261209T113000Z-t1209-e257a-partial.lean"
         }
       ],
       "defect_claims": [],
@@ -2659,7 +2686,8 @@
         "variant-cce9b284--h8",
         "variant-cce9b284--h10",
         "variant-cce9b284--h11",
-        "variant-cce9b284--h13"
+        "variant-cce9b284--h13",
+        "variant-cce9b284--h16"
       ],
       "label": "some infinite set has a rational sum",
       "label_source": "gloss",
@@ -2720,7 +2748,7 @@
     },
     {
       "cause": null,
-      "claim": "x=2^{-j},\\ n<m \\;\\Rightarrow\\; W_n(m)\\le G_j(m)",
+      "claim": "x=2^{-j}\\ \\text{(greedy walk } r\\text{)},\\ \\ n<m\\ \\Rightarrow\\ \\sum_{i\\ge0}2^{-(i+1)}\\#\\{a:\\ 1\\le a\\le n,\\ t_a\\le r_a,\\ a\\mid m+i+1\\}\\ \\le\\ \\sum_{i\\ge0}2^{-(i+1)}\\#\\{a:\\ j<a<m,\\ a\\mid m+i+1\\},",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2757,7 +2785,7 @@
     },
     {
       "cause": null,
-      "claim": "\\exists j\\ge 1,\\ N\\ge j:\\ \\text{no stall at } n+1 \\text{ for } n<N,\\ \\text{ and } \\forall n\\ge N\\ \\exists m:\\ n<m,\\ m+10\\le 2n,\\ G_j(m)\\le\\tfrac{99}{100}",
+      "claim": "\\exists j, N\\in\\mathbb{N}:\\ \\ 1\\le j\\le N,\\ \\ \\Bigl[\\forall r\\ \\text{greedy walk of } 2^{-j},\\ \\forall n<N:\\ \\neg\\bigl(r_{n+1}<t_{n+1}\\ \\wedge\\ \\textstyle\\sum_{i\\ge0} t_{n+2+i}<r_{n+1}\\bigr)\\Bigr]\\ \\wedge\\ \\Bigl[\\forall n\\ge N\\ \\exists m:\\ n<m,\\ m+10\\le 2n,\\ \\textstyle\\sum_{i\\ge0}2^{-(i+1)}\\#\\{a:\\ j<a<m,\\ a\\mid m+i+1\\}\\le\\tfrac{99}{100}\\Bigr],",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -2820,6 +2848,33 @@
       "statement_hash": "b5f91beee2251a1b42f1e29c319b13f4ae7b52237116d2578fa27281540df480",
       "status": "proved",
       "trust_base": "kernel",
+      "tutorial": false,
+      "uses": []
+    },
+    {
+      "cause": null,
+      "claim": null,
+      "closure": null,
+      "decompositions": [],
+      "defect_claims": [],
+      "deps": [],
+      "label": "the chosen set has a calm point in every dyadic interval",
+      "label_source": "gloss",
+      "lemmas": [],
+      "literature": null,
+      "literature_proposed": null,
+      "node_id": "variant-cce9b284--h16",
+      "origin": "skeleton-hole",
+      "outline": null,
+      "proof_commit": null,
+      "proofs": [],
+      "proposed_for": null,
+      "relation": null,
+      "relevance": null,
+      "shelved": null,
+      "statement_hash": "2275c20d06f3a0c1bca94283b9f82070e95dc314d1a8f4a69ab39bb4a506abcb",
+      "status": "ready",
+      "trust_base": null,
       "tutorial": false,
       "uses": []
     },
@@ -2983,7 +3038,7 @@
     },
     {
       "cause": null,
-      "claim": "\\text{stall at } n+1,\\ x=p/2^L,\\ L\\le n<m,\\ m+10\\le 2n \\;\\Rightarrow\\; W_n(m)>\\tfrac{99}{100}",
+      "claim": "\\forall L,p\\in\\mathbb{N},\\ \\forall r\\ \\text{greedy walk of } \\tfrac{p}{2^L},\\ \\forall n,m:\\quad L\\le n<m,\\ \\ m+10\\le 2n,\\ \\ r_{n+1}<t_{n+1}\\ \\wedge\\ \\sum_{i\\ge0}t_{n+2+i}<r_{n+1}\\ \\Longrightarrow\\ \\tfrac{99}{100}<\\sum_{i\\ge0}2^{-(i+1)}\\,\\#\\{a:\\ 1\\le a\\le n,\\ t_a\\le r_a,\\ a\\mid m+i+1\\},",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -3020,7 +3075,7 @@
     },
     {
       "cause": null,
-      "claim": "x=2^{-20},\\ n<m \\;\\Rightarrow\\; W_n(m)\\le G_{20}(m)",
+      "claim": "\\forall r\\ \\text{greedy walk of } 2^{-20},\\ \\forall n<m:\\quad \\sum_{i\\ge0}2^{-(i+1)}\\,\\#\\{a:\\ 1\\le a\\le n,\\ t_a\\le r_a,\\ a\\mid m+i+1\\}\\ \\le\\ \\sum_{i\\ge0}2^{-(i+1)}\\,\\#\\{a:\\ 20<a<m,\\ a\\mid m+i+1\\},",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -3057,7 +3112,7 @@
     },
     {
       "cause": null,
-      "claim": "x=2^{-20}:\\ \\text{no stall at any step } n+1 \\text{ with } n\\le 1091",
+      "claim": "\\forall r\\ \\text{greedy walk of } 2^{-20},\\ \\forall n\\le 1091:\\quad \\neg\\Bigl(r_{n+1}<t_{n+1}\\ \\wedge\\ \\sum_{i\\ge0}t_{n+2+i}<r_{n+1}\\Bigr),",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -3094,7 +3149,7 @@
     },
     {
       "cause": null,
-      "claim": "\\forall n\\ge 1092\\ \\exists m:\\ n<m,\\ m+10\\le 2n,\\ G_{20}(m)\\le\\tfrac{99}{100}",
+      "claim": "\\forall n\\ge 1092\\ \\ \\exists m:\\quad n<m,\\quad m+10\\le 2n,\\quad \\sum_{i\\ge 0} 2^{-(i+1)}\\,\\#\\{a\\in\\mathbb{N}:\\ 20<a<m,\\ a\\mid m+i+1\\}\\ \\le\\ \\tfrac{99}{100}.",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -3125,7 +3180,7 @@
     },
     {
       "cause": null,
-      "claim": "0\\le x\\le 1,\\ \\text{no stall at any step} \\;\\Rightarrow\\; \\sum_{a\\ \\text{chosen}}\\frac{1}{2^a-1}=x",
+      "claim": "0\\le x\\le 1,\\ \\ r_0=x,\\ \\ r_{k+1}=\\begin{cases}r_k-t_k & k\\ge1,\\ t_k\\le r_k\\\\ r_k&\\text{else}\\end{cases},\\ \\ \\forall n\\ \\neg\\Big(r_{n+1}<t_{n+1}\\ \\wedge\\ \\sum_{i\\ge0}t_{n+2+i}<r_{n+1}\\Big)\\ \\Rightarrow\\ \\sum_{a\\ge1,\\ t_a\\le r_a}t_a=x,",
       "closure": null,
       "decompositions": [],
       "defect_claims": [],
@@ -3424,7 +3479,7 @@
   ],
   "open_pairs": [],
   "registrations": [],
-  "rendered_from": "6148acc4c958f02274af276cd2394bad2a92a85c",
+  "rendered_from": "62b17fb73bbfab29c3af15c2571443b454e23568",
   "review": {
     "candidates": 1,
     "clusters": 1,

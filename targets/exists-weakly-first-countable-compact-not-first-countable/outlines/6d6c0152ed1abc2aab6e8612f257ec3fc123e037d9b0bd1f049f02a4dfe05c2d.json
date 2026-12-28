@@ -1,0 +1,733 @@
+{
+  "artifact": {
+    "hash": "6d6c0152ed1abc2aab6e8612f257ec3fc123e037d9b0bd1f049f02a4dfe05c2d",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "exists-weakly-first-countable-compact-not-first-countable--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (ns : ℕ → ℕ), Tendsto ns atTop atTop ∧ ∀ (n : ℕ), u (ns n) ∉ V x k",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "φ",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ → ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hφ",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Tendsto φ atTop atTop",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "miss",
+                "type": {
+                  "printed": "reliable",
+                  "text": "∀ (n : ℕ), u (φ n) ∉ V x k",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s1.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 29,
+            "start_line": 29
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Filter.frequently_iff_seq_forall",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.not_eventually",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "x ∉ Set.range v",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hx",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ∉ Set.range v",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s1.hx",
+          "kind": "have",
+          "name": "hx",
+          "span": {
+            "end_line": 36,
+            "start_line": 31
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Range of a function.",
+                "name": "Set.range",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "IsClosed[τ] (insert x (Set.range v))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hcl",
+                "type": {
+                  "printed": "reliable",
+                  "text": "IsClosed[τ] (insert x (Set.range v))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s1.hcl",
+          "kind": "have",
+          "name": "hcl",
+          "span": {
+            "end_line": 38,
+            "start_line": 37
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set is closed if its complement is open",
+                "name": "IsClosed",
+                "tags": []
+              },
+              {
+                "doc": "`insert x xs` inserts the element `x` into the collection `xs`.",
+                "name": "Insert.insert",
+                "tags": []
+              },
+              {
+                "doc": "Range of a function.",
+                "name": "Set.range",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.comp",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.isCompact_insert_range",
+                "tags": []
+              },
+              {
+                "doc": "In a `T2Space`, every compact set is closed.",
+                "name": "IsCompact.isClosed",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "he",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "y = x",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∃ (k : ℕ), V y k ⊆ (Set.range v)ᶜ",
+                  "truncated": false
+                }
+              },
+              "id": "s1.ho.s1",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 46,
+                "start_line": 43
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "∃ (k : ℕ), V y k ⊆ (insert x (Set.range v))ᶜ",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "m",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "ℕ",
+                          "truncated": false
+                        }
+                      },
+                      {
+                        "name": "hm",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "V y m ⊆ (insert x (Set.range v))ᶜ",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "∃ (k : ℕ), V y k ⊆ (Set.range v)ᶜ",
+                      "truncated": false
+                    }
+                  },
+                  "id": "s1.ho.s2.s1",
+                  "kind": "obtain",
+                  "name": null,
+                  "span": {
+                    "end_line": 48,
+                    "start_line": 47
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "Modus ponens for if and only if.",
+                        "name": "Iff.mp",
+                        "tags": []
+                      },
+                      {
+                        "doc": "The complement of a closed set is an open set.",
+                        "name": "IsClosed.isOpen_compl",
+                        "tags": []
+                      },
+                      {
+                        "doc": "`insert x xs` inserts the element `x` into the collection `xs`.",
+                        "name": "Insert.insert",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Range of a function.",
+                        "name": "Set.range",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "Set.mem_insert_iff",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Proof by cases on an `Or`.",
+                        "name": "Or.elim",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": null,
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "he",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "¬y = x",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "∃ (k : ℕ), V y k ⊆ (Set.range v)ᶜ",
+                  "truncated": false
+                }
+              },
+              "id": "s1.ho.s2",
+              "kind": "case",
+              "name": null,
+              "span": {
+                "end_line": 49,
+                "start_line": 47
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "Existential introduction.",
+                    "name": "Exists.intro",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.mem_insert_of_mem",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": {
+            "printed": "reliable",
+            "text": "IsOpen[τ] (Set.range v)ᶜ",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ho",
+                "type": {
+                  "printed": "reliable",
+                  "text": "IsOpen[τ] (Set.range v)ᶜ",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s1.ho",
+          "kind": "have",
+          "name": "ho",
+          "span": {
+            "end_line": 49,
+            "start_line": 39
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`IsOpen s` means that `s` is open in the ambient topological space on `X`",
+                "name": "IsOpen",
+                "tags": []
+              },
+              {
+                "doc": "Range of a function.",
+                "name": "Set.range",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (x : ℕ), (u ∘ φ) x ∉ Set.range v",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "n",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hn",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(u ∘ φ) n ∉ Set.range v",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "s1.s5",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 50,
+            "start_line": 50
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.comp",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.eventually",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "IsOpen.mem_nhds",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Eventually.exists",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "Tendsto u atTop (𝓝 x) → ∀ (k : ℕ), ∀ᶠ (n : ℕ) in atTop, u n ∈ V x k",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 51,
+        "start_line": 27
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Existential introduction.",
+            "name": "Exists.intro",
+            "tags": []
+          },
+          {
+            "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+            "name": "rfl",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ t ⊆ U, IsOpen[τ] t ∧ x ∈ t",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "O",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Set X",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hO",
+                "type": {
+                  "printed": "reliable",
+                  "text": "O ⊆ U",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "ho",
+                "type": {
+                  "printed": "reliable",
+                  "text": "IsOpen[τ] O",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hx",
+                "type": {
+                  "printed": "reliable",
+                  "text": "x ∈ O",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "u ⁻¹' U ∈ atTop",
+              "truncated": false
+            }
+          },
+          "id": "s2.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 55,
+            "start_line": 55
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "mem_nhds_iff",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (k : ℕ), V x k ⊆ O",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "k",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hk",
+                "type": {
+                  "printed": "reliable",
+                  "text": "V x k ⊆ O",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "u ⁻¹' U ∈ atTop",
+              "truncated": false
+            }
+          },
+          "id": "s2.s2",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 56,
+            "start_line": 56
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "(∀ (k : ℕ), ∀ᶠ (n : ℕ) in atTop, u n ∈ V x k) → Tendsto u atTop (𝓝 x)",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 57,
+        "start_line": 52
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Filter.tendsto_def",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Filter.Eventually.mono",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "exists-weakly-first-countable-compact-not-first-countable"
+}
