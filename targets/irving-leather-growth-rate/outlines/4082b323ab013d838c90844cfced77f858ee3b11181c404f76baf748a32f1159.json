@@ -1,0 +1,590 @@
+{
+  "artifact": {
+    "hash": "4082b323ab013d838c90844cfced77f858ee3b11181c404f76baf748a32f1159",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "irving-leather-growth-rate--h2",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (x : ℕ), y < (↑(a x) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ x)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "k",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hk",
+                "type": {
+                  "printed": "reliable",
+                  "text": "y < (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ᶠ (b : ℕ) in atTop, y < (↑(M (b + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑b : ℝ) + (1 : ℝ)))",
+              "truncated": false
+            }
+          },
+          "id": "s1.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 40,
+            "start_line": 40
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.eventually",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "lt_mem_nhds",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Eventually.exists",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(1 : ℝ) ≤ (↑(a k) : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "ha",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(1 : ℝ) ≤ (↑(a k) : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ᶠ (b : ℕ) in atTop, y < (↑(M (b + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑b : ℝ) + (1 : ℝ)))",
+              "truncated": false
+            }
+          },
+          "id": "s1.ha",
+          "kind": "have",
+          "name": "ha",
+          "span": {
+            "end_line": 41,
+            "start_line": 41
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Continuous fun (t : ℝ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k - t)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Continuous fun (t : ℝ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k - t)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ᶠ (b : ℕ) in atTop, y < (↑(M (b + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑b : ℝ) + (1 : ℝ)))",
+              "truncated": false
+            }
+          },
+          "id": "s1.h",
+          "kind": "have",
+          "name": "h",
+          "span": {
+            "end_line": 43,
+            "start_line": 42
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A function between topological spaces is continuous if the preimage of every open set is open.",
+                "name": "Continuous",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "Tendsto ((fun (t : ℝ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k - t)) ∘ fun (n : ℕ) => (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))\n  atTop (𝓝 ((↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k - (0 : ℝ))))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "hlim",
+                "type": {
+                  "printed": "reliable",
+                  "text": "Tendsto ((fun (t : ℝ) => (↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k - t)) ∘ fun (n : ℕ) => (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))\n  atTop (𝓝 ((↑(a k) : ℝ) ^ ((1 : ℝ) / (2 : ℝ) ^ k - (0 : ℝ))))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ᶠ (b : ℕ) in atTop, y < (↑(M (b + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑b : ℝ) + (1 : ℝ)))",
+              "truncated": false
+            }
+          },
+          "id": "s1.hlim",
+          "kind": "have",
+          "name": "hlim",
+          "span": {
+            "end_line": 44,
+            "start_line": 44
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Continuous.tendsto",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.comp",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "tendsto_one_div_add_atTop_nhds_zero_nat",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑(a k) : ℝ) ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ (↑(M (n + (1 : ℕ))) : ℝ)",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑(a k) : ℝ) ^ ((n + (1 : ℕ)) / (2 : ℕ) ^ k) ≤ (↑(M (n + (1 : ℕ))) : ℝ)",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "y < (↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))",
+              "truncated": false
+            }
+          },
+          "id": "s1.h1",
+          "kind": "have",
+          "name": "h1",
+          "span": {
+            "end_line": 48,
+            "start_line": 47
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑n : ℝ) + (1 : ℝ) ≤ (↑((n + (1 : ℕ)) / (2 : ℕ) ^ k) : ℝ) * (2 : ℝ) ^ k + (2 : ℝ) ^ k",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑n : ℝ) + (1 : ℝ) ≤ (↑((n + (1 : ℕ)) / (2 : ℕ) ^ k) : ℝ) * (2 : ℝ) ^ k + (2 : ℝ) ^ k",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(1 : ℝ) / (2 : ℝ) ^ k - (fun (n : ℕ) => (1 : ℝ) / ((↑n : ℝ) + (1 : ℝ))) n ≤\n  (↑((n + (1 : ℕ)) / (2 : ℕ) ^ k) : ℝ) * ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ)))",
+              "truncated": false
+            }
+          },
+          "id": "s1.h2",
+          "kind": "have",
+          "name": "h2",
+          "span": {
+            "end_line": 54,
+            "start_line": 53
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Nat.lt_div_mul_add",
+                "tags": []
+              },
+              {
+                "doc": "**Alias** of `le_of_lt`.",
+                "name": "LT.lt.le",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ a' < c, ∀ᶠ (b : ℕ) in atTop, a' < (↑(M (b + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑b : ℝ) + (1 : ℝ)))",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 56,
+        "start_line": 39
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "sub_zero",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Filter.Tendsto.eventually",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_mem_nhds",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_of_lt_of_le",
+            "tags": []
+          },
+          {
+            "doc": "The relation `≤` on a preorder is transitive.",
+            "name": "le_trans",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Real.rpow_le_rpow",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Real.rpow_natCast_mul",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Real.rpow_le_rpow_of_exponent_le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "∃ (x : ℕ), ((3 : ℝ) * (↑(a x) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ x) < y",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "k",
+                "type": {
+                  "printed": "reliable",
+                  "text": "ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hk",
+                "type": {
+                  "printed": "reliable",
+                  "text": "((3 : ℝ) * (↑(a k) : ℝ)) ^ ((1 : ℝ) / (2 : ℝ) ^ k) < y",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "∀ᶠ (b : ℕ) in atTop, (↑(M (b + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑b : ℝ) + (1 : ℝ))) < y",
+              "truncated": false
+            }
+          },
+          "id": "s2.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 58,
+            "start_line": 58
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Filter.Tendsto.eventually",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "gt_mem_nhds",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Filter.Eventually.exists",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "(↑(M (n + (1 : ℕ))) : ℝ) ^ (2 : ℕ) ^ k ≤ ((3 : ℝ) * (↑(a k) : ℝ)) ^ (n + (1 : ℕ))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h1",
+                "type": {
+                  "printed": "reliable",
+                  "text": "(↑(M (n + (1 : ℕ))) : ℝ) ^ (2 : ℕ) ^ k ≤ ((3 : ℝ) * (↑(a k) : ℝ)) ^ (n + (1 : ℕ))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ))) < y",
+              "truncated": false
+            }
+          },
+          "id": "s2.h1",
+          "kind": "have",
+          "name": "h1",
+          "span": {
+            "end_line": 61,
+            "start_line": 60
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "reliable",
+            "text": "((↑(M (n + (1 : ℕ))) : ℝ) ^ (2 : ℕ) ^ k) ^ ((1 : ℝ) / ((2 : ℝ) ^ k * ((↑n : ℝ) + (1 : ℝ)))) ≤\n  (((3 : ℝ) * (↑(a k) : ℝ)) ^ (n + (1 : ℕ))) ^ ((1 : ℝ) / ((2 : ℝ) ^ k * ((↑n : ℝ) + (1 : ℝ))))",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "h2",
+                "type": {
+                  "printed": "reliable",
+                  "text": "((↑(M (n + (1 : ℕ))) : ℝ) ^ (2 : ℕ) ^ k) ^ ((1 : ℝ) / ((2 : ℝ) ^ k * ((↑n : ℝ) + (1 : ℝ)))) ≤\n  (((3 : ℝ) * (↑(a k) : ℝ)) ^ (n + (1 : ℕ))) ^ ((1 : ℝ) / ((2 : ℝ) ^ k * ((↑n : ℝ) + (1 : ℝ))))",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "(↑(M (n + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑n : ℝ) + (1 : ℝ))) < y",
+              "truncated": false
+            }
+          },
+          "id": "s2.h2",
+          "kind": "have",
+          "name": "h2",
+          "span": {
+            "end_line": 63,
+            "start_line": 62
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Real.rpow_le_rpow",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "∀ a' > c, ∀ᶠ (b : ℕ) in atTop, (↑(M (b + (1 : ℕ))) : ℝ) ^ ((1 : ℝ) / ((↑b : ℝ) + (1 : ℝ))) < a'",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 69,
+        "start_line": 57
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Real.rpow_natCast_mul",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "lt_of_le_of_lt",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "irving-leather-growth-rate"
+}

@@ -1,0 +1,1488 @@
+{
+  "artifact": {
+    "hash": "a1c4661c4ea2b68103592b32ecb6f2d4133fd05924a5074bf4385894929c638e",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "monolithic-space-exists-nhds-generated-countable--h1",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "z ∈ Subtype.val '' S → z ∈ D",
+              "truncated": false
+            }
+          },
+          "id": "img.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 38,
+            "start_line": 37
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "reliable",
+              "text": "z ∈ D → z ∈ Subtype.val '' S",
+              "truncated": false
+            }
+          },
+          "id": "img.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 40,
+            "start_line": 39
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Subtype.mk",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "subset_closure",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Subtype.val '' S = D",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "img",
+            "type": {
+              "printed": "reliable",
+              "text": "Subtype.val '' S = D",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "img",
+      "kind": "have",
+      "name": "img",
+      "span": {
+        "end_line": 40,
+        "start_line": 34
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The value in the underlying type that satisfies the predicate.",
+            "name": "Subtype.val",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Dense S",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "ds",
+            "type": {
+              "printed": "reliable",
+              "text": "Dense S",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "ds",
+      "kind": "have",
+      "name": "ds",
+      "span": {
+        "end_line": 44,
+        "start_line": 41
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set is dense in a topological space if every point belongs to its closure.",
+            "name": "Dense",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "closure_subtype",
+            "tags": []
+          },
+          {
+            "doc": "The proof that `val` satisfies the predicate `p`.",
+            "name": "Subtype.property",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "S.Countable",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "sc",
+            "type": {
+              "printed": "reliable",
+              "text": "S.Countable",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "sc",
+      "kind": "have",
+      "name": "sc",
+      "span": {
+        "end_line": 45,
+        "start_line": 45
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set `s` is countable if the corresponding subtype is countable, i.e., there exists an injective map `f : s → ℕ`.",
+            "name": "Set.Countable",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Countable.preimage",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Subtype.val_injective",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "unreliable",
+        "text": "∃ (N : Set (Set (↑Y : Type))), IsNetwork N ∧ #(↑N : Type) + ℵ₀ = networkWeight (↑Y : Type)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "N",
+            "type": {
+              "printed": "reliable",
+              "text": "Set (Set (↑Y : Type))",
+              "truncated": false
+            }
+          },
+          {
+            "name": "net",
+            "type": {
+              "printed": "reliable",
+              "text": "IsNetwork N",
+              "truncated": false
+            }
+          },
+          {
+            "name": "nw",
+            "type": {
+              "printed": "reliable",
+              "text": "#(↑N : Type) + ℵ₀ = networkWeight (↑Y : Type)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "s4",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 46,
+        "start_line": 46
+      },
+      "uses": {
+        "defs": [
+          "TopologicalSpace.exists_isNetwork_mk_add_aleph0_eq_networkWeight"
+        ],
+        "mathlib": [],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "#(↑N : Type) + ℵ₀ ≤ ℵ₀",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "sz",
+            "type": {
+              "printed": "reliable",
+              "text": "#(↑N : Type) + ℵ₀ ≤ ℵ₀",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "sz",
+      "kind": "have",
+      "name": "sz",
+      "span": {
+        "end_line": 50,
+        "start_line": 47
+      },
+      "uses": {
+        "defs": [
+          "Homogeneous.MonolithicSpace.networkWeight_le_density",
+          "Dense.density_le"
+        ],
+        "mathlib": [
+          {
+            "doc": "**Alias** of `le_trans`.",
+            "name": "LE.le.trans",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Cardinal.add_eq_right",
+            "tags": []
+          },
+          {
+            "doc": "A version of `le_refl` where the argument is implicit",
+            "name": "le_rfl",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Cardinal.le_aleph0_iff_set_countable",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": "**Alias** of `le_of_eq`.",
+            "name": "Eq.le",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "N.Countable",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "cnt",
+            "type": {
+              "printed": "reliable",
+              "text": "N.Countable",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "cnt",
+      "kind": "have",
+      "name": "cnt",
+      "span": {
+        "end_line": 52,
+        "start_line": 51
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set `s` is countable if the corresponding subtype is countable, i.e., there exists an injective map `f : s → ℕ`.",
+            "name": "Set.Countable",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Cardinal.le_aleph0_iff_set_countable",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": "The relation `≤` on a preorder is transitive.",
+            "name": "le_trans",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "self_le_add_right",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "Countable (↑I : Type)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "this",
+            "type": {
+              "printed": "reliable",
+              "text": "Countable (↑I : Type)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "this",
+      "kind": "have",
+      "name": "this",
+      "span": {
+        "end_line": 55,
+        "start_line": 55
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A type `α` is countable if there exists an injective map `α → ℕ`.",
+            "name": "Countable",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.Countable.mono",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "unreliable",
+              "text": "z ∈ {x} → z ∈ G ∩ ⋂ (n : (↑I : Type)), (B (↑n : Set (↑Y : Type)))ᶜ",
+              "truncated": false
+            }
+          },
+          "id": "iso.s1",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 61,
+            "start_line": 60
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "`And.intro : a → b → a ∧ b` is the constructor for the And operation.",
+                "name": "And.intro",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.mem_iInter",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if, reversed.",
+                "name": "Iff.mpr",
+                "tags": []
+              },
+              {
+                "doc": "The proof that `val` satisfies the predicate `p`.",
+                "name": "Subtype.property",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        },
+        {
+          "child_node": null,
+          "children": [
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "unreliable",
+                "text": "∃ (V : Set X), IsOpen[t] V ∧ {z} ⊆ V ∧ closure[t] V ⊆ {x}ᶜ ∧ IsCompact (closure[t] V)",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "V",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Set X",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "vo",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "IsOpen[t] V",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "zx",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "{z} ⊆ V",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "nx",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "closure[t] V ⊆ {x}ᶜ",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "right✝",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "IsCompact (closure[t] V)",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "iso.s2.s1",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 66,
+                "start_line": 64
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "In a locally compact regular space, given a compact set `K` inside an open set `U`, we can find an open set `V` between these sets with compact closure: `K ⊆ V` and the closure of `V` is inside `U`.",
+                    "name": "exists_open_between_and_isCompact_closure",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "isCompact_singleton",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "isOpen_compl_singleton",
+                    "tags": []
+                  },
+                  {
+                    "doc": "`IsOpen s` means that `s` is open in the ambient topological space on `X`",
+                    "name": "IsOpen",
+                    "tags": []
+                  },
+                  {
+                    "doc": "A set is a collection of elements of some type `α`.",
+                    "name": "Set",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.singleton_subset_iff",
+                    "tags": []
+                  },
+                  {
+                    "doc": "Modus ponens for if and only if, reversed.",
+                    "name": "Iff.mpr",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [],
+              "claim": {
+                "printed": "reliable",
+                "text": "∃ n ∈ N, y ∈ n ∧ n ⊆ Subtype.val ⁻¹' V",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "term",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "n",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "Set (↑Y : Type)",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hn",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "n ∈ N",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "hy",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "y ∈ n",
+                      "truncated": false
+                    }
+                  },
+                  {
+                    "name": "nv",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "n ⊆ Subtype.val ⁻¹' V",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "iso.s2.s2",
+              "kind": "obtain",
+              "name": null,
+              "span": {
+                "end_line": 68,
+                "start_line": 68
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": null,
+                    "name": "IsOpen.preimage",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "continuous_subtype_val",
+                    "tags": []
+                  },
+                  {
+                    "doc": null,
+                    "name": "Set.mem_singleton",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            },
+            {
+              "child_node": null,
+              "children": [
+                {
+                  "child_node": null,
+                  "children": [],
+                  "claim": {
+                    "printed": "reliable",
+                    "text": "B n ⊆ closure[t] V",
+                    "truncated": false
+                  },
+                  "closed_by": {
+                    "kind": "term",
+                    "tactics": []
+                  },
+                  "goal": {
+                    "hypotheses": [
+                      {
+                        "name": "hv",
+                        "type": {
+                          "printed": "reliable",
+                          "text": "B n ⊆ closure[t] V",
+                          "truncated": false
+                        }
+                      }
+                    ],
+                    "target": {
+                      "printed": "reliable",
+                      "text": "False",
+                      "truncated": false
+                    }
+                  },
+                  "id": "iso.s2.xb.hv",
+                  "kind": "have",
+                  "name": "hv",
+                  "span": {
+                    "end_line": 71,
+                    "start_line": 71
+                  },
+                  "uses": {
+                    "defs": [],
+                    "mathlib": [
+                      {
+                        "doc": "The closure of `s` is the smallest closed set containing `s`.",
+                        "name": "closure",
+                        "tags": []
+                      },
+                      {
+                        "doc": null,
+                        "name": "closure_mono",
+                        "tags": []
+                      },
+                      {
+                        "doc": "image and preimage are a Galois connection",
+                        "name": "Set.image_subset_iff",
+                        "tags": []
+                      },
+                      {
+                        "doc": "Modus ponens for if and only if, reversed.",
+                        "name": "Iff.mpr",
+                        "tags": []
+                      }
+                    ],
+                    "nodes": []
+                  }
+                }
+              ],
+              "claim": {
+                "printed": "reliable",
+                "text": "x ∉ B n",
+                "truncated": false
+              },
+              "closed_by": {
+                "kind": "steps",
+                "tactics": []
+              },
+              "goal": {
+                "hypotheses": [
+                  {
+                    "name": "xb",
+                    "type": {
+                      "printed": "reliable",
+                      "text": "x ∉ B n",
+                      "truncated": false
+                    }
+                  }
+                ],
+                "target": {
+                  "printed": "reliable",
+                  "text": "False",
+                  "truncated": false
+                }
+              },
+              "id": "iso.s2.xb",
+              "kind": "have",
+              "name": "xb",
+              "span": {
+                "end_line": 72,
+                "start_line": 69
+              },
+              "uses": {
+                "defs": [],
+                "mathlib": [
+                  {
+                    "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                    "name": "rfl",
+                    "tags": []
+                  }
+                ],
+                "nodes": []
+              }
+            }
+          ],
+          "claim": null,
+          "closed_by": {
+            "kind": "steps",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [],
+            "target": {
+              "printed": "unreliable",
+              "text": "z ∈ G ∩ ⋂ (n : (↑I : Type)), (B (↑n : Set (↑Y : Type)))ᶜ → z ∈ {x}",
+              "truncated": false
+            }
+          },
+          "id": "iso.s2",
+          "kind": "case",
+          "name": null,
+          "span": {
+            "end_line": 73,
+            "start_line": 62
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": null,
+                "name": "Subtype.mk",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.mem_iInter",
+                "tags": []
+              },
+              {
+                "doc": "Modus ponens for if and only if.",
+                "name": "Iff.mp",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "subset_closure",
+                "tags": []
+              },
+              {
+                "doc": "Existential introduction.",
+                "name": "Exists.intro",
+                "tags": []
+              },
+              {
+                "doc": "`rfl : a = a` is the unique constructor of the equality type.",
+                "name": "rfl",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "{x} = G ∩ ⋂ (n : (↑I : Type)), (B (↑n : Set (↑Y : Type)))ᶜ",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "iso",
+            "type": {
+              "printed": "reliable",
+              "text": "{x} = G ∩ ⋂ (n : (↑I : Type)), (B (↑n : Set (↑Y : Type)))ᶜ",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "iso",
+      "kind": "have",
+      "name": "iso",
+      "span": {
+        "end_line": 73,
+        "start_line": 57
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": "The value in the underlying type that satisfies the predicate.",
+            "name": "Subtype.val",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "IsGδ {x}",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "gx",
+            "type": {
+              "printed": "reliable",
+              "text": "IsGδ {x}",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "gx",
+      "kind": "have",
+      "name": "gx",
+      "span": {
+        "end_line": 76,
+        "start_line": 74
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "A Gδ set is a countable intersection of open sets.",
+            "name": "IsGδ",
+            "tags": []
+          },
+          {
+            "doc": "A set is a collection of elements of some type `α`.",
+            "name": "Set",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "IsGδ.inter",
+            "tags": []
+          },
+          {
+            "doc": "The intersection of an encodable family of Gδ sets is a Gδ set.",
+            "name": "IsGδ.iInter",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "isClosed_closure",
+            "tags": []
+          },
+          {
+            "doc": "The complement of a closed set is an open set.",
+            "name": "IsClosed.isOpen_compl",
+            "tags": []
+          },
+          {
+            "doc": "An open set is a Gδ set.",
+            "name": "IsOpen.isGδ",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (f : ℕ → Set X), (∀ (n : ℕ), IsOpen[t] (f n)) ∧ {x} = ⋂ (n : ℕ), f n",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "U",
+            "type": {
+              "printed": "reliable",
+              "text": "ℕ → Set X",
+              "truncated": false
+            }
+          },
+          {
+            "name": "ho",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ), IsOpen[t] (U n)",
+              "truncated": false
+            }
+          },
+          {
+            "name": "eq",
+            "type": {
+              "printed": "reliable",
+              "text": "{x} = ⋂ (n : ℕ), U n",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "s10",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 78,
+        "start_line": 78
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "**Alias** of the forward direction of `isGδ_iff_eq_iInter_nat`.",
+            "name": "IsGδ.eq_iInter_nat",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∀ (n : ℕ), U n ∈ 𝓝 x",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "mu",
+            "type": {
+              "printed": "reliable",
+              "text": "∀ (n : ℕ), U n ∈ 𝓝 x",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "(𝓝 x).IsCountablyGenerated",
+          "truncated": false
+        }
+      },
+      "id": "mu",
+      "kind": "have",
+      "name": "mu",
+      "span": {
+        "end_line": 80,
+        "start_line": 79
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "IsOpen.mem_nhds",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_iInter",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_singleton",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "𝓝 x = ⨅ (n : ℕ), 𝓟 (K n)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "𝓝 x = ⨅ (n : ℕ), 𝓟 (K n)",
+          "truncated": false
+        }
+      },
+      "id": "s12",
+      "kind": "suffices",
+      "name": "h",
+      "span": {
+        "end_line": 84,
+        "start_line": 82
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The principal filter of `s` is the collection of all supersets of `s`.",
+            "name": "Filter.principal",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Filter.isCountablyGenerated_seq",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "z ∈ {x}",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "one",
+                "type": {
+                  "printed": "unreliable",
+                  "text": "z ∈ {x}",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "False",
+              "truncated": false
+            }
+          },
+          "id": "dis.one",
+          "kind": "have",
+          "name": "one",
+          "span": {
+            "end_line": 90,
+            "start_line": 90
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "A set is a collection of elements of some type `α`.",
+                "name": "Set",
+                "tags": []
+              },
+              {
+                "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+                "name": "Eq.symm",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Set.iInter_mono",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": {
+        "printed": "reliable",
+        "text": "Wᶜ ∩ ⋂ (n : ℕ), K n = ∅",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "dis",
+            "type": {
+              "printed": "reliable",
+              "text": "Wᶜ ∩ ⋂ (n : ℕ), K n = ∅",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "W ∈ ⨅ (n : ℕ), 𝓟 (K n)",
+          "truncated": false
+        }
+      },
+      "id": "dis",
+      "kind": "have",
+      "name": "dis",
+      "span": {
+        "end_line": 91,
+        "start_line": 87
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": null,
+            "name": "Set.eq_empty_of_forall_notMem",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Set.mem_singleton_iff",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if.",
+            "name": "Iff.mp",
+            "tags": []
+          },
+          {
+            "doc": "Equality is symmetric: if `a = b` then `b = a`.",
+            "name": "Eq.symm",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "∃ (u : Finset ℕ), Wᶜ ∩ ⋂ i ∈ u, K i = ∅",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "u",
+            "type": {
+              "printed": "reliable",
+              "text": "Finset ℕ",
+              "truncated": false
+            }
+          },
+          {
+            "name": "hu",
+            "type": {
+              "printed": "reliable",
+              "text": "Wᶜ ∩ ⋂ i ∈ u, K i = ∅",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "W ∈ ⨅ (n : ℕ), 𝓟 (K n)",
+          "truncated": false
+        }
+      },
+      "id": "s14",
+      "kind": "obtain",
+      "name": null,
+      "span": {
+        "end_line": 92,
+        "start_line": 92
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "**Alias** of the reverse direction of `isClosed_compl_iff`.",
+            "name": "IsOpen.isClosed_compl",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "IsClosed.isCompact",
+            "tags": []
+          },
+          {
+            "doc": "For every family of closed sets whose intersection avoids a compact set, there exists a finite subfamily whose intersection avoids this compact set.",
+            "name": "IsCompact.elim_finite_subfamily_closed",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [],
+      "claim": {
+        "printed": "reliable",
+        "text": "⋂ n ∈ u, K n ∈ ⨅ (n : ℕ), 𝓟 (K n)",
+        "truncated": false
+      },
+      "closed_by": {
+        "kind": "term",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [
+          {
+            "name": "h",
+            "type": {
+              "printed": "reliable",
+              "text": "⋂ n ∈ u, K n ∈ ⨅ (n : ℕ), 𝓟 (K n)",
+              "truncated": false
+            }
+          }
+        ],
+        "target": {
+          "printed": "reliable",
+          "text": "W ∈ ⨅ (n : ℕ), 𝓟 (K n)",
+          "truncated": false
+        }
+      },
+      "id": "s15",
+      "kind": "have",
+      "name": "h",
+      "span": {
+        "end_line": 94,
+        "start_line": 93
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "The principal filter of `s` is the collection of all supersets of `s`.",
+            "name": "Filter.principal",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Filter.biInter_finset_mem",
+            "tags": []
+          },
+          {
+            "doc": "Modus ponens for if and only if, reversed.",
+            "name": "Iff.mpr",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Filter.mem_iInf_of_mem",
+            "tags": []
+          },
+          {
+            "doc": null,
+            "name": "Filter.mem_principal_self",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "monolithic-space-exists-nhds-generated-countable"
+}
