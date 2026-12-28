@@ -1,0 +1,12 @@
+import Mathlib
+import Defs.AlgebraWeylAlgebra
+import Defs.AnalysisSpecialFunctionsAdditiveCharacter
+import Defs.FieldTheoryMilnorKTheory
+import Defs.GroupTheoryRationalClasses
+import Defs.Local
+open scoped Finset
+open Green70
+
+
+theorem witness : (∃ (k m : ℕ), 4 ≤ k ∧ 1 ≤ m) := by
+  exact ⟨4, 1, le_rfl, le_rfl⟩
