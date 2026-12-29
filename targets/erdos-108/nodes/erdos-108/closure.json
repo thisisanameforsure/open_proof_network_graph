@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-1919747a",
+    "inputs": [
+      "variant-1919747a"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "erdos-108",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:32:33Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQL2LdeZAQw9cI1ly3y+I8MGuYEZnKjES+03oQs9zOaz6SpJOtX\nR4ez/JQpystClg5q64H1zhM8i4JvfU3sXIVQ0=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "9c9f1439507d80e58abdeddac914ac7cb49d149d91965793906a59439e913cca",
+    "path": null,
+    "text": "/-\nCopyright 2025 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Nodes.«variant-1919747a».Proof\n\n/-! Erdős problem 108: For every r ≥ 4 and k ≥ 2 is there some finite f(k,r) such that every graph of chromatic number ≥ f(k,r) contains a subgraph of girth ≥ r and chromatic number ≥ k? — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/108.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\n-- relation: refutes\n\n\n/- Haowei Li, https://orcid.org/0000-0002-1268-6586, math-volunteer-bc355864, with OpenAI Codex. -/\nprivate theorem opn_closing_link :\n    (∀ f : ℕ, ∃ (V : Type u) (_ : Finite V) (_ : Nonempty V) (G : SimpleGraph V),\n      (∀ a b c : V, G.Adj a b → G.Adj b c → G.Adj c a → False) ∧\n      (f : ℕ∞) ≤ G.chromaticNumber ∧\n      ∀ H : G.Subgraph, 5 ≤ H.coe.girth → H.coe.Colorable 4) → ¬ (∀ r ≥ 4, ∀ k ≥ (2 : ℕ), ∃ (f : ℕ),\n    ∀ (V : Type u) (G : SimpleGraph V) (_ : Nonempty V)\n      (hchro : f ≤ SimpleGraph.chromaticNumber G),\n    ∃ (H : G.Subgraph), (SimpleGraph.girth H.coe ≥ r) ∧\n    (SimpleGraph.chromaticNumber H.coe ≥ k)) := by\n  intro obstructions h\n  obtain ⟨f, hf⟩ := h 5 (by omega) 5 (by omega)\n  obtain ⟨V, _, hn, G, _, hχ, hfour⟩ := obstructions f\n  obtain ⟨H, hg, hχH⟩ := hf V G hn hχ\n  have hle : (5 : ℕ∞) ≤ 4 :=\n    hχH.trans (SimpleGraph.chromaticNumber_le_iff_colorable.mpr (hfour H hg))\n  norm_cast at hle\n\ntheorem Opn.erdos_108_refuted : ¬ (∀ r ≥ 4, ∀ k ≥ (2 : ℕ), ∃ (f : ℕ), ∀ (V : Type u) (G : SimpleGraph V) (_ : Nonempty V) (hchro : f ≤ SimpleGraph.chromaticNumber G), ∃ (H : G.Subgraph), (SimpleGraph.girth H.coe ≥ r) ∧ (SimpleGraph.chromaticNumber H.coe ≥ k)) := (opn_closing_link @_root_.Opn.erdos_108_triangle_free_finite_obstructions)\n"
+  },
+  "statement_hash": "d8f220a402d509b49636c67fafcadf942e46ca633ac13d6791b1a58ce9f25720",
+  "target_id": "erdos-108",
+  "verdict": "refuted"
+}

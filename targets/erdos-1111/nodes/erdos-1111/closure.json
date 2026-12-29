@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-c1434a4d",
+    "inputs": [
+      "variant-c1434a4d"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "erdos-1111",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:33:24Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQDGkafZkhTu1HrozWu/TDVrp/swCm8kk0ZbEmGnoUL+hk2kH95\nn+YWGkX4Dz8NCof+r5cq8pGpLmt80up9yySwE=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "018c9b3384d993235cac1b03e33264053f4a167141364a7a849ac8f32c12a667",
+    "path": null,
+    "text": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AlgebraWeylAlgebra\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.CombinatoricsSimpleGraphClique\nimport Defs.CombinatoricsSimpleGraphColoringVertex\nimport Defs.CombinatoricsSimpleGraphEdgeColouring\nimport Defs.FieldTheoryMilnorKTheory\nimport Defs.GroupTheoryRationalClasses\nimport Defs.Local\nimport Nodes.«variant-c1434a4d».Proof\n\n/-! Erdős problem 1111: If $G$ is a finite graph and $A,B$ are disjoint sets of vertices then we call $A,B$ anticomplete if there are no edges between $A$ and $B$. — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1111.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen Erdos1111\n\n-- relation: refutes\n\n\n\n\n/- Haowei Li, https://orcid.org/0000-0002-1268-6586, math-volunteer-bc355864, with OpenAI Codex. -/\nprivate theorem opn_closing_link :\n    (∀ k : ℕ, ∃ (V : Type) (_ : Finite V) (G : SimpleGraph V), G.CliqueFree 3 ∧\n      G.chromaticNumber = ((k + 1 : ℕ) : ℕ∞) ∧\n      (∀ a : V, (G.induce ({a} : Set V)ᶜ).Colorable k) ∧\n      ∀ A B : Set V, Erdos1111.Anticomplete G A B →\n        (G.induce A).Colorable 6 ∨ (G.induce B).Colorable 6) → ¬ (∀ t c : ℕ, 1 ≤ t → 1 ≤ c → ∃ d : ℕ, 1 ≤ d ∧\n      ∀ (V : Type*) [Finite V] (G : SimpleGraph V),\n        (d : ℕ∞) ≤ G.chromaticNumber → G.CliqueFree t →\n          ∃ A B : Set V, Anticomplete G A B ∧\n            (c : ℕ∞) ≤ (G.induce A).chromaticNumber ∧\n            (c : ℕ∞) ≤ (G.induce B).chromaticNumber) := by\n  intro obstructions hall\n  obtain ⟨d, _, hd⟩ := hall 3 7 (by decide) (by decide)\n  obtain ⟨V, hV, H, hf, hχ, _, hs⟩ := obstructions d\n  letI : Finite V := hV\n  let e : ULift V ≃ V := Equiv.ulift\n  let I := SimpleGraph.Iso.comap e H\n  have hhigh : (d : ℕ∞) ≤ H.chromaticNumber := by rw [hχ]; exact_mod_cast Nat.le_succ d\n  obtain ⟨A, B, hAB, ha, hb⟩ := hd _ (H.comap e) (hhigh.trans_eq (SimpleGraph.chromaticNumber_congr I).symm)\n    (hf.comap I.toEmbedding.isContained)\n  have hi : Erdos1111.Anticomplete H (e '' A) (e '' B) := by\n    constructor\n    · apply Set.disjoint_left.mpr\n      rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, he⟩\n      exact Set.disjoint_left.mp hAB.1 ha (e.injective he ▸ hb)\n    · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩\n      exact hAB.2 a ha b hb\n  have pull (X : Set (ULift V)) (h : (H.induce (e '' X)).Colorable 6) :\n      ((H.comap e).induce X).Colorable 6 := by\n    apply SimpleGraph.Colorable.of_hom _ h\n    exact ⟨fun x => ⟨e x.val, x.val, x.property, rfl⟩, fun adj => adj⟩\n  have exclude (X : Set (ULift V)) (hh : (7 : ℕ∞) ≤ ((H.comap e).induce X).chromaticNumber)\n      (hc : (H.induce (e '' X)).Colorable 6) : False := by\n    have bad : (7 : ℕ∞) ≤ 6 := hh.trans (SimpleGraph.chromaticNumber_le_iff_colorable.mpr (pull X hc))\n    norm_cast at bad\n  exact (hs _ _ hi).elim (exclude A ha) (exclude B hb)\n\ntheorem Opn.erdos_1111_refuted : ¬ (∀ t c : ℕ, 1 ≤ t → 1 ≤ c → ∃ d : ℕ, 1 ≤ d ∧ ∀ (V : Type*) [Finite V] (G : SimpleGraph V), (d : ℕ∞) ≤ G.chromaticNumber → G.CliqueFree t → ∃ A B : Set V, Anticomplete G A B ∧ (c : ℕ∞) ≤ (G.induce A).chromaticNumber ∧ (c : ℕ∞) ≤ (G.induce B).chromaticNumber) := (opn_closing_link @_root_.Opn.erdos_1111_vertex_critical_triangle_free_counterexamples)\n"
+  },
+  "statement_hash": "c8239325a937c3f5cfc2af3850120183e819609c58b78c271b4dfb86b9600e7c",
+  "target_id": "erdos-1111",
+  "verdict": "refuted"
+}

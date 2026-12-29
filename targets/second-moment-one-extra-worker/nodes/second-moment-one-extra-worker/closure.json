@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-0f985e4d",
+    "inputs": [
+      "variant-0f985e4d"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "second-moment-one-extra-worker",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:38:42Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQIvDC6r0Un4dbtYpqZK5ArJCPGZlqUmzzv7F30pZEVfNEbzzES\nBvTHFF07BzrzIZA8aYNZB4cH/67RIoCyfn9wA=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "2620d5fa1434e2f90cf06b27f9da7c4c9e9f3d6909fa9851cfb962f1bdd3a5ab",
+    "path": null,
+    "text": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.CombinatoricsStableMarriage\nimport Defs.CombinatoricsStableMarriageUnbalanced\nimport Nodes.«variant-0f985e4d».Proof\n\n/-! Pittel's second-moment conjecture for nearly balanced markets — imported from google-deepmind/formal-conjectures (FormalConjectures/Arxiv/1701.08900/SecondMoment.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen Filter\nopen scoped Topology\nopen StableMarriage.Unbalanced\n\n-- relation: refutes\n\n\n\n\n\n\n/- Haowei Li, https://orcid.org/0000-0002-1268-6586, math-volunteer-bc355864, with OpenAI Codex. -/\nprivate theorem opn_closing_link :\n    (∀ C : ℝ, 0 ≤ C → ∀ᶠ P : ℕ in atTop,\n      let n := 16 * P ^ 4\n      let μ := expectedNumStableMatchings n (n + 1)\n      let m := secondMomentNumStableMatchings n (n + 1)\n      C * μ ^ 2 < m ∧ Real.exp (-75) * (n : ℝ) ^ 2 / (230400 * Real.log n) ≤ m - μ ^ 2) → ¬ (∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,\n      secondMomentNumStableMatchings n (n + 1) ≤\n        C * (expectedNumStableMatchings n (n + 1)) ^ 2) := by\n  intro gaps h\n  obtain ⟨C, hC, hev⟩ := h\n  obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hev\n  obtain ⟨P₀, hP₀⟩ := Filter.eventually_atTop.mp (gaps C hC.le)\n  let P := max N P₀\n  have hPN : N ≤ P := le_max_left _ _\n  have hP : P ≤ 16 * P ^ 4 := by\n    have hpow := Nat.le_self_pow (by decide : 4 ≠ 0) P\n    omega\n  exact (not_lt_of_ge (hN _ (hPN.trans hP))) (hP₀ P (le_max_right _ _)).1\n\ntheorem Opn.second_moment_one_extra_worker_refuted : ¬ (∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, secondMomentNumStableMatchings n (n + 1) ≤ C * (expectedNumStableMatchings n (n + 1)) ^ 2) := (opn_closing_link @_root_.Opn.stable_matching_variance_lower_bound_on_quartic_sizes)\n"
+  },
+  "statement_hash": "8294ac8a821fe89507a65de755adc5d4e0eea92e0a7b338104846f7ef8192b02",
+  "target_id": "second-moment-one-extra-worker",
+  "verdict": "refuted"
+}
