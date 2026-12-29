@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-fc1a13e5",
+    "inputs": [
+      "variant-fc1a13e5"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "tx-graffiti-conjecture-3",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:39:51Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQCKbXgnt1OTZykMaTUwEQmjCQzQaX1BEpkhpqg+rme5bPeAwwT\nxTnZrcmyOnKxbqNy1sv6Bi/V27AHo1yE2EgQE=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "f0ca29ceef33cb0695fb90e6d9724d798cd03ac1daf25b4d38ae3f5bdfb7bf2f",
+    "path": null,
+    "text": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.CombinatoricsSimpleGraphDomination\nimport Defs.CombinatoricsSimpleGraphMatching\nimport Defs.CombinatoricsSimpleGraphSaturation\nimport Nodes.«variant-fc1a13e5».Proof\n\n/-! TxGraffiti Conjecture 3: independent domination versus saturation (regular) — imported from google-deepmind/formal-conjectures (FormalConjectures/Arxiv/2507.17780/3.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen SimpleGraph\n\n-- relation: refutes\n\n\n\n\n\n\n\n\nprivate theorem opn_closing_link :\n    (∃ (G : SimpleGraph (Fin 50)) (_d : DecidableRel G.Adj),\n      (∀ v, G.degree v = 3) ∧ G.dominationNumber = 16 ∧ G.indepDominationNumber = 16 ∧\n      G.saturationNumber = 15) →\n    ¬ (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n       (r : ℕ) (_hReg : ∀ v, G.degree v = r) (_hr : 1 ≤ r),\n       G.indepDominationNumber ≤ G.saturationNumber) := by\n  rintro ⟨G, d, hreg, _, hi, hs⟩ h\n  have hle := h (Fin 50) G 3 hreg (by decide)\n  omega\n\ntheorem Opn.tx_graffiti_conjecture_3_refuted : ¬ (∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (r : ℕ) (_hReg : ∀ v, G.degree v = r) (_hr : 1 ≤ r), G.indepDominationNumber ≤ G.saturationNumber) := (opn_closing_link @_root_.OpnProp.cubic_fifty_exact)\n"
+  },
+  "statement_hash": "1d7a3e85581c2fff4f62567e1fe20474c832d402d9289a25cc88c99e7fbf809d",
+  "target_id": "tx-graffiti-conjecture-3",
+  "verdict": "refuted"
+}

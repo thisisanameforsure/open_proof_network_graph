@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-cc283aa8",
+    "inputs": [
+      "variant-cc283aa8"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "mathoverflow-235893",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:36:47Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQK2pryNteSI+UqyyD6KJwZYLBN1hb0A42uQAQH5eWaFbTo0tWM\noBH05rWAjUckvf7TKvWSnvbTmoeStZyQg2EQ0=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "cab50f4281893810ad61277416c41d403f0a8673a43bf5a4ab4bac514b43ea2d",
+    "path": null,
+    "text": "/-\nCopyright 2025 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.CombinatoricsSimpleGraphClique\nimport Defs.CombinatoricsSimpleGraphColoringVertex\nimport Defs.GeometryEuclidean\nimport Defs.Local\nimport Nodes.«variant-cc283aa8».Proof\n\n/-! Mathoverflow 235893 — imported from google-deepmind/formal-conjectures (FormalConjectures/Mathoverflow/235893.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen scoped EuclideanGeometry\nopen Mathoverflow235893\n\n-- relation: refutes\n\n\n\n\n\n/- Haowei Li, https://orcid.org/0000-0002-1268-6586, math-volunteer-bc355864, with OpenAI Codex. -/\nprivate theorem opn_closing_link :\n    (∃ (f : (ℝ × ℝ) ≃ (ℝ × ℝ)) (γ : ℝ → ℝ × ℝ), IsConnectedMap f ∧\n      Continuous γ ∧ Function.Injective γ ∧ IsCompact (γ '' Set.Icc 0 1) ∧\n      IsConnected (γ '' Set.Icc 0 1) ∧ ¬ IsConnected (f ⁻¹' (γ '' Set.Icc 0 1))) → ¬ (∀ n > 1, ∀ (f : ℝ^n ≃ ℝ^n), IsConnectedMap f → IsConnectedMap f.symm) := by\n  rintro ⟨f, γ, hf, _, _, _, hT, hbad⟩ h\n  let e : (ℝ^2) ≃ₜ (ℝ × ℝ) :=\n    (EuclideanSpace.equiv (Fin 2) ℝ).toHomeomorph.trans Homeomorph.finTwoArrow\n  let F := e.toEquiv.trans (f.trans e.symm.toEquiv)\n  have hF : IsConnectedMap F := by\n    intro s hs\n    have h1 := hs.image e e.continuous.continuousOn\n    have h2 := (hf h1).image e.symm e.symm.continuous.continuousOn\n    change IsConnected ((fun x => e.symm (f (e x))) '' s)\n    simpa only [Set.image_image] using h2\n  have hinv := h 2 (by decide) F hF\n  have h1 := hT.image e.symm e.symm.continuous.continuousOn\n  have h2 := (hinv h1).image e e.continuous.continuousOn\n  apply hbad\n  rw [← Equiv.image_symm_eq_preimage]\n  simpa [Set.image_image, F] using h2\n\ntheorem Opn.mathoverflow_235893_refuted : ¬ (∀ n > 1, ∀ (f : ℝ^n ≃ ℝ^n), IsConnectedMap f → IsConnectedMap f.symm) := (opn_closing_link @_root_.Opn.plane_connectedness_preserving_bijection_with_disconnected_arc_preimage)\n"
+  },
+  "statement_hash": "5d28820fd748cae0e55b4e08cc642b9812b5720b485a6f71c538c32ceef76bf7",
+  "target_id": "mathoverflow-235893",
+  "verdict": "refuted"
+}

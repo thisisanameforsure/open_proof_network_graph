@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-6a7e81a5",
+    "inputs": [
+      "variant-6a7e81a5"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "erdos-573",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:34:12Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQCFaRhIXaJQvT0xorQiE8mePrBpl5ECbRd2QvZw4e5WszhXZeh\nRhloGY9+6OF03Qc98LymdjYsXWAgsaSamuAQw=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "c63cca4992a1d8b865e6fb599d4d30322160a93e93dc71f03cad0f4cd6236d5d",
+    "path": null,
+    "text": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AlgebraWeylAlgebra\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.FieldTheoryMilnorKTheory\nimport Defs.GroupTheoryRationalClasses\nimport Defs.Local\nimport Nodes.«variant-6a7e81a5».Proof\n\n/-! Erdős problem 573: Is it true that $$\\mathrm{ex}(n;\\{C_3,C_4\\})\\sim (n/2)^{3/2}?$$ A problem of Erdős and Simonovits. — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/573.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen Filter Asymptotics SimpleGraph\nopen scoped Classical\nopen Erdos573\n\n-- relation: refutes\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\n\n\n\n\n\n\n\n/-! Erdős problem 573: Is it true that $$\\mathrm{ex}(n;\\{C_3,C_4\\})\\sim (n/2)^{3/2}?$$ A problem of Erdős and Simonovits. — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/573.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\n\n\n\n\nprivate theorem opn_closing_link :\n    (∀ B : ℕ, ∃ n : ℕ, B ≤ n ∧\n      (1 + (1 / 100000 : ℝ)) * ((n : ℝ) / 2) ^ (3 / 2 : ℝ) <\n        (cycleExtremalNumber {3, 4} n : ℝ)) →\n    ¬ ((fun n : ℕ ↦ (cycleExtremalNumber {3, 4} n : ℝ)) ~[atTop]\n      fun n : ℕ ↦ ((n : ℝ) / 2) ^ (3 / 2 : ℝ)) := by\n  intro hgap h\n  have hnonzero : ∀ᶠ m : ℕ in atTop, ((m : ℝ) / 2) ^ (3 / 2 : ℝ) ≠ 0 := by\n    filter_upwards [eventually_ge_atTop (1 : ℕ)] with m hm\n    have hmR : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)\n    exact ne_of_gt (Real.rpow_pos_of_pos (by positivity) _)\n  have hratio := (isEquivalent_iff_tendsto_one hnonzero).mp h\n  have hub := hratio.eventually_lt_const (show (1 : ℝ) < 1 + 1 / 100000 by norm_num)\n  obtain ⟨B, hB⟩ := eventually_atTop.1 hub\n  obtain ⟨n, hn, hnGap⟩ := hgap (max 1 B)\n  have hn1 : 1 ≤ n := (le_max_left _ _).trans hn\n  have hnR : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)\n  have hdiv : 0 < ((n : ℝ) / 2) ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos (by positivity) _\n  have hnratio := hB n ((le_max_right _ _).trans hn)\n  have hnupper := (div_lt_iff₀ hdiv).mp hnratio\n  exact (not_lt_of_ge hnupper.le) hnGap\n\ntheorem Opn.erdos_573_refuted : ¬ ((fun n : ℕ ↦ (cycleExtremalNumber {3, 4} n : ℝ)) ~[atTop] fun n : ℕ ↦ ((n : ℝ) / 2) ^ (3 / 2 : ℝ)) := (opn_closing_link @_root_.Opn.erdos_573_fixed_gap)\n"
+  },
+  "statement_hash": "1c176543620d6d41c53298bc2f8ae0669ad406f28904bbaf7d0de0279126ef93",
+  "target_id": "erdos-573",
+  "verdict": "refuted"
+}
