@@ -1,0 +1,3270 @@
+-- hole: collision
+-- Related coefficient argument after reversal: E. Hasanbegović,
+-- Structural Results on the Unfair 0-1 Polynomial Conjecture,
+-- Section 2, Lemma 3 and Theorem 1, arXiv:2611.14596.
+/-- A non-binary coefficient, indexed from the leading term. -/
+private def NonunitDrop (P : ℝ[X]) (d : ℕ) : Prop :=
+  ∃ i : ℕ, i + d = P.natDegree ∧ P.coeff i ≠ 0 ∧ P.coeff i ≠ 1
+
+private theorem badDropExists {P : ℝ[X]} (h : ¬ IsZeroOne P) : ∃ d, NonunitDrop P d := by
+  by_contra bad
+  apply h
+  intro c hc
+  obtain ⟨i, hi, rfl⟩ := Polynomial.mem_coeffs_iff.mp hc
+  have hpi := Polynomial.mem_support_iff.mp hi
+  apply Finset.mem_singleton.mpr
+  by_contra h1
+  exact bad ⟨P.natDegree - i, i, Nat.add_sub_of_le (Polynomial.le_natDegree_of_ne_zero hpi), hpi, h1⟩
+
+private theorem nzpos (P : ℝ[X]) (hp : ∀ c ∈ P.coeffs, 0 ≤ c)
+    (i : ℕ) (hi : P.coeff i ≠ 0) : 0 < P.coeff i :=
+  lt_of_le_of_ne (hp _ (Polynomial.mem_coeffs_iff.mpr
+    ⟨i, Polynomial.mem_support_iff.mpr hi, rfl⟩)) (Ne.symm hi)
+
+private theorem firstInLeft (P Q : ℝ[X]) (hP : P.Monic) (hQ : Q.Monic)
+    (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (hq : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hb : IsZeroOne (P * Q)) (d : ℕ) (bad : NonunitDrop P d)
+    (early : ∀ k < d, ¬ (NonunitDrop P k ∨ NonunitDrop Q k)) :
+    0 < d ∧ ∃ i j : ℕ, i + d = P.natDegree ∧ j + d = Q.natDegree ∧
+      0 < P.coeff i ∧ 0 < Q.coeff j ∧ P.coeff i + Q.coeff j = 1 := by
+  obtain ⟨i, hi, hpi, hbad⟩ := bad
+  have hd : 0 < d := by
+    by_contra! h
+    exact hbad ((congrArg P.coeff (show i = P.natDegree by omega)).trans hP.coeff_natDegree)
+  let n := i + Q.natDegree
+  let S := Finset.HasAntidiagonal.antidiagonal n
+  let f := fun z : ℕ × ℕ => P.coeff z.1 * Q.coeff z.2
+  have hS : (i, Q.natDegree) ∈ S := Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl
+  have hf : f (i, Q.natDegree) = P.coeff i := by simp [f, hQ.coeff_natDegree]
+  have hnn : ∀ z ∈ S, 0 ≤ f z := by
+    rintro ⟨a,b⟩ _
+    by_cases ha : P.coeff a = 0
+    · simp [f, ha]
+    by_cases hb' : Q.coeff b = 0
+    · simp [f, hb']
+    exact (mul_pos (nzpos P hp a ha) (nzpos Q hq b hb')).le
+  have hpos := nzpos P hp i hpi
+  have hone : ∑ z ∈ S, f z = 1 := by
+    have heq : ∑ z ∈ S, f z = (P * Q).coeff n := (Polynomial.coeff_mul P Q n).symm
+    have hprod : 0 < (P * Q).coeff n := by
+      rw [← heq]
+      exact (hf.symm ▸ hpos : 0 < f (i, Q.natDegree)).trans_le (Finset.single_le_sum hnn hS)
+    exact heq.trans (Finset.mem_singleton.mp
+      (hb (Polynomial.mem_coeffs_iff.mpr ⟨n, Polynomial.mem_support_iff.mpr hprod.ne', rfl⟩)))
+  -- Before d every supported term is a unit. An interior pair would
+  -- therefore consume the full product coefficient in addition to P_i.
+  have unique : ∀ z ∈ S, z ≠ (i, Q.natDegree) → f z ≠ 0 → z.1 = P.natDegree := by
+    rintro ⟨a,b⟩ hab hne hz
+    have he : a + b = i + Q.natDegree := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
+    have ha : P.coeff a ≠ 0 := fun h => hz (by simp [f,h])
+    have hb' : Q.coeff b ≠ 0 := fun h => hz (by simp [f,h])
+    have ha' := Polynomial.le_natDegree_of_ne_zero ha
+    have hb'' := Polynomial.le_natDegree_of_ne_zero hb'
+    have hlt : i < a := by
+      by_contra h
+      exact hne (Prod.ext (by dsimp; omega) (by dsimp; omega))
+    change a = P.natDegree
+    by_contra htop
+    have hpa : P.coeff a = 1 := by
+      by_contra h
+      exact early (P.natDegree - a) (by omega) (Or.inl ⟨a, by omega, ha, h⟩)
+    have hqb : Q.coeff b = 1 := by
+      by_contra h
+      exact early (Q.natDegree - b) (by omega) (Or.inr ⟨b, by omega, hb', h⟩)
+    have sub : {(a,b), (i,Q.natDegree)} ⊆ S :=
+      Finset.insert_subset hab (Finset.singleton_subset_iff.mpr hS)
+    have hu := Finset.sum_le_sum_of_subset_of_nonneg (f := f) sub (fun z hz _ => hnn z hz)
+    have hunit : f (a,b) = 1 := by simp [f,hpa,hqb]
+    rw [hone, Finset.sum_pair hne, hf, hunit] at hu
+    linarith
+  have other : ∃ z ∈ S, z ≠ (i, Q.natDegree) ∧ f z ≠ 0 := by
+    by_contra! h
+    apply hbad
+    rw [← hf, ← hone]
+    exact (Finset.sum_eq_single_of_mem _ hS h).symm
+  obtain ⟨⟨a,j⟩, haj, hne, hz⟩ := other
+  have ha : a = P.natDegree := unique _ haj hne hz
+  subst a
+  have hj : P.natDegree + j = i + Q.natDegree := Finset.HasAntidiagonal.mem_antidiagonal.mp haj
+  have hf' : f (P.natDegree,j) = Q.coeff j := by simp [f,hP.coeff_natDegree]
+  refine ⟨hd,i,j,hi,by omega,hpos,nzpos Q hq j (hf' ▸ hz),?_⟩
+  have sub : {(P.natDegree,j), (i,Q.natDegree)} ⊆ S :=
+    Finset.insert_subset haj (Finset.singleton_subset_iff.mpr hS)
+  have heq : ∑ z ∈ ({(P.natDegree,j), (i,Q.natDegree)} : Finset (ℕ × ℕ)), f z = ∑ z ∈ S, f z := by
+    apply Finset.sum_subset sub
+    rintro ⟨a,b⟩ hab hnot
+    have hn : (a,b) ≠ (i, Q.natDegree) := fun h => hnot (by simp [h])
+    by_contra h
+    have ha : a = P.natDegree := unique _ hab hn h
+    have he : a + b = i + Q.natDegree := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
+    have hj' : b = j := by omega
+    exact hnot (by simp [ha,hj'])
+  rw [hone, Finset.sum_pair hne, hf, hf', add_comm] at heq
+  exact heq
+
+/-- At the smallest non-binary distance, both coefficients are positive
+and sum to exactly one, and all smaller distances in both factors are binary. -/
+private theorem firstComplementaryPair (P Q : ℝ[X]) (hP : P.Monic) (hQ : Q.Monic)
+    (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (hq : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hb : IsZeroOne (P * Q)) (fail : ¬ (IsZeroOne P ∧ IsZeroOne Q)) :
+    ∃ d : ℕ, (∀ k < d, ¬ (NonunitDrop P k ∨ NonunitDrop Q k)) ∧
+      0 < d ∧ ∃ i j : ℕ, i + d = P.natDegree ∧ j + d = Q.natDegree ∧
+        0 < P.coeff i ∧ 0 < Q.coeff j ∧ P.coeff i + Q.coeff j = 1 := by
+  classical
+  have ex : ∃ d, NonunitDrop P d ∨ NonunitDrop Q d := by
+    by_cases h : IsZeroOne P
+    · obtain ⟨d,hq'⟩ := badDropExists (P := Q) (fun q => fail ⟨h,q⟩)
+      exact ⟨d,Or.inr hq'⟩
+    obtain ⟨d,hp'⟩ := badDropExists h
+    exact ⟨d,Or.inl hp'⟩
+  let d := Nat.find ex
+  have early : ∀ k < d, ¬ (NonunitDrop P k ∨ NonunitDrop Q k) :=
+    fun _ hk => Nat.find_min ex hk
+  refine ⟨d,early,?_⟩
+  rcases Nat.find_spec ex with hp' | hq'
+  · exact firstInLeft P Q hP hQ hp hq hb d hp' early
+  obtain ⟨hd,j,i,hj,hi,pj,pi,he⟩ := firstInLeft Q P hQ hP hq hp
+    (by rw [mul_comm]; exact hb) d hq' (fun k hk bad => early k hk bad.symm)
+  exact ⟨hd,i,j,hi,hj,pi,pj,(add_comm _ _).trans he⟩
+
+
+/-- A monic factor of a monic binary polynomial has algebraic integer
+coefficients. This step needs no positivity hypothesis on either factor. -/
+private theorem binaryProduct_integralCoeff (P Q : ℝ[X]) (hP : P.Monic) (hQ : Q.Monic)
+    (hb : IsZeroOne (P * Q)) (i : ℕ) : IsIntegral ℤ (P.coeff i) := by
+  have lift : P * Q ∈ Polynomial.lifts (algebraMap ℤ ℝ) := by
+    apply (Polynomial.lifts_iff_coeff_lifts _).mpr
+    intro n
+    by_cases hz : (P * Q).coeff n = 0
+    · exact ⟨0, (map_zero _).trans hz.symm⟩
+    have ho : (P * Q).coeff n = 1 := Finset.mem_singleton.mp
+      (hb (Polynomial.mem_coeffs_iff.mpr ⟨n, Polynomial.mem_support_iff.mpr hz, rfl⟩))
+    exact ⟨1, (map_one _).trans ho.symm⟩
+  obtain ⟨F, hF⟩ := (Polynomial.mem_lifts _).mp lift
+  have hm : F.Monic := Polynomial.monic_of_injective
+    (FaithfulSMul.algebraMap_injective ℤ ℝ) (by rw [hF]; exact hP.mul hQ)
+  have hl := integralClosure.mem_lifts_of_monic_of_dvd_map ℝ hm hP
+    (show P ∣ F.map (algebraMap ℤ ℝ) from ⟨Q,hF⟩)
+  obtain ⟨x, hx⟩ := (Polynomial.lifts_iff_coeff_lifts _).mp hl i
+  rw [← hx]
+  exact (mem_integralClosure_iff ℤ ℝ).mp x.property
+
+/-- An algebraic integer strictly between zero and one cannot be rational. -/
+private theorem irrBetween (x : ℝ) (hx : IsIntegral ℤ x)
+    (h0 : 0 < x) (h1 : x < 1) : Irrational x := by
+  rintro ⟨q, rfl⟩
+  have hq : IsIntegral ℤ q :=
+    (isIntegral_algebraMap_iff (R := ℤ) (x := q) (algebraMap ℚ ℝ).injective).mp hx
+  obtain ⟨z, hz⟩ := IsIntegrallyClosed.isIntegral_iff.mp hq
+  change (z : ℚ) = q at hz
+  subst q
+  have hz0 : 0 < z := by exact_mod_cast h0
+  have hz1 : z < 1 := by exact_mod_cast h1
+  omega
+
+/-- At the first exceptional distance both entries are irrational
+algebraic integers in the open unit interval, with sum one. -/
+private theorem firstIrrationalPair (P Q : ℝ[X]) (hP : P.Monic) (hQ : Q.Monic)
+    (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (hq : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hb : IsZeroOne (P * Q)) (fail : ¬ (IsZeroOne P ∧ IsZeroOne Q)) :
+    ∃ d : ℕ, (∀ k < d, ¬ (NonunitDrop P k ∨ NonunitDrop Q k)) ∧
+      0 < d ∧ ∃ i j : ℕ, i + d = P.natDegree ∧ j + d = Q.natDegree ∧
+        0 < P.coeff i ∧ 0 < Q.coeff j ∧ P.coeff i + Q.coeff j = 1 ∧
+        IsIntegral ℤ (P.coeff i) ∧ IsIntegral ℤ (Q.coeff j) ∧
+        Irrational (P.coeff i) ∧ Irrational (Q.coeff j) := by
+  obtain ⟨d,earlier,hd,i,j,hi,hj,pi,qj,hs⟩ := firstComplementaryPair P Q hP hQ hp hq hb fail
+  have ip := binaryProduct_integralCoeff P Q hP hQ hb i
+  have iq := binaryProduct_integralCoeff Q P hQ hP (by rw [mul_comm]; exact hb) j
+  exact ⟨d,earlier,hd,i,j,hi,hj,pi,qj,hs,ip,iq,
+    irrBetween _ ip pi (by linarith), irrBetween _ iq qj (by linarith)⟩
+
+-- Ranbaixin, with OpenAI Codex (GPT-6). Count exceptional positions
+-- separately in P and Q. At each extreme the two coefficients sum to
+-- one. Their alignment forbids a second unit pair in a positive row.
+-- For 3 versus 2 the two cross rows force opposite strict inequalities.
+-- For 4 versus 1 the single exception also occurs in the other factor.
+-- The only remaining coefficient would be forced to be rational.
+-- Related work on one fractional coefficient and distinct values:
+-- https://github.com/samuelcabiri/unfair-coefficient-bounds
+-- No priority claim. The arbitrary-degree conjecture remains open.
+private noncomputable def exceptions (P : ℝ[X]) : Finset ℕ :=
+  P.support.filter fun i => P.coeff i ≠ 1
+
+private theorem mem_exceptions (P : ℝ[X]) (i : ℕ) :
+    i ∈ exceptions P ↔ P.coeff i ≠ 0 ∧ P.coeff i ≠ 1 := by
+  simp only [exceptions, Finset.mem_filter, Polynomial.mem_support_iff]
+
+private theorem nonnegAt (P : ℝ[X]) (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (i : ℕ) :
+    0 ≤ P.coeff i := by
+  by_cases h : P.coeff i = 0
+  · exact h.ge
+  exact hp _ (Polynomial.mem_coeffs_iff.mpr ⟨i, Polynomial.mem_support_iff.mpr h, rfl⟩)
+
+private theorem diagonal (P Q : ℝ[X])
+    (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (hq : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hb : IsZeroOne (P * Q)) (i k j : ℕ)
+    (pi0 : 0 < P.coeff i) (pi1 : P.coeff i < 1)
+    (qj0 : 0 < Q.coeff j) (qj1 : Q.coeff j < 1)
+    (left : ∀ t ∈ exceptions P, t = i ∨ t = k)
+    (right : ∀ t ∈ exceptions Q, t = j) :
+    P.coeff i * Q.coeff j + P.coeff k = 1 := by
+  let S := Finset.HasAntidiagonal.antidiagonal (i + j)
+  let f := fun z : ℕ × ℕ => P.coeff z.1 * Q.coeff z.2
+  have hij : (i,j) ∈ S := Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl
+  have nn : ∀ z ∈ S, 0 ≤ f z := fun z _ =>
+    mul_nonneg (nonnegAt P hp z.1) (nonnegAt Q hq z.2)
+  have pos : 0 < f (i,j) := mul_pos pi0 qj0
+  have small : f (i,j) < 1 := (mul_lt_of_lt_one_right pi0 qj1).trans pi1
+  have one : ∑ z ∈ S, f z = 1 := by
+    have e : ∑ z ∈ S, f z = (P * Q).coeff (i+j) := (Polynomial.coeff_mul P Q _).symm
+    have nz : 0 < (P * Q).coeff (i+j) := by
+      rw [← e]
+      exact pos.trans_le (Finset.single_le_sum nn hij)
+    exact e.trans (Finset.mem_singleton.mp
+      (hb (Polynomial.mem_coeffs_iff.mpr ⟨_, Polynomial.mem_support_iff.mpr nz.ne', rfl⟩)))
+  have other : ∃ z ∈ S, z ≠ (i,j) ∧ f z ≠ 0 := by
+    by_contra! h
+    exact small.ne ((Finset.sum_eq_single_of_mem _ hij h).symm.trans one)
+  have unique : ∀ u v, (u,v) ∈ S → (u,v) ≠ (i,j) → f (u,v) ≠ 0 →
+      u = k ∧ Q.coeff v = 1 := by
+    intro u v huv hne hz
+    have e : u + v = i + j := Finset.HasAntidiagonal.mem_antidiagonal.mp huv
+    have ui : u ≠ i := fun eu => hne (Prod.ext eu (show v = j by omega))
+    have vj : v ≠ j := by omega
+    have pu : P.coeff u ≠ 0 := fun h => hz (by simp [f, h])
+    have qv : Q.coeff v ≠ 0 := fun h => hz (by simp [f, h])
+    have unit : Q.coeff v = 1 := by
+      by_contra h
+      exact vj (right _ ((mem_exceptions Q v).mpr ⟨qv,h⟩))
+    have bad : P.coeff u ≠ 1 := by
+      intro h
+      have sub : {(u,v), (i,j)} ⊆ S := Finset.insert_subset huv (Finset.singleton_subset_iff.mpr hij)
+      have le := Finset.sum_le_sum_of_subset_of_nonneg (f := f) sub (fun z hs _ => nn z hs)
+      have uv : f (u,v) = 1 := by simp [f, h, unit]
+      rw [one, Finset.sum_pair hne, uv] at le
+      exact (lt_add_of_pos_right 1 pos).not_ge le
+    exact ⟨(left _ ((mem_exceptions P u).mpr ⟨pu,bad⟩)).resolve_left ui, unit⟩
+  obtain ⟨⟨u,v⟩, huv, hne, hz⟩ := other
+  obtain ⟨uk, qv⟩ := unique u v huv hne hz
+  have e : u + v = i + j := Finset.HasAntidiagonal.mem_antidiagonal.mp huv
+  have fe : f (u,v) = P.coeff k := by simp [f,uk,qv]
+  have sub : {(u,v), (i,j)} ⊆ S := Finset.insert_subset huv (Finset.singleton_subset_iff.mpr hij)
+  have eq : ∑ z ∈ ({(u,v),(i,j)} : Finset (ℕ × ℕ)), f z = ∑ z ∈ S, f z := by
+    apply Finset.sum_subset sub
+    rintro ⟨a,b⟩ hab hnot
+    by_contra hn
+    have ne : (a,b) ≠ (i,j) := fun h => hnot (by simp [h])
+    have ak := (unique a b hab ne hn).1
+    have ee : a + b = i + j := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
+    have ep : (a,b) = (u,v) := Prod.ext (show a = u by omega) (show b = v by omega)
+    exact hnot (by simp [ep])
+  rw [one, Finset.sum_pair hne, fe, add_comm] at eq
+  exact eq
+
+private theorem impossible (P Q : ℝ[X])
+    (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (hq : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hb : IsZeroOne (P * Q)) (i j : ℕ)
+    (pi0 : 0 < P.coeff i) (qj0 : 0 < Q.coeff j)
+    (comp : P.coeff i + Q.coeff j = 1)
+    (two : (exceptions P).card ≤ 2) (single : (exceptions Q).card ≤ 1) : False := by
+  have pi1 : P.coeff i < 1 := by linarith
+  have qj1 : Q.coeff j < 1 := by linarith
+  have hi := (mem_exceptions P i).mpr ⟨pi0.ne', pi1.ne⟩
+  have hj := (mem_exceptions Q j).mpr ⟨qj0.ne', qj1.ne⟩
+  have rest : ((exceptions P).erase i).card ≤ 1 := by
+    rw [Finset.card_erase_of_mem hi]
+    omega
+  obtain ⟨k, hk⟩ := Finset.card_le_one_iff_subset_singleton.mp rest
+  have left : ∀ t ∈ exceptions P, t = i ∨ t = k := by
+    intro t ht
+    by_cases h : t = i
+    · exact Or.inl h
+    exact Or.inr (Finset.mem_singleton.mp (hk (Finset.mem_erase.mpr ⟨h,ht⟩)))
+  have right : ∀ t ∈ exceptions Q, t = j := fun t ht => Finset.card_le_one.mp single t ht j hj
+  have e1 := diagonal P Q hp hq hb i k j pi0 pi1 qj0 qj1 left right
+  have pk0 : 0 < P.coeff k := by linarith [mul_lt_of_lt_one_right pi0 qj1]
+  have pk1 : P.coeff k < 1 := by linarith [mul_pos pi0 qj0]
+  have e2 := diagonal P Q hp hq hb k i j pk0 pk1 qj0 qj1
+    (fun t ht => (left t ht).symm) right
+  have e : (P.coeff i - P.coeff k) * (1 - Q.coeff j) = 0 := by
+    linear_combination e2 - e1
+  have same := sub_eq_zero.mp ((mul_eq_zero.mp e).resolve_right (sub_ne_zero.mpr qj1.ne'))
+  linarith [mul_lt_of_lt_one_left qj0 pi1]
+
+private theorem fourExceptionalPositions (P Q : ℝ[X]) (hP : P.Monic) (hQ : Q.Monic)
+    (hp : ∀ c ∈ P.coeffs, 0 ≤ c) (hq : ∀ c ∈ Q.coeffs, 0 ≤ c)
+    (hb : IsZeroOne (P * Q)) (fail : ¬ (IsZeroOne P ∧ IsZeroOne Q)) :
+    4 ≤ (exceptions P).card + (exceptions Q).card := by
+  obtain ⟨_, _, _, i, j, _, _, pi0, qj0, comp⟩ := firstComplementaryPair P Q hP hQ hp hq hb fail
+  have p : 0 < (exceptions P).card :=
+    Finset.card_pos.mpr ⟨i, (mem_exceptions P i).mpr ⟨pi0.ne', by linarith⟩⟩
+  have q : 0 < (exceptions Q).card :=
+    Finset.card_pos.mpr ⟨j, (mem_exceptions Q j).mpr ⟨qj0.ne', by linarith⟩⟩
+  by_contra h
+  by_cases one : (exceptions Q).card ≤ 1
+  · exact impossible P Q hp hq hb i j pi0 qj0 comp (by omega) one
+  exact impossible Q P hq hp (by rw [mul_comm]; exact hb) j i qj0 pi0
+    ((add_comm _ _).trans comp) (by omega) (by omega)
+
+private def Hyp (P Q : ℝ[X]) : Prop :=
+  P.Monic ∧ Q.Monic ∧ (∀ c ∈ P.coeffs, 0 ≤ c) ∧ (∀ c ∈ Q.coeffs, 0 ≤ c) ∧ IsZeroOne (P*Q)
+
+private theorem Hyp.mp {P Q : ℝ[X]} (h : Hyp P Q) : P.Monic := h.1
+private theorem Hyp.mq {P Q : ℝ[X]} (h : Hyp P Q) : Q.Monic := h.2.1
+private theorem Hyp.np {P Q : ℝ[X]} (h : Hyp P Q) : ∀ c ∈ P.coeffs, 0 ≤ c := h.2.2.1
+private theorem Hyp.nq {P Q : ℝ[X]} (h : Hyp P Q) : ∀ c ∈ Q.coeffs, 0 ≤ c := h.2.2.2.1
+private theorem Hyp.prod {P Q : ℝ[X]} (h : Hyp P Q) : IsZeroOne (P*Q) := h.2.2.2.2
+
+private theorem Hyp.flip {P Q : ℝ[X]} (h : Hyp P Q) : Hyp Q P :=
+  ⟨h.mq, h.mp, h.nq, h.np, by rw [mul_comm]; exact h.prod⟩
+
+private theorem nonneg {P : ℝ[X]} (h : ∀ c ∈ P.coeffs, 0 ≤ c) (i : ℕ) : 0 ≤ P.coeff i := by
+  by_cases e : P.coeff i = 0
+  · exact e.ge
+  exact h _ (Polynomial.mem_coeffs_iff.mpr ⟨i, Polynomial.mem_support_iff.mpr e, rfl⟩)
+
+private theorem coeff_binary {P : ℝ[X]} (h : IsZeroOne P) (i : ℕ) (nz : P.coeff i ≠ 0) :
+    P.coeff i = 1 :=
+  Finset.mem_singleton.mp (h (Polynomial.mem_coeffs_iff.mpr
+    ⟨i, Polynomial.mem_support_iff.mpr nz, rfl⟩))
+
+private theorem Hyp.le_one {P Q : ℝ[X]} (h : Hyp P Q) (i : ℕ) : P.coeff i ≤ 1 := by
+  have e : P.coeff i ≤ (P * Q).coeff (i + Q.natDegree) := by
+    rw [Polynomial.coeff_mul]
+    have sub := Finset.single_le_sum
+      (s := Finset.HasAntidiagonal.antidiagonal (i + Q.natDegree))
+      (f := fun t : ℕ × ℕ => P.coeff t.1 * Q.coeff t.2)
+      (fun t _ => mul_nonneg (nonneg h.np t.1) (nonneg h.nq t.2))
+      (a := (i, Q.natDegree)) (Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl)
+    simpa only [h.mq.coeff_natDegree, mul_one] using sub
+  apply e.trans
+  by_cases hz : (P * Q).coeff (i + Q.natDegree) = 0
+  · simp [hz]
+  exact (coeff_binary h.prod _ hz).le
+
+private theorem Hyp.inside {P Q : ℝ[X]} (h : Hyp P Q) {i : ℕ} (hi : i ∈ exceptions P) :
+    0 < P.coeff i ∧ P.coeff i < 1 := by
+  obtain ⟨nz,ne⟩ := (mem_exceptions P i).mp hi
+  exact ⟨lt_of_le_of_ne (nonneg h.np i) nz.symm, lt_of_le_of_ne (h.le_one i) ne⟩
+
+private theorem Hyp.trailing {P Q : ℝ[X]} (h : Hyp P Q) : P.trailingCoeff = 1 := by
+  have mul : P.trailingCoeff * Q.trailingCoeff = 1 := by
+    rw [← Polynomial.trailingCoeff_mul]
+    have hn := Polynomial.trailingCoeff_nonzero_iff_nonzero.mpr (h.mp.mul h.mq).ne_zero
+    exact coeff_binary h.prod (P * Q).natTrailingDegree hn
+  have le : P.trailingCoeff ≤ 1 := h.le_one P.natTrailingDegree
+  have le' : Q.trailingCoeff ≤ 1 := h.flip.le_one Q.natTrailingDegree
+  have pos : 0 ≤ P.trailingCoeff := nonneg h.np P.natTrailingDegree
+  exact le.antisymm (mul ▸ (mul_le_of_le_one_right pos le'))
+
+private theorem reverse_sub (P : ℝ[X]) : P.reverse.coeffs ⊆ P.coeffs := by
+  intro c hc
+  obtain ⟨i, hi, rfl⟩ := Polynomial.mem_coeffs_iff.mp hc
+  rw [Polynomial.mem_support_iff, Polynomial.coeff_reverse] at hi
+  exact Polynomial.mem_coeffs_iff.mpr ⟨_, Polynomial.mem_support_iff.mpr hi,
+    Polynomial.coeff_reverse P i⟩
+
+private theorem Hyp.rev {P Q : ℝ[X]} (h : Hyp P Q) : Hyp P.reverse Q.reverse := by
+  refine ⟨?_,?_,fun c hc => h.np c (reverse_sub P hc),
+    fun c hc => h.nq c (reverse_sub Q hc),?_⟩
+  · exact (P.reverse_leadingCoeff.trans h.trailing : P.reverse.leadingCoeff = 1)
+  · exact (Q.reverse_leadingCoeff.trans h.flip.trailing : Q.reverse.leadingCoeff = 1)
+  · rw [← Polynomial.reverse_mul_of_domain]
+    exact fun _ hc => h.prod (reverse_sub (P*Q) hc)
+
+private theorem mirror {P : ℝ[X]} {i : ℕ} (hi : i ∈ exceptions P) :
+    P.reverse.coeff (P.natDegree - i) = P.coeff i := by
+  have le := Polynomial.le_natDegree_of_ne_zero ((mem_exceptions P i).mp hi).1
+  rw [Polynomial.coeff_reverse, Polynomial.revAt_le (Nat.sub_le _ _), Nat.sub_sub_self le]
+
+private theorem rev_mem {P : ℝ[X]} {i : ℕ} (hi : i ∈ exceptions P) :
+    P.natDegree - i ∈ exceptions P.reverse := by
+  rw [mem_exceptions, mirror hi]
+  exact (mem_exceptions P i).mp hi
+
+private theorem top_bound {P : ℝ[X]} {i d : ℕ} (ed : i + d = P.natDegree)
+    (early : ∀ r < d, ¬ NonunitDrop P r) {u : ℕ} (hu : u ∈ exceptions P) : u ≤ i := by
+  obtain ⟨nz,ne⟩ := (mem_exceptions P u).mp hu
+  have le := Polynomial.le_natDegree_of_ne_zero nz
+  by_contra h
+  exact early (P.natDegree-u) (by omega) ⟨u,by omega,nz,ne⟩
+
+private theorem Hyp.top {P Q : ℝ[X]} (h : Hyp P Q) {i j : ℕ} (hi : i ∈ exceptions P) (hj : j ∈ exceptions Q)
+    (pi : ∀ k ∈ exceptions P, k ≤ i) (qj : ∀ k ∈ exceptions Q, k ≤ j) :
+    P.coeff i + Q.coeff j = 1 := by
+  have fail : ¬ (IsZeroOne P ∧ IsZeroOne Q) := fun he =>
+    ((mem_exceptions P i).mp hi).2 (coeff_binary he.1 i ((mem_exceptions P i).mp hi).1)
+  obtain ⟨d,early,_,u,v,hu,hv,pu,qv,comp⟩ :=
+    firstComplementaryPair P Q h.mp h.mq h.np h.nq h.prod fail
+  have ui : u = i := le_antisymm
+    (pi _ ((mem_exceptions P u).mpr ⟨pu.ne', by linarith⟩))
+    (top_bound hu (fun k hk bad => early k hk (.inl bad)) hi)
+  have vj : v = j := le_antisymm
+    (qj _ ((mem_exceptions Q v).mpr ⟨qv.ne', by linarith⟩))
+    (top_bound hv (fun k hk bad => early k hk (.inr bad)) hj)
+  rwa [ui, vj] at comp
+
+private theorem reverse_bound {P : ℝ[X]} {i : ℕ} (pi : ∀ k ∈ exceptions P, i ≤ k)
+    (k : ℕ) (hk : k ∈ exceptions P.reverse) : k ≤ P.natDegree-i := by
+  obtain ⟨nz,ne⟩ := (mem_exceptions P.reverse k).mp hk
+  have le := (Polynomial.le_natDegree_of_ne_zero nz).trans P.reverse_natDegree_le
+  rw [Polynomial.coeff_reverse, Polynomial.revAt_le le] at nz ne
+  have := pi _ ((mem_exceptions P _).mpr ⟨nz,ne⟩)
+  omega
+
+private theorem Hyp.bottom {P Q : ℝ[X]} (h : Hyp P Q) {i j : ℕ} (hi : i ∈ exceptions P) (hj : j ∈ exceptions Q)
+    (pi : ∀ k ∈ exceptions P, i ≤ k) (qj : ∀ k ∈ exceptions Q, j ≤ k) :
+    P.coeff i + Q.coeff j = 1 := by
+  have e := h.rev.top (rev_mem hi) (rev_mem hj) (reverse_bound pi) (reverse_bound qj)
+  rwa [mirror hi, mirror hj] at e
+
+private noncomputable def entry (Q : ℝ[X]) (n i : ℕ) : ℝ := if i ≤ n then Q.coeff (n-i) else 0
+
+private noncomputable def unit (c : ℝ) : ℝ := if c = 1 then 1 else 0
+
+private theorem unit_cases (c : ℝ) : unit c = 0 ∨ unit c = 1 := by
+  unfold unit
+  split <;> simp
+
+private theorem off {Q : ℝ[X]} {n i : ℕ} (no : ∀ v ∈ exceptions Q, i + v ≠ n) :
+    entry Q n i = 0 ∨ entry Q n i = 1 := by
+  unfold entry
+  split
+  · by_contra! h
+    exact no _ ((mem_exceptions Q _).mpr h) (by omega)
+  · exact Or.inl rfl
+
+private theorem on (Q : ℝ[X]) (i j : ℕ) : entry Q (i+j) i = Q.coeff j := by
+  simp [entry]
+
+private theorem on' (Q : ℝ[X]) (i j : ℕ) : entry Q (i+j) j = Q.coeff i := by
+  rw [add_comm, on]
+
+private theorem collect (P Q : ℝ[X]) (n : ℕ) (w : ℝ → ℝ) (w0 : w 0 = 0) :
+    (∑ z ∈ Finset.HasAntidiagonal.antidiagonal n,
+       if z.1 ∈ exceptions P then P.coeff z.1 * w (Q.coeff z.2) else 0) =
+    ∑ i ∈ exceptions P, P.coeff i * w (entry Q n i) := by
+  rw [← Finset.sum_filter]
+  let S := (exceptions P).filter (· ≤ n)
+  trans ∑ i ∈ S, P.coeff i * w (entry Q n i)
+  · apply Finset.sum_bij (fun z _ => z.1)
+    · rintro ⟨u,v⟩ h
+      obtain ⟨e,p⟩ := Finset.mem_filter.mp h
+      have eq : u+v=n := Finset.HasAntidiagonal.mem_antidiagonal.mp e
+      exact Finset.mem_filter.mpr ⟨p,show u ≤ n by omega⟩
+    · rintro ⟨u,v⟩ h ⟨s,t⟩ k he
+      have e : u+v=n := Finset.HasAntidiagonal.mem_antidiagonal.mp (Finset.mem_filter.mp h).1
+      have f : s+t=n := Finset.HasAntidiagonal.mem_antidiagonal.mp (Finset.mem_filter.mp k).1
+      change u = s at he
+      exact Prod.ext he (show v = t by omega)
+    · intro i hi
+      obtain ⟨p,le⟩ := Finset.mem_filter.mp hi
+      exact ⟨(i,n-i),Finset.mem_filter.mpr
+        ⟨Finset.HasAntidiagonal.mem_antidiagonal.mpr (show i+(n-i)=n by omega),p⟩,rfl⟩
+    · rintro ⟨u,v⟩ h
+      have e : u+v=n := Finset.HasAntidiagonal.mem_antidiagonal.mp (Finset.mem_filter.mp h).1
+      subst n
+      simp only [on]
+  · apply Finset.sum_subset (Finset.filter_subset _ _)
+    intro i hi hn
+    have gt : ¬ i ≤ n := fun h => hn (Finset.mem_filter.mpr ⟨hi,h⟩)
+    simp [entry,gt,w0]
+
+private theorem turn (n : ℕ) (f : ℕ × ℕ → ℝ) :
+    (∑ z ∈ Finset.HasAntidiagonal.antidiagonal n, f z) =
+      ∑ z ∈ Finset.HasAntidiagonal.antidiagonal n, f z.swap := by
+  have swap : ∀ z ∈ Finset.HasAntidiagonal.antidiagonal n,
+      z.swap ∈ Finset.HasAntidiagonal.antidiagonal n := by
+    intro z h
+    exact Finset.HasAntidiagonal.mem_antidiagonal.mpr
+      ((add_comm z.2 z.1).trans (Finset.HasAntidiagonal.mem_antidiagonal.mp h))
+  exact Finset.sum_bij' (fun z _ => z.swap) (fun z _ => z.swap) swap swap
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+
+private theorem Hyp.row {P Q : ℝ[X]} (h : Hyp P Q) {n i : ℕ} (hi : i ∈ exceptions P)
+    (nz : 0 < entry Q n i) :
+    (∑ u ∈ exceptions P, P.coeff u * entry Q n u) +
+    (∑ v ∈ exceptions Q, Q.coeff v * unit (entry P n v)) = 1 := by
+  have le : i ≤ n := by
+    by_contra he
+    simp [entry,he] at nz
+  rw [entry, if_pos le] at nz
+  let S := Finset.HasAntidiagonal.antidiagonal n
+  let f := fun z : ℕ × ℕ => P.coeff z.1 * Q.coeff z.2
+  have mem : (i,n-i) ∈ S :=
+    Finset.HasAntidiagonal.mem_antidiagonal.mpr (show i+(n-i)=n by omega)
+  have nn : ∀ z ∈ S, 0 ≤ f z := fun z _ => mul_nonneg (nonneg h.np z.1) (nonneg h.nq z.2)
+  have pos : 0 < f (i,n-i) := mul_pos (h.inside hi).1 nz
+  have one : ∑ z ∈ S, f z = 1 := by
+    have e : ∑ z ∈ S, f z = (P*Q).coeff n := (Polynomial.coeff_mul P Q n).symm
+    exact e.trans (coeff_binary h.prod n (by
+      rw [← e]
+      exact (pos.trans_le (Finset.single_le_sum nn mem)).ne'))
+  have forbid : ∀ z ∈ S, P.coeff z.1 = 1 → Q.coeff z.2 ≠ 1 := by
+    intro z hz hp hq
+    have ne : z ≠ (i,n-i) := by
+      intro e
+      subst z
+      exact ((mem_exceptions P i).mp hi).2 hp
+    have sub : {z,(i,n-i)} ⊆ S := Finset.insert_subset hz (Finset.singleton_subset_iff.mpr mem)
+    have hu := Finset.sum_le_sum_of_subset_of_nonneg (f:=f) sub (fun x hx _ => nn x hx)
+    have eq : f z = 1 := by simp [f,hp,hq]
+    rw [one, Finset.sum_pair ne, eq] at hu
+    exact (lt_add_of_pos_right 1 pos).not_ge hu
+  change (∑ u ∈ exceptions P, P.coeff u * id (entry Q n u)) + _ = _
+  rw [← collect P Q n id rfl, ← collect Q P n unit (by simp [unit])]
+  conv_lhs => rhs; rw [turn]
+  rw [← Finset.sum_add_distrib, ← one]
+  apply Finset.sum_congr rfl
+  intro z hz
+  by_cases e : P.coeff z.1 = 1
+  · have q := forbid z hz e
+    by_cases b : Q.coeff z.2 = 0
+    · simp [mem_exceptions, e,b,f]
+    simp [mem_exceptions,e,b,q,unit,f]
+  by_cases a : P.coeff z.1 = 0
+  · simp [mem_exceptions,a,unit,f]
+  simp [mem_exceptions,a,e,unit,f]
+
+private theorem corner {P Q : ℝ[X]} (h : Hyp P Q) {i k j l : ℕ} (p : exceptions P = {i,k})
+    (q : exceptions Q = {j,l}) (ik : i ≠ k) (jl : j ≠ l)
+    (diff : k + l ≠ i + j) (comp : P.coeff k + Q.coeff l = 1) :
+    P.coeff k * Q.coeff l < P.coeff i * Q.coeff j := by
+  obtain ⟨pi,pi'⟩ := h.inside (i:=i) (by simp [p])
+  obtain ⟨pk,pk'⟩ := h.inside (i:=k) (by simp [p])
+  obtain ⟨qj,qj'⟩ := h.flip.inside (i:=j) (by simp [q])
+  obtain ⟨ql,ql'⟩ := h.flip.inside (i:=l) (by simp [q])
+  have e := h.row (n:=i+j) (i:=i) (by simp [p]) (by rw [on]; exact qj)
+  have offk : entry Q (i+j) k = 0 ∨ entry Q (i+j) k = 1 := by
+    apply off
+    intro v hv
+    simp only [q,Finset.mem_insert,Finset.mem_singleton] at hv
+    rcases hv with rfl|rfl <;> omega
+  rw [p,q,Finset.sum_pair ik,Finset.sum_pair jl,on,on',
+    show unit (P.coeff i) = 0 by simp [unit,pi'.ne]] at e
+  have small := (mul_lt_of_lt_one_right pi qj').trans pi'
+  rcases offk with hx|hx <;> rcases unit_cases (entry P (i+j) l) with hy|hy <;>
+    rw [hx,hy] at e <;>
+    linarith [mul_pos pi qj, mul_lt_of_lt_one_right pk ql', mul_lt_of_lt_one_left ql pk']
+
+private theorem sorted_pair {s : Finset ℕ} (hs : s.card = 2) :
+    ∃ i k, i < k ∧ s = {i,k} := by
+  obtain ⟨x,y,ne,rfl⟩ := Finset.card_eq_two.mp hs
+  rcases ne.lt_or_gt with e|e
+  · exact ⟨x,y,e,rfl⟩
+  exact ⟨y,x,e,Finset.pair_comm _ _⟩
+
+private theorem noTwoTwo {P Q : ℝ[X]} (h : Hyp P Q) (p2 : (exceptions P).card = 2)
+    (q2 : (exceptions Q).card = 2) : False := by
+  obtain ⟨i,k,ik,p⟩ := sorted_pair p2
+  obtain ⟨j,l,jl,q⟩ := sorted_pair q2
+  have bot : P.coeff i + Q.coeff j = 1 := by
+    apply h.bottom (by simp [p]) (by simp [q])
+    · simp [p,ik.le]
+    · simp [q,jl.le]
+  have top : P.coeff k + Q.coeff l = 1 := by
+    apply h.top (by simp [p]) (by simp [q])
+    · simp [p,ik.le]
+    · simp [q,jl.le]
+  have a := corner h p q ik.ne jl.ne (by omega) top
+  have b := corner h (p.trans (Finset.pair_comm _ _)) (q.trans (Finset.pair_comm _ _))
+    ik.ne' jl.ne' (by omega) bot
+  exact a.not_ge b.le
+
+private theorem sorted_triple {s : Finset ℕ} (hs : s.card = 3) :
+    ∃ i m k, i < m ∧ m < k ∧ s = {i,m,k} := by
+  obtain ⟨x,y,z,hxy,hxz,hyz,rfl⟩ := Finset.card_eq_three.mp hs
+  have order : x < y ∧ y < z ∨ x < z ∧ z < y ∨ y < x ∧ x < z ∨
+      y < z ∧ z < x ∨ z < x ∧ x < y ∨ z < y ∧ y < x := by omega
+  rcases order with h|h|h|h|h|h
+  · exact ⟨x,y,z,h.1,h.2,rfl⟩
+  · exact ⟨x,z,y,h.1,h.2,by ext t; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto⟩
+  · exact ⟨y,x,z,h.1,h.2,by ext t; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto⟩
+  · exact ⟨y,z,x,h.1,h.2,by ext t; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto⟩
+  · exact ⟨z,x,y,h.1,h.2,by ext t; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto⟩
+  · exact ⟨z,y,x,h.1,h.2,by ext t; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto⟩
+
+private theorem singleOff {Q : ℝ[X]} {j t i : ℕ} (q : exceptions Q = {j}) (ne : i ≠ t) :
+    entry Q (t+j) i = 0 ∨ entry Q (t+j) i = 1 := by
+  apply off
+  intro v hv
+  have : v = j := by simpa [q] using hv
+  omega
+
+private theorem triple_row {P Q : ℝ[X]} (h : Hyp P Q) {i m k j n : ℕ}
+    (p : exceptions P = {i,m,k}) (q : exceptions Q = {j}) (im : i < m) (mk : m < k)
+    {t : ℕ} (ht : t ∈ exceptions P) (nz : 0 < entry Q n t) :
+    P.coeff i * entry Q n i + (P.coeff m * entry Q n m + P.coeff k * entry Q n k)
+      + Q.coeff j * unit (entry P n j) = 1 := by
+  have e := h.row ht nz
+  rw [p, q, Finset.sum_insert (by simp [im.ne,(im.trans mk).ne]), Finset.sum_pair mk.ne,
+    Finset.sum_singleton] at e
+  exact e
+
+private theorem force_middle {a b c x y : ℝ} (comp : a+b=1)
+    (pa : 0 < a) (pb : 0 < b) (c1 : c < 1) (x01 : x = 0 ∨ x = 1) (y01 : y = 0 ∨ y = 1)
+    (e : a*x + (c*b + a*y) + b*0 = 1) :
+    x=1 ∧ c*b+2*a=1 := by
+  have small := mul_lt_of_lt_one_left pb c1
+  rcases x01 with rfl|rfl <;> rcases y01 with rfl|rfl <;>
+    constructor <;> linarith
+
+private theorem force_high {a b c x y : ℝ} (comp : a+b=1)
+    (pa : 0 < a) (pb : 0 < b) (mid : c*b+2*a=1)
+    (x01 : x = 0 ∨ x = 1) (y01 : y = 0 ∨ y = 1)
+    (e : a*x + (c*y + a*b) + b*0 = 1) :
+    x=1 ∧ a=c := by
+  have b1 : b < 1 := by linarith
+  have a1 : a < 1 := by linarith
+  have sm := mul_lt_of_lt_one_left pb a1
+  have yy : y = 1 := by
+    rcases y01 with h|h
+    · rcases x01 with hx|hx <;> rw [h,hx] at e <;> linarith [mul_lt_of_lt_one_right pa b1]
+    exact h
+  rw [yy] at e
+  rcases x01 with hx|hx
+  · rw [hx] at e
+    have key : a * (1 - b*b) = 0 := by
+      linear_combination mid - b * e - comp
+    exact False.elim ((mul_pos pa (sub_pos.mpr
+      ((mul_lt_of_lt_one_right pb b1).trans b1))).ne' key)
+  rw [hx] at e
+  have key : (a-c) * (1-b) = 0 := by linear_combination mid - e
+  exact ⟨hx, sub_eq_zero.mp ((mul_eq_zero.mp key).resolve_right (sub_ne_zero.mpr b1.ne'))⟩
+
+private theorem noThreeOne {P Q : ℝ[X]} (h : Hyp P Q) (p3 : (exceptions P).card = 3)
+    (q1 : (exceptions Q).card = 1) : False := by
+  obtain ⟨i,m,k,im,mk,p⟩ := sorted_triple p3
+  obtain ⟨j,q⟩ := Finset.card_eq_one.mp q1
+  have ik := im.trans mk
+  have hi : i ∈ exceptions P := by simp [p]
+  have hm : m ∈ exceptions P := by simp [p]
+  have hk : k ∈ exceptions P := by simp [p]
+  have hj : j ∈ exceptions Q := by simp [q]
+  obtain ⟨pa,a1⟩ := h.inside hi
+  obtain ⟨pb,b1⟩ := h.flip.inside hj
+  have bot := h.bottom hi hj (by simp [p,im.le,ik.le]) (by simp [q])
+  have top := h.top hk hj (by simp [p,mk.le,ik.le]) (by simp [q])
+  have ends : P.coeff k = P.coeff i := by linarith
+  have mid := triple_row (n:=m+j) h p q im mk hm (by rw [on]; exact pb)
+  rw [on,on',ends,show unit (P.coeff m) = 0 by simp [unit,(h.inside hm).2.ne]] at mid
+  obtain ⟨umi,em⟩ := force_middle bot pa pb (h.inside hm).2
+    (singleOff q im.ne) (singleOff q mk.ne') mid
+  have high := triple_row (n:=k+j) h p q im mk hk (by rw [on]; exact pb)
+  rw [on,on',ends,show unit (P.coeff i) = 0 by simp [unit,a1.ne]] at high
+  obtain ⟨uki,same⟩ := force_high bot pa pb em (singleOff q ik.ne) (singleOff q mk.ne) high
+  -- The row through both forced unit positions lies above k+j.
+  let n := k + m - i + j
+  have r1 : entry Q n k = 1 := by
+    rw [entry,if_pos (by unfold n; omega)]
+    rw [entry,if_pos (by omega)] at umi
+    rwa [show n-k=m+j-i by unfold n; omega]
+  have r2 : entry Q n m = 1 := by
+    rw [entry,if_pos (by unfold n; omega)]
+    rw [entry,if_pos (by omega)] at uki
+    rwa [show n-m=k+j-i by unfold n; omega]
+  have outer := triple_row (n:=n) h p q im mk hk (by rw [r1]; norm_num)
+  rw [r1,r2,ends,← same] at outer
+  rw [← same] at em
+  have lo : 2 * P.coeff i < 1 := by linarith [mul_pos pa pb]
+  have hi3 : 1 < 3 * P.coeff i := by linarith [mul_lt_of_lt_one_right pa b1]
+  have ei : entry Q n i = 0 ∨ entry Q n i = 1 := by
+    apply off
+    intro v hv
+    have : v = j := by simpa [q] using hv
+    unfold n
+    omega
+  rcases ei with hx|hx <;> rcases unit_cases (entry P n j) with hy|hy <;>
+    rw [hx,hy] at outer <;> linarith
+
+private theorem fiveExceptionalPositions {P Q : ℝ[X]} (h : Hyp P Q) (bad : ¬ (IsZeroOne P ∧ IsZeroOne Q)) :
+    5 ≤ (exceptions P).card + (exceptions Q).card := by
+  have lower := fourExceptionalPositions P Q h.mp h.mq h.np h.nq h.prod bad
+  obtain ⟨_,_,_,i,j,_,_,pi,qj,eq⟩ :=
+    firstComplementaryPair P Q h.mp h.mq h.np h.nq h.prod bad
+  have p : 0 < (exceptions P).card :=
+    Finset.card_pos.mpr ⟨i,(mem_exceptions P i).mpr ⟨pi.ne',by linarith⟩⟩
+  have q : 0 < (exceptions Q).card :=
+    Finset.card_pos.mpr ⟨j,(mem_exceptions Q j).mpr ⟨qj.ne',by linarith⟩⟩
+  by_contra small
+  have cases : (exceptions P).card = 1 ∨ (exceptions P).card = 2 ∨
+      (exceptions P).card = 3 := by omega
+  rcases cases with a|a|a
+  · exact noThreeOne h.flip (by omega) a
+  · exact noTwoTwo h a (by omega)
+  · exact noThreeOne h a (by omega)
+
+private theorem Hyp.alignTop {P Q : ℝ[X]} (h : Hyp P Q) {i j : ℕ} (hi : i ∈ exceptions P) (hj : j ∈ exceptions Q)
+    (pi : ∀ k ∈ exceptions P, k ≤ i) (qj : ∀ k ∈ exceptions Q, k ≤ j) :
+    i + Q.natDegree = j + P.natDegree := by
+  have fail : ¬ (IsZeroOne P ∧ IsZeroOne Q) := fun he =>
+    ((mem_exceptions P i).mp hi).2 (coeff_binary he.1 i ((mem_exceptions P i).mp hi).1)
+  obtain ⟨d,early,_,u,v,hu,hv,pu,qv,comp⟩ :=
+    firstComplementaryPair P Q h.mp h.mq h.np h.nq h.prod fail
+  have ui : u = i := le_antisymm
+    (pi _ ((mem_exceptions P u).mpr ⟨pu.ne', by linarith⟩))
+    (top_bound hu (fun k hk bad => early k hk (.inl bad)) hi)
+  have vj : v = j := le_antisymm
+    (qj _ ((mem_exceptions Q v).mpr ⟨qv.ne', by linarith⟩))
+    (top_bound hv (fun k hk bad => early k hk (.inr bad)) hj)
+  omega
+
+private theorem Hyp.alignBottom {P Q : ℝ[X]} (h : Hyp P Q) {i j : ℕ} (hi : i ∈ exceptions P)
+    (hj : j ∈ exceptions Q) (pi : ∀ k ∈ exceptions P, i ≤ k) (qj : ∀ k ∈ exceptions Q, j ≤ k) :
+    i + Q.natTrailingDegree = j + P.natTrailingDegree := by
+  have e := h.rev.alignTop (rev_mem hi) (rev_mem hj) (reverse_bound pi) (reverse_bound qj)
+  rw [Polynomial.reverse_natDegree, Polynomial.reverse_natDegree] at e
+  have := P.natTrailingDegree_le_natDegree
+  have := Q.natTrailingDegree_le_natDegree
+  have := Polynomial.le_natDegree_of_ne_zero ((mem_exceptions P i).mp hi).1
+  have := Polynomial.le_natDegree_of_ne_zero ((mem_exceptions Q j).mp hj).1
+  omega
+
+private theorem Hyp.noUnits {P Q : ℝ[X]} (h : Hyp P Q) {i l u v : ℕ} (hi : i ∈ exceptions P)
+    (hl : 0 < Q.coeff l) (hu : P.coeff u = 1) (hv : Q.coeff v = 1)
+    (same : i + l = u + v) : False := by
+  let S := Finset.HasAntidiagonal.antidiagonal (u+v)
+  let f := fun z : ℕ × ℕ => P.coeff z.1 * Q.coeff z.2
+  have c : (u,v) ∈ S := Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl
+  have d : (i,l) ∈ S := Finset.HasAntidiagonal.mem_antidiagonal.mpr same
+  have one : f (u,v) = 1 := by simp only [f,hu,hv,one_mul]
+  have pos : 0 < f (i,l) := mul_pos (h.inside hi).1 hl
+  have ne : (i,l) ≠ (u,v) := by
+    intro e
+    exact ((mem_exceptions P i).mp hi).2 (by rw [show i=u from congrArg Prod.fst e,hu])
+  have sub : {(i,l),(u,v)} ⊆ S :=
+    Finset.insert_subset d (Finset.singleton_subset_iff.mpr c)
+  have le := Finset.sum_le_sum_of_subset_of_nonneg (f:=f) sub
+    (fun t _ _ => mul_nonneg (nonneg h.np t.1) (nonneg h.nq t.2))
+  have e : ∑ z ∈ S, f z = (P*Q).coeff (u+v) := (Polynomial.coeff_mul P Q _).symm
+  rw [Finset.sum_pair ne,one,e] at le
+  have nz : (P*Q).coeff (u+v) ≠ 0 := by linarith
+  rw [coeff_binary h.prod _ nz] at le
+  linarith
+
+private theorem entry_witness {Q : ℝ[X]} {n i : ℕ} {c : ℝ} (hne : c ≠ 0) (e : entry Q n i = c) :
+    ∃ v, i + v = n ∧ Q.coeff v = c := by
+  unfold entry at e
+  split at e
+  · exact ⟨_, by omega, e⟩
+  exact False.elim (hne e.symm)
+
+private theorem Hyp.noEntry {P Q : ℝ[X]} (h : Hyp P Q) {i l u n x : ℕ} (hi : i ∈ exceptions P)
+    (hl : 0 < Q.coeff l) (hu : P.coeff u = 1) (same : i+l+x = u+n) : entry Q n x ≠ 1 := by
+  intro hv
+  obtain ⟨v,hx,he⟩ := entry_witness one_ne_zero hv
+  exact h.noUnits hi hl hu he (by omega)
+
+private theorem Hyp.noShiftedUnits {P Q : ℝ[X]} (h : Hyp P Q) {i j m l : ℕ}
+    (hi : i ∈ exceptions P) (hj : j ∈ exceptions Q) (hm : entry Q (i+l) m = 1) :
+    entry P (m+j) l ≠ 1 := by
+  intro e
+  obtain ⟨v,hv,qv⟩ := entry_witness one_ne_zero hm
+  obtain ⟨u,hu,pu⟩ := entry_witness one_ne_zero e
+  exact h.noUnits hi (h.flip.inside hj).1 pu qv (by omega)
+
+private theorem exception_entry {Q : ℝ[X]} {n i : ℕ} (hz : entry Q n i ≠ 0) (he : entry Q n i ≠ 1) :
+    ∃ v ∈ exceptions Q, i + v = n ∧ entry Q n i = Q.coeff v := by
+  obtain ⟨v,hv,qv⟩ := entry_witness hz rfl
+  exact ⟨v, (mem_exceptions Q v).mpr (by rw [qv]; exact ⟨hz,he⟩), hv, qv.symm⟩
+
+private theorem entry_from {Q : ℝ[X]} {n i v : ℕ} (e : i+v=n) : entry Q n i = Q.coeff v := by
+  rw [← e, on]
+
+private theorem not_half {P Q : ℝ[X]} (h : Hyp P Q) {i : ℕ} (hi : i ∈ exceptions P) : P.coeff i + P.coeff i ≠ 1 := by
+  intro he
+  have ir := irrBetween _ (binaryProduct_integralCoeff P Q h.mp h.mq h.prod i)
+    (h.inside hi).1 (h.inside hi).2
+  apply ir
+  refine ⟨1 / 2, ?_⟩
+  norm_num
+  linarith
+
+private theorem partner {Q : ℝ[X]} {j l x n : ℕ} (q : exceptions Q = {j,l})
+    (no : entry Q n x ≠ 1) (miss : x+l ≠ n) :
+    entry Q n x = 0 ∨ (x+j = n ∧ entry Q n x = Q.coeff j) := by
+  by_cases e : entry Q n x = 0
+  · exact .inl e
+  obtain ⟨v,hv,hx,hq⟩ := exception_entry e no
+  simp only [q,Finset.mem_insert,Finset.mem_singleton] at hv
+  rcases hv with rfl|rfl
+  · exact .inr ⟨hx,hq⟩
+  exact False.elim (miss hx)
+
+private theorem strictAcross {P Q : ℝ[X]} (h : Hyp P Q) {i m k j l u v w z : ℕ}
+    (p : exceptions P = {i,m,k}) (q : exceptions Q = {j,l})
+    (im : i ≠ m) (ik : i ≠ k) (mk : m ≠ k) (jl : j ≠ l)
+    (pu : P.coeff u = 1) (qv : Q.coeff v = 1)
+    (pw : P.coeff w = 1) (qz : Q.coeff z = 1)
+    (eq₁ : i + v = j + u) (eq₂ : k + z = l + w)
+    (c₁ : P.coeff i + Q.coeff j = 1) (c₂ : P.coeff k + Q.coeff l = 1)
+    (far : m + j ≠ k + l) : Q.coeff l < Q.coeff j := by
+  have hi : i ∈ exceptions P := by simp [p]
+  have hm : m ∈ exceptions P := by simp [p]
+  have hk : k ∈ exceptions P := by simp [p]
+  have hj : j ∈ exceptions Q := by simp [q]
+  have hl : l ∈ exceptions Q := by simp [q]
+  have pv : 0 < Q.coeff v := by rw [qv]; norm_num
+  have pz : 0 < Q.coeff z := by rw [qz]; norm_num
+  have ppu : 0 < P.coeff u := by rw [pu]; norm_num
+  obtain ⟨pi,pi'⟩ := h.inside hi
+  obtain ⟨pm,pm'⟩ := h.inside hm
+  obtain ⟨pk,pk'⟩ := h.inside hk
+  obtain ⟨qj,qj'⟩ := h.flip.inside hj
+  obtain ⟨ql,ql'⟩ := h.flip.inside hl
+  have forced : entry Q (i+l) m = 1 := by
+    have notK : entry Q (i+l) k ≠ 1 := h.noEntry hi pz pw (by omega)
+    have notJ : entry P (i+l) j ≠ 1 := h.flip.noEntry hl ppu qv (by omega)
+    have e := h.row (n:=i+l) hi (by rw [on]; exact ql)
+    rw [p,q,Finset.sum_insert (by simp [im,ik]), Finset.sum_pair mk,
+        Finset.sum_pair jl, on, on', show unit (entry P (i+l) j) = 0 by simp [unit,notJ],
+        show unit (P.coeff i) = 0 by simp [unit,pi'.ne]] at e
+    have ha := mul_lt_of_lt_one_right pi ql'
+    have hb := mul_lt_of_lt_one_left qj pm'
+    have hc := mul_lt_of_lt_one_left qj pk'
+    by_contra notM
+    rcases partner (n:=i+l) q notM (by omega) with r|⟨mr,r⟩ <;>
+      rcases partner (n:=i+l) q notK (by omega) with s|⟨ks,s⟩
+    · rw [r,s] at e; linarith
+    · rw [r,s] at e; linarith
+    · rw [r,s] at e; linarith
+    · omega
+  have notL := h.noShiftedUnits hi hj forced
+  have zero : entry Q (m+j) i = 0 := by
+    have notI : entry Q (m+j) i ≠ 1 := h.noEntry hm pv pu (by omega)
+    apply (off (Q:=Q) (n:=m+j) (i:=i) ?_).resolve_right notI
+    intro x hx
+    simp only [q,Finset.mem_insert,Finset.mem_singleton] at hx
+    rcases hx with rfl|rfl
+    · omega
+    intro he
+    rw [entry_from he.symm] at forced
+    exact qj'.ne forced
+  have offK : entry Q (m+j) k = 0 ∨ entry Q (m+j) k = 1 := by
+    apply off
+    intro x hx
+    simp only [q,Finset.mem_insert,Finset.mem_singleton] at hx
+    rcases hx with rfl|rfl <;> omega
+  have e := h.row (n:=m+j) hm (by rw [on]; exact qj)
+  rw [p,q,Finset.sum_insert (by simp [im,ik]), Finset.sum_pair mk,
+      Finset.sum_pair jl, on, on', zero, show unit (entry P (m+j) l) = 0 by simp [unit,notL],
+      show unit (P.coeff m) = 0 by simp [unit,pm'.ne]] at e
+  have small := mul_lt_of_lt_one_left qj pm'
+  rcases offK with r|r <;> rw [r] at e <;> linarith
+
+private theorem noThreeTwo {P Q : ℝ[X]} (h : Hyp P Q) (p3 : (exceptions P).card = 3)
+    (q2 : (exceptions Q).card = 2) : False := by
+  obtain ⟨i,m,k,im,mk,p⟩ := sorted_triple p3
+  obtain ⟨j,l,jl,q⟩ := sorted_pair q2
+  have hi : i ∈ exceptions P := by simp [p]
+  have hk : k ∈ exceptions P := by simp [p]
+  have hj : j ∈ exceptions Q := by simp [q]
+  have hl : l ∈ exceptions Q := by simp [q]
+  have loP : ∀ x ∈ exceptions P, i ≤ x := by simp [p,im.le,(im.trans mk).le]
+  have loQ : ∀ x ∈ exceptions Q, j ≤ x := by simp [q,jl.le]
+  have upP : ∀ x ∈ exceptions P, x ≤ k := by simp [p,mk.le,(im.trans mk).le]
+  have upQ : ∀ x ∈ exceptions Q, x ≤ l := by simp [q,jl.le]
+  have low := h.alignBottom hi hj loP loQ
+  have high := h.alignTop hk hl upP upQ
+  have a := h.bottom hi hj loP loQ
+  have b := h.top hk hl upP upQ
+  have u : P.coeff P.natTrailingDegree = 1 := h.trailing
+  have v : Q.coeff Q.natTrailingDegree = 1 := h.flip.trailing
+  have w := h.mp.coeff_natDegree
+  have z := h.mq.coeff_natDegree
+  have ll := strictAcross h p q im.ne (im.trans mk).ne mk.ne jl.ne u v w z low high a b (by omega)
+  have pr : exceptions P = {k,m,i} := by
+    ext t
+    simp only [p,Finset.mem_insert,Finset.mem_singleton]
+    tauto
+  have rr := strictAcross h pr (q.trans (Finset.pair_comm _ _)) mk.ne'
+    (im.trans mk).ne' im.ne' jl.ne' w z u v high low b a (by omega)
+  exact ll.not_ge rr.le
+
+private theorem previousUnit {P Q : ℝ[X]} (h : Hyp P Q) {j : ℕ} (hj : j ∈ exceptions Q) :
+    ∃ k, k < Q.natDegree ∧ Q.coeff k = 1 ∧
+      ∀ y, y < Q.natDegree → Q.coeff y = 1 → y ≤ k := by
+  let S := (Finset.range Q.natDegree).filter fun k => Q.coeff k = 1
+  have lt : Q.natTrailingDegree < Q.natDegree := by
+    have e := Polynomial.natTrailingDegree_le_of_ne_zero ((mem_exceptions Q j).mp hj).1
+    have f := Polynomial.le_natDegree_of_ne_zero ((mem_exceptions Q j).mp hj).1
+    have ne : j ≠ Q.natDegree := by
+      intro he
+      exact ((mem_exceptions Q j).mp hj).2 (by rw [he,h.mq.coeff_natDegree])
+    omega
+  have hex : S.Nonempty :=
+    ⟨Q.natTrailingDegree,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr lt,h.flip.trailing⟩⟩
+  obtain ⟨hb,ho⟩ := Finset.mem_filter.mp (S.max'_mem hex)
+  refine ⟨S.max' hex,Finset.mem_range.mp hb,ho,?_⟩
+  intro y hy ey
+  exact S.le_max' y (Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hy,ey⟩)
+
+private theorem Hyp.transferTop {P Q : ℝ[X]} (h : Hyp P Q) {i j : ℕ}
+    (hi : i ∈ exceptions P) (pi : ∀ u ∈ exceptions P, u ≤ i)
+    (q : exceptions Q = {j}) :
+    ∃ k, k < Q.natDegree ∧ Q.coeff k = 1 ∧
+      (∀ y, y < Q.natDegree → Q.coeff y = 1 → y ≤ k) ∧
+      ∃ v ∈ exceptions P, v + Q.natDegree = i + k ∧ P.coeff v = Q.coeff j := by
+  have hj : j ∈ exceptions Q := by simp [q]
+  have qj : ∀ x ∈ exceptions Q, x ≤ j := by simp [q]
+  have eq := h.alignTop hi hj pi qj
+  have cp := h.top hi hj pi qj
+  have pb := (h.flip.inside hj).1
+  obtain ⟨k,bk,ok,pm⟩ := previousUnit h hj
+  refine ⟨k,bk,ok,pm,?_⟩
+  have z : entry P (i+k) j = 0 := by
+    by_contra nz
+    obtain ⟨u,hu,eu⟩ := entry_witness nz rfl
+    have ne : u ≠ P.natDegree := by omega
+    let S := Finset.HasAntidiagonal.antidiagonal (P.natDegree+k)
+    let f := fun a : ℕ × ℕ => P.coeff a.1 * Q.coeff a.2
+    have mem : (u,Q.natDegree) ∈ S :=
+      Finset.HasAntidiagonal.mem_antidiagonal.mpr (show u+Q.natDegree=P.natDegree+k by omega)
+    have m : (P.natDegree,k) ∈ S := Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl
+    have pu : 0 < f (u,Q.natDegree) := by
+      simp only [f,h.mq.coeff_natDegree,mul_one]
+      exact lt_of_le_of_ne (nonneg h.np u) (by rw [eu]; exact Ne.symm nz)
+    have sub : {(u,Q.natDegree),(P.natDegree,k)} ⊆ S :=
+      Finset.insert_subset mem (Finset.singleton_subset_iff.mpr m)
+    have le := Finset.sum_le_sum_of_subset_of_nonneg (f:=f) sub
+      (fun t _ _ => mul_nonneg (nonneg h.np t.1) (nonneg h.nq t.2))
+    have e : ∑ a ∈ S, f a = (P*Q).coeff (P.natDegree+k) :=
+      (Polynomial.coeff_mul P Q _).symm
+    have o : f (P.natDegree,k) = 1 := by simp only [f,h.mp.coeff_natDegree,ok,one_mul]
+    rw [Finset.sum_pair (by simp [ne]), o,e] at le
+    have nonz : (P*Q).coeff (P.natDegree+k) ≠ 0 := by linarith
+    rw [coeff_binary h.prod _ nonz] at le
+    linarith
+  let S := (exceptions P).erase i
+  let f := fun v : ℕ => P.coeff v * entry Q (i+k) v
+  have total : ∑ v ∈ S, f v = Q.coeff j := by
+    have e := h.row (n:=i+k) hi (by rw [on,ok]; norm_num)
+    change (∑ v ∈ exceptions P, f v) + _ = 1 at e
+    rw [q,Finset.sum_singleton,z,show unit 0 = 0 by simp [unit],← Finset.sum_erase_add _ f hi] at e
+    have fi : f i = P.coeff i := by simp [f,on,ok]
+    rw [fi] at e
+    unfold S
+    linarith
+  have loc (u : ℕ) (hu : u ∈ S) (nz : f u ≠ 0) :
+      u + Q.natDegree = i+k ∧ entry Q (i+k) u = 1 := by
+    have pos := (Finset.mem_erase.mp hu)
+    have ui := pi u pos.2
+    have en : entry Q (i+k) u ≠ 0 := right_ne_zero_of_mul nz
+    obtain ⟨y,uy,oy⟩ := entry_witness en rfl
+    have ny : Q.coeff y ≠ 0 := by rw [oy]; exact en
+    have ly := Polynomial.le_natDegree_of_ne_zero ny
+    have hy : k < y := by have := pos.1; omega
+    have one : Q.coeff y = 1 := by
+      by_contra hh
+      have yj := (mem_exceptions Q y).mpr ⟨ny,hh⟩
+      rw [q,Finset.mem_singleton] at yj
+      have e : entry P (i+k) j = P.coeff u := entry_from (by omega)
+      exact ((mem_exceptions P u).mp pos.2).1 (e.symm.trans z)
+    have top : y = Q.natDegree := by
+      by_contra he
+      exact hy.not_ge (pm y (lt_of_le_of_ne ly he) one)
+    exact ⟨by omega,oy.symm.trans one⟩
+  obtain ⟨v,hv,nv⟩ := Finset.exists_ne_zero_of_sum_ne_zero (total.symm ▸ pb.ne' : ∑ u ∈ S, f u ≠ 0)
+  obtain ⟨endv,ev⟩ := loc v hv nv
+  refine ⟨v,(Finset.mem_erase.mp hv).2,endv,?_⟩
+  have single : ∑ u ∈ S, f u = f v := by
+    apply Finset.sum_eq_single_of_mem _ hv
+    intro u hu ne
+    by_contra nu
+    have := (loc u hu nu).1
+    omega
+  have fv : f v = P.coeff v := by simp [f,ev]
+  exact fv.symm.trans (single.symm.trans total)
+
+private theorem endChoices {a b c x y z : ℝ}
+    (cp : a+b=1) (ap : 0 < a) (bp : 0 < b) (pc : 0 < c) (a1 : a < 1) (b1 : b < 1)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hz : z=0 ∨ z=1)
+    (e : a*b + (a*x + (b*y + c*z)) = 1) :
+    c = 1-a*b ∨ c = b*b ∨ c = a*a := by
+  have sa := mul_lt_of_lt_one_right ap b1
+  have sb := mul_lt_of_lt_one_left bp a1
+  have ab := mul_pos ap bp
+  rcases hz with rfl|rfl
+  · rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> linarith
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl
+  · left; linarith
+  · right; right; linarith [congrArg (fun t => t*a) cp]
+  · right; left; linarith [congrArg (fun t => t*b) cp]
+  right; right
+  -- A negative c would be needed if both unit contributions were present.
+  linarith
+
+private theorem innerChoices {a b c x y z : ℝ}
+    (cp : a+b=1) (ap : 0 < a) (bp : 0 < b) (cp' : 0 < c) (b1 : b < 1)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hz : z=0 ∨ z=1)
+    (e : a*x + (a*y + (b*b + c*z)) = 1) :
+    c = 1-b*b ∨ c = a*b := by
+  have small := mul_lt_of_lt_one_right bp b1
+  have big : 1 < 2*a+b*b := by nlinarith [mul_self_pos.mpr ap.ne']
+  rcases hz with rfl|rfl
+  · rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> linarith
+  have h : (a+b)*b = b := by rw [cp,one_mul]
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl
+  · left; linarith
+  · right; linarith
+  · right; linarith
+  linarith
+
+private theorem incompatible {a b c : ℝ}
+    (cp : a+b=1) (ap : 0 < a) (bp : 0 < b) (a1 : a < 1) (b1 : b < 1)
+    (ab : a ≠ b) (nc : c+c ≠ 1)
+    (e : c = 1-a*b ∨ c = b*b ∨ c = a*a)
+    (f : c = 1-b*b ∨ c = a*b) : False := by
+  have x : a*b ≠ b*b := fun h => ab (mul_right_cancel₀ bp.ne' h)
+  have y : a*a ≠ a*b := fun h => ab (mul_left_cancel₀ ap.ne' h)
+  rcases e with e|e|e <;> rcases f with f|f
+  · exact x (by linarith)
+  · exact nc (by linarith)
+  · exact nc (by linarith)
+  · exact x (by linarith)
+  · linarith [mul_lt_of_lt_one_right ap a1,mul_lt_of_lt_one_right bp b1]
+  exact y (by linarith)
+
+private theorem fourth {s : Finset ℕ} (hs : s.card = 4) {i k v : ℕ}
+    (hi : i ∈ s) (hk : k ∈ s) (hv : v ∈ s) (ik : i ≠ k) (iv : i ≠ v) (kv : k ≠ v) :
+    ∃ t, t ∈ s ∧ i ≠ t ∧ k ≠ t ∧ v ≠ t ∧ s = {i,k,v,t} := by
+  have k' := Finset.mem_erase.mpr ⟨ik.symm,hk⟩
+  have v' := Finset.mem_erase.mpr ⟨kv.symm, Finset.mem_erase.mpr ⟨iv.symm,hv⟩⟩
+  have eq : (((s.erase i).erase k).erase v).card = 1 := by
+    rw [Finset.card_erase_of_mem v',Finset.card_erase_of_mem k',
+        Finset.card_erase_of_mem hi,hs]
+  obtain ⟨t,et⟩ := Finset.card_eq_one.mp eq
+  have ht : t ∈ ((s.erase i).erase k).erase v := by rw [et]; simp
+  simp only [Finset.mem_erase] at ht
+  refine ⟨t,ht.2.2.2,ht.2.2.1.symm,ht.2.1.symm,ht.1.symm,?_⟩
+  rw [← et, Finset.insert_erase v', Finset.insert_erase k', Finset.insert_erase hi]
+
+private theorem noFourOne {P Q : ℝ[X]} (h : Hyp P Q) (p4 : (exceptions P).card = 4)
+    (q1 : (exceptions Q).card = 1) : False := by
+  obtain ⟨j,q⟩ := Finset.card_eq_one.mp q1
+  have hj : j ∈ exceptions Q := by simp [q]
+  have ex := Finset.card_pos.mp (show 0 < (exceptions P).card by omega)
+  let i := (exceptions P).min' ex
+  let k := (exceptions P).max' ex
+  have hi : i ∈ exceptions P := Finset.min'_mem _ _
+  have hk : k ∈ exceptions P := Finset.max'_mem _ _
+  have pm : ∀ u ∈ exceptions P, i ≤ u := fun u hu => Finset.min'_le _ u hu
+  have pk : ∀ u ∈ exceptions P, u ≤ k := fun u hu => Finset.le_max' _ u hu
+  have ik : i ≠ k := by
+    intro he
+    have s : exceptions P = {i} := by
+      ext t; rw [Finset.mem_singleton]
+      exact ⟨fun ht => by have := pm t ht; have := pk t ht; omega, fun h' => h' ▸ hi⟩
+    simp [s] at p4
+  have low := h.bottom hi hj pm (by simp [q])
+  have high := h.top hk hj pk (by simp [q])
+  have same : P.coeff k = P.coeff i := by linarith
+  obtain ⟨_,_,_,_,v,hv,_,val⟩ := h.transferTop hk pk q
+  have ab : P.coeff i ≠ Q.coeff j := fun he => not_half h hi (by linarith)
+  have iv : i ≠ v := fun he => ab (he ▸ val)
+  have kv : k ≠ v := by
+    intro he
+    rw [← he, same] at val
+    exact ab val
+  obtain ⟨t,ht,it,kt,vt,p⟩ := fourth p4 hi hk hv ik iv kv
+  obtain ⟨ap,a1⟩ := h.inside hi
+  obtain ⟨bp,b1⟩ := h.flip.inside hj
+  have e := h.row (n:=i+j) hi (by rw [on]; exact bp)
+  have f := h.row (n:=v+j) hv (by rw [on]; exact bp)
+  rw [p,q,Finset.sum_insert (by simp [ik,iv,it]),Finset.sum_insert (by simp [kv,kt]),
+      Finset.sum_pair vt,Finset.sum_singleton,on,on',same,val,
+      show unit (P.coeff i) = 0 by simp [unit,a1.ne],mul_zero,add_zero] at e
+  rw [p,q,Finset.sum_insert (by simp [ik,iv,it]),Finset.sum_insert (by simp [kv,kt]),
+      Finset.sum_pair vt,Finset.sum_singleton,on,on',same,val,
+      show unit (Q.coeff j) = 0 by simp [unit,b1.ne],mul_zero,add_zero] at f
+  have pos := (h.inside ht).1
+  have ee := endChoices low ap bp pos a1 b1
+    (singleOff q ik.symm) (singleOff q iv.symm) (singleOff q it.symm) e
+  have ff := innerChoices low ap bp pos b1
+    (singleOff q iv) (singleOff q kv) (singleOff q vt.symm) f
+  exact incompatible low ap bp a1 b1 ab (not_half h ht) ee ff
+
+private theorem sixExceptionalPositions {P Q : ℝ[X]} (h : Hyp P Q) (bad : ¬ (IsZeroOne P ∧ IsZeroOne Q)) :
+    6 ≤ (exceptions P).card + (exceptions Q).card := by
+  have lower := fiveExceptionalPositions h bad
+  obtain ⟨_,_,_,i,j,_,_,pi,qj,eq⟩ :=
+    firstComplementaryPair P Q h.mp h.mq h.np h.nq h.prod bad
+  have p : 0 < (exceptions P).card :=
+    Finset.card_pos.mpr ⟨i,(mem_exceptions P i).mpr ⟨pi.ne',by linarith⟩⟩
+  have q : 0 < (exceptions Q).card :=
+    Finset.card_pos.mpr ⟨j,(mem_exceptions Q j).mpr ⟨qj.ne',by linarith⟩⟩
+  by_contra small
+  have cases : (exceptions P).card = 1 ∨ (exceptions P).card = 2 ∨
+      (exceptions P).card = 3 ∨ (exceptions P).card = 4 := by omega
+  rcases cases with a|a|a|a
+  · exact noFourOne h.flip (by omega) a
+  · exact noThreeTwo h.flip (by omega) a
+  · exact noThreeTwo h a (by omega)
+  · exact noFourOne h a (by omega)
+
+-- In total size six, first exclude 5+1 by two copies of the unique
+-- exceptional value. Unequal exceptional spans and the two cross rows
+-- rule out 4+2 and 3+3. Both factors may have zero constant term.
+private theorem upperWave {P Q : ℝ[X]} (h : Hyp P Q) {j : ℕ} (q : exceptions Q = {j})
+    (ex : (exceptions P).Nonempty) :
+    ∃ v ∈ exceptions P, P.coeff v = Q.coeff j ∧
+      ∀ t ∈ exceptions P, v < t →
+        ∃ r, t < r ∧ P.coeff t + Q.coeff j * P.coeff r = 1 := by
+  let i := (exceptions P).max' ex
+  have hi : i ∈ exceptions P := Finset.max'_mem _ _
+  have pi : ∀ t ∈ exceptions P, t ≤ i := fun t ht => Finset.le_max' _ t ht
+  obtain ⟨k,_,_,maximal,v,hv,link,ev⟩ := h.transferTop hi pi q
+  refine ⟨v,hv,ev,?_⟩
+  intro t ht vt
+  have hj : j ∈ exceptions Q := by simp [q]
+  have qj := (mem_exceptions Q j).mp hj
+  have jd : j < Q.natDegree :=
+    lt_of_le_of_ne (Polynomial.le_natDegree_of_ne_zero qj.1)
+      (fun he => qj.2 (he ▸ h.mq.coeff_natDegree))
+  let n := t + Q.natDegree
+  let r := n - j
+  have en : j + r = n := by unfold r n; omega
+  have tr : t < r := by unfold r n; omega
+  have ot : entry Q n t = 1 := by unfold n; rw [on,h.mq.coeff_natDegree]
+  have er : entry P n j = P.coeff r := entry_from en
+  have nu (x : ℕ) (hx : x ∈ exceptions P) (ne : x ≠ t) : entry Q n x ≠ 1 := by
+    intro ox
+    obtain ⟨y,hy,ey⟩ := entry_witness one_ne_zero ox
+    have ly := Polynomial.le_natDegree_of_ne_zero (ey.symm ▸ one_ne_zero : Q.coeff y ≠ 0)
+    have lt : y < Q.natDegree := by unfold n at hy; omega
+    have := maximal y lt ey
+    have := pi x hx
+    unfold n at hy
+    omega
+  have pos : 0 < entry P n j := by
+    rw [er]
+    refine lt_of_le_of_ne (nonneg h.np r) ?_
+    intro hr
+    have e := h.row (n:=n) ht (by rw [ot]; norm_num)
+    have one (x : ℕ) (hx : x ∈ exceptions P) (ne : x ≠ t) :
+        P.coeff x * entry Q n x = 0 := by
+      apply mul_eq_zero_of_right
+      by_contra nz
+      obtain ⟨y,hy,xy,_⟩ := exception_entry nz (nu x hx ne)
+      have yj : y = j := by simpa [q] using hy
+      have xr : x = r := by omega
+      exact ((mem_exceptions P x).mp hx).1 (xr.symm ▸ hr.symm)
+    rw [Finset.sum_eq_single_of_mem t ht one,ot,q,Finset.sum_singleton,er,← hr,
+      show unit 0 = 0 by simp [unit], mul_one, mul_zero,add_zero] at e
+    exact ((mem_exceptions P t).mp ht).2 e
+  have row := h.flip.row (n:=n) hj pos
+  have zero (x : ℕ) (hx : x ∈ exceptions P) (ne : x ≠ t) :
+      P.coeff x * unit (entry Q n x) = 0 := by simp [unit,nu x hx ne]
+  rw [q,Finset.sum_singleton,er,Finset.sum_eq_single_of_mem t ht zero,ot,
+    show unit 1 = 1 by simp [unit],mul_one,add_comm] at row
+  exact ⟨r,tr,row⟩
+
+private theorem oneWave {P Q : ℝ[X]} (h : Hyp P Q) {j v : ℕ} (q : exceptions Q = {j})
+    (hv : v ∈ exceptions P) (only : ∀ r, P.coeff r = Q.coeff j → r = v)
+    {t : ℕ} (ht : t ∈ exceptions P) (vt : v < t) :
+    1 - Q.coeff j ≤ P.coeff t ∧ P.coeff t + Q.coeff j * Q.coeff j ≠ 1 := by
+  obtain ⟨w,_,ew,step⟩ := upperWave h q ⟨v,hv⟩
+  have wv := only w ew
+  obtain ⟨r,tr,e⟩ := step t ht (by omega)
+  have hj : j ∈ exceptions Q := by simp [q]
+  have b := (h.flip.inside hj).1
+  constructor
+  · linarith [mul_le_mul_of_nonneg_left (h.le_one r) b.le]
+  · intro he
+    have : P.coeff r = Q.coeff j := mul_left_cancel₀ b.ne' (by linarith :
+      Q.coeff j * P.coeff r = Q.coeff j * Q.coeff j)
+    have := only r this
+    omega
+
+private theorem reverseSingle {Q : ℝ[X]} {j : ℕ} (q : exceptions Q = {j}) :
+    exceptions Q.reverse = {Q.natDegree - j} := by
+  have hj : j ∈ exceptions Q := by simp [q]
+  ext t
+  rw [Finset.mem_singleton]
+  refine ⟨fun ht => ?_,fun e => e.symm ▸ rev_mem hj⟩
+  obtain ⟨nz,ne⟩ := (mem_exceptions Q.reverse t).mp ht
+  have le := (Polynomial.le_natDegree_of_ne_zero nz).trans Q.reverse_natDegree_le
+  rw [Polynomial.coeff_reverse,Polynomial.revAt_le le] at nz ne
+  have eq := (mem_exceptions Q _).mpr ⟨nz,ne⟩
+  rw [q,Finset.mem_singleton] at eq
+  omega
+
+private theorem bothWaves {P Q : ℝ[X]} (h : Hyp P Q) {j v : ℕ} (q : exceptions Q = {j})
+    (hv : v ∈ exceptions P) (only : ∀ r, P.coeff r = Q.coeff j → r = v)
+    {t : ℕ} (ht : t ∈ exceptions P) (ne : t ≠ v) :
+    1 - Q.coeff j ≤ P.coeff t ∧ P.coeff t + Q.coeff j * Q.coeff j ≠ 1 := by
+  rcases lt_or_gt_of_ne ne with lt|gt
+  · have hj : j ∈ exceptions Q := by simp [q]
+    have other (r : ℕ) (e : P.reverse.coeff r = Q.reverse.coeff (Q.natDegree-j)) :
+        r = P.natDegree-v := by
+      rw [mirror hj] at e
+      have nz : P.reverse.coeff r ≠ 0 := e.symm ▸ ((mem_exceptions Q j).mp hj).1
+      have le := (Polynomial.le_natDegree_of_ne_zero nz).trans P.reverse_natDegree_le
+      rw [Polynomial.coeff_reverse,Polynomial.revAt_le le] at e
+      have := only _ e
+      omega
+    have vn := Polynomial.le_natDegree_of_ne_zero ((mem_exceptions P v).mp hv).1
+    have a := oneWave h.rev (reverseSingle q) (rev_mem hv) other (rev_mem ht) (by omega)
+    rwa [mirror hj,mirror ht] at a
+  · exact oneWave h q hv only ht gt
+
+private theorem Hyp.repeatSingle {P Q : ℝ[X]} (h : Hyp P Q) {j : ℕ} (q : exceptions Q = {j}) :
+    ∃ v ∈ exceptions P, ∃ w ∈ exceptions P,
+      v ≠ w ∧ P.coeff v = Q.coeff j ∧ P.coeff w = Q.coeff j := by
+  have hj : j ∈ exceptions Q := by simp [q]
+  obtain ⟨bp,b1⟩ := h.flip.inside hj
+  have fail : ¬ (IsZeroOne P ∧ IsZeroOne Q) := fun he =>
+    b1.ne (coeff_binary he.2 j bp.ne')
+  obtain ⟨_,_,_,i,_,_,_,pi,qi,eq⟩ :=
+    firstComplementaryPair P Q h.mp h.mq h.np h.nq h.prod fail
+  have hi : i ∈ exceptions P := (mem_exceptions P i).mpr ⟨pi.ne',by linarith⟩
+  obtain ⟨v,hv,ev,_⟩ := upperWave h q ⟨i,hi⟩
+  by_contra neg
+  have only (r : ℕ) (er : P.coeff r = Q.coeff j) : r = v := by
+    by_contra ne
+    have hr : r ∈ exceptions P := (mem_exceptions P r).mpr ⟨by rw [er]; exact bp.ne',
+      by rw [er]; exact b1.ne⟩
+    exact neg ⟨v,hv,r,hr,Ne.symm ne,ev,er⟩
+  let S := (exceptions P).erase v
+  let f (t : ℕ) := P.coeff t * entry Q (v+j) t
+  have total : (∑ t ∈ S, f t) + Q.coeff j * Q.coeff j = 1 := by
+    have row := h.row (n:=v+j) hv (by rw [on]; exact bp)
+    change (∑ t ∈ exceptions P, f t) + _ = 1 at row
+    have fv : f v = Q.coeff j * Q.coeff j := by unfold f; rw [on,ev]
+    rw [← Finset.sum_erase_add _ f hv,fv,q,Finset.sum_singleton,on',ev,
+      show unit (Q.coeff j) = 0 by simp [unit,b1.ne],mul_zero,add_zero] at row
+    exact row
+  have entry01 (t : ℕ) (ht : t ∈ S) : entry Q (v+j) t = 0 ∨ entry Q (v+j) t = 1 := by
+    have ne := (Finset.mem_erase.mp ht).1
+    apply off
+    intro y hy
+    have yj : y = j := by simpa [q] using hy
+    omega
+  have nz (t : ℕ) (ht : t ∈ S) (nt : f t ≠ 0) :
+      1 - Q.coeff j ≤ f t ∧ f t + Q.coeff j * Q.coeff j ≠ 1 := by
+    have ey := (entry01 t ht).resolve_left (right_ne_zero_of_mul nt)
+    have et : f t = P.coeff t := by unfold f; rw [ey,mul_one]
+    rw [et]
+    exact bothWaves h q hv only (Finset.mem_erase.mp ht).2 (Finset.mem_erase.mp ht).1
+  have exist : (∑ t ∈ S, f t) ≠ 0 := by
+    linarith [mul_lt_of_lt_one_right bp b1]
+  obtain ⟨x,hx,fx⟩ := Finset.exists_ne_zero_of_sum_ne_zero exist
+  obtain ⟨lx,nx⟩ := nz x hx fx
+  apply nx
+  have single : ∑ t ∈ S, f t = f x := by
+    apply Finset.sum_eq_single_of_mem _ hx
+    intro t ht tx
+    by_contra ft
+    have lo := (nz t ht ft).1
+    have sub : {t,x} ⊆ S := Finset.insert_subset ht (Finset.singleton_subset_iff.mpr hx)
+    have le := Finset.sum_le_sum_of_subset_of_nonneg (f:=f) sub (by
+      intro u hu _
+      by_cases zero : f u = 0
+      · exact le_of_eq zero.symm
+      exact (sub_nonneg.mpr b1.le).trans (nz u hu zero).1)
+    rw [Finset.sum_pair tx] at le
+    nlinarith [sq_pos_of_pos (sub_pos.mpr b1)]
+  rwa [← single]
+
+private theorem fiveRowA {a b c x y z w : ℝ}
+    (cp : a+b=1) (ap : 0 < a) (bp : 0 < b) (pc : 0 < c) (a1 : a < 1) (b1 : b < 1)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hz : z=0 ∨ z=1) (hw : w=0 ∨ w=1)
+    (e : a*b + (a*x + (b*y + (b*z + c*w))) = 1) :
+    c = 1-a*b ∨ c = b*b ∨ c = a*a ∨ c = a*a-b ∨ a*a=b := by
+  have sa := mul_lt_of_lt_one_right ap b1
+  have sb := mul_lt_of_lt_one_left bp a1
+  have ab := mul_pos ap bp
+  have ca : a*a+a*b=a := by rw [← mul_add,cp,mul_one]
+  have cb : a*b+b*b=b := by rw [← add_mul,cp,one_mul]
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> rcases hz with rfl|rfl <;>
+    rcases hw with rfl|rfl <;> simp only [mul_zero,mul_one,zero_add,add_zero] at e <;> grind
+
+private theorem fiveRowB {a b c x y z w : ℝ}
+    (cp : a+b=1) (ap : 0 < a) (bp : 0 < b) (pc : 0 < c) (b1 : b < 1)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hz : z=0 ∨ z=1) (hw : w=0 ∨ w=1)
+    (e : a*x + (a*y + (b*b + (b*z + c*w))) = 1) :
+    c = 1-b*b ∨ c = a*b ∨ c = 1-b*b-b ∨ b*b+b=1 := by
+  have sb := mul_lt_of_lt_one_right bp b1
+  have big : 1 < 2*a+b*b := by nlinarith [mul_self_pos.mpr ap.ne']
+  have cb : a*b+b*b=b := by rw [← add_mul,cp,one_mul]
+  have bb := mul_pos bp bp
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> rcases hz with rfl|rfl <;>
+    rcases hw with rfl|rfl <;> simp only [mul_zero,mul_one,zero_add,add_zero] at e <;> grind
+
+private theorem fiveRowC {a b c x y z w : ℝ}
+    (cp : a+b=1) (ap : 0 < a) (bp : 0 < b) (pc : 0 < c) (c1 : c < 1)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hz : z=0 ∨ z=1) (hw : w=0 ∨ w=1)
+    (e : a*x + (a*y + (b*z + (b*w + c*b))) = 1) :
+    c*b = a ∨ c*b = b-a ∨ c*b = a-b := by
+  have cb := mul_pos pc bp
+  have sb := mul_lt_of_lt_one_left bp c1
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> rcases hz with rfl|rfl <;>
+    rcases hw with rfl|rfl <;> simp only [mul_zero,mul_one,zero_add] at e <;> grind
+
+private theorem fiveShape {a b c : ℝ} (cp : a+b=1)
+    (ap : 0 < a) (bp : 0 < b) (pc : 0 < c) (a1 : a < 1) (b1 : b < 1) (c1 : c < 1)
+    (ne : a ≠ b) (half : c+c ≠ 1)
+    (A : c = 1-a*b ∨ c = b*b ∨ c = a*a ∨ c = a*a-b ∨ a*a=b)
+    (B : c = 1-b*b ∨ c = a*b ∨ c = 1-b*b-b ∨ b*b+b=1)
+    (C : c*b = a ∨ c*b = b-a ∨ c*b = a-b) :
+    c = a ∧ b*b=a := by
+  have aa := mul_lt_of_lt_one_right ap a1
+  have bb := mul_lt_of_lt_one_right bp b1
+  have ab := mul_pos ap bp
+  have ca : a*a+a*b=a := by rw [← mul_add,cp,mul_one]
+  have cb : a*b+b*b=b := by rw [← add_mul,cp,one_mul]
+  have sb := mul_lt_of_lt_one_left bp c1
+  have pb := mul_pos pc bp
+  rcases ne.lt_or_gt with h|h
+  · have h₁ := mul_lt_mul_of_pos_left h ap
+    have h₂ := mul_lt_mul_of_pos_right h bp
+    have g : b*b=a := by grind
+    have u : c*b = a*b := by grind
+    exact ⟨mul_right_cancel₀ bp.ne' u,g⟩
+  · have h₁ := mul_lt_mul_of_pos_left h ap
+    have h₂ := mul_lt_mul_of_pos_right h bp
+    have he : c*b = a-b := by grind
+    have ha : a < b+b := by linarith
+    have hd := mul_lt_mul_of_pos_left ha ap
+    rw [mul_add] at hd
+    have g : a*a=b := by grind
+    have u : c*b = a*b := by linarith
+    have w := mul_right_cancel₀ bp.ne' u
+    grind
+
+private theorem fifth {s : Finset ℕ} (hs : s.card = 5) {i k v w : ℕ}
+    (hi : i ∈ s) (hk : k ∈ s) (hv : v ∈ s) (hw : w ∈ s)
+    (ik : i ≠ k) (iv : i ≠ v) (kv : k ≠ v)
+    (iw : i ≠ w) (kw : k ≠ w) (vw : v ≠ w) :
+    ∃ t, t ∈ s ∧ i ≠ t ∧ k ≠ t ∧ v ≠ t ∧ w ≠ t ∧ s = {i,k,v,w,t} := by
+  have k' := Finset.mem_erase.mpr ⟨ik.symm,hk⟩
+  have v' := Finset.mem_erase.mpr ⟨kv.symm, Finset.mem_erase.mpr ⟨iv.symm,hv⟩⟩
+  have w' := Finset.mem_erase.mpr ⟨vw.symm,
+    Finset.mem_erase.mpr ⟨kw.symm, Finset.mem_erase.mpr ⟨iw.symm,hw⟩⟩⟩
+  have eq : ((((s.erase i).erase k).erase v).erase w).card = 1 := by
+    rw [Finset.card_erase_of_mem w',Finset.card_erase_of_mem v',Finset.card_erase_of_mem k',
+        Finset.card_erase_of_mem hi,hs]
+  obtain ⟨t,et⟩ := Finset.card_eq_one.mp eq
+  have ht : t ∈ (((s.erase i).erase k).erase v).erase w := by rw [et]; simp
+  simp only [Finset.mem_erase] at ht
+  refine ⟨t,ht.2.2.2.2,ht.2.2.2.1.symm,ht.2.2.1.symm,ht.2.1.symm,ht.1.symm,?_⟩
+  rw [← et,Finset.insert_erase w',Finset.insert_erase v',Finset.insert_erase k',
+      Finset.insert_erase hi]
+
+private theorem gapBit {Q : ℝ[X]} {j n i : ℕ} (q : exceptions Q = {j}) (ne : i+j ≠ n) :
+    entry Q n i = 0 ∨ entry Q n i = 1 := by
+  apply off
+  intro y hy
+  have : y = j := by simpa [q] using hy
+  exact this.symm ▸ ne
+
+private theorem obtainUnit {a b x y z w : ℝ} (small : a < b) (big : b < a+a)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hz : z=0 ∨ z=1) (hw : w=0 ∨ w=1)
+    (e : a*x + a*y + b*z + b*w = a+a) : x=1 := by
+  rcases hx with rfl|h
+  · rcases hy with rfl|rfl <;> rcases hz with rfl|rfl <;> rcases hw with rfl|rfl <;> linarith
+  exact h
+
+private theorem tooFar {a b x y z w : ℝ} (small : a < b) (below : a+a < 1)
+    (above : 1 < a+a+a)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hz : z=0 ∨ z=1) (hw : w=0 ∨ w=1)
+    (e : a*x + (a*1 + (b*y + (b*z + a*1))) + b*w = 1) : False := by
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> rcases hz with rfl|rfl <;>
+    rcases hw with rfl|rfl <;> simp only [mul_zero,mul_one,zero_add,add_zero] at e <;> grind
+
+private theorem noFiveOne {P Q : ℝ[X]} (h : Hyp P Q) (p5 : (exceptions P).card = 5)
+    (q1 : (exceptions Q).card = 1) : False := by
+  obtain ⟨j,q⟩ := Finset.card_eq_one.mp q1
+  have hj : j ∈ exceptions Q := by simp [q]
+  have ex := Finset.card_pos.mp (show 0 < (exceptions P).card by omega)
+  let i := (exceptions P).min' ex
+  let k := (exceptions P).max' ex
+  have hi : i ∈ exceptions P := Finset.min'_mem _ _
+  have hk : k ∈ exceptions P := Finset.max'_mem _ _
+  have pm : ∀ u ∈ exceptions P, i ≤ u := fun u hu => Finset.min'_le _ u hu
+  have pk : ∀ u ∈ exceptions P, u ≤ k := fun u hu => Finset.le_max' _ u hu
+  have ik : i ≠ k := by
+    intro he
+    have s : exceptions P = {i} := by
+      ext t; rw [Finset.mem_singleton]
+      exact ⟨fun ht => by have := pm t ht; have := pk t ht; omega, fun h' => h' ▸ hi⟩
+    simp [s] at p5
+  have low := h.bottom hi hj pm (by simp [q])
+  have high := h.top hk hj pk (by simp [q])
+  have same : P.coeff k = P.coeff i := by linarith
+  obtain ⟨v,hv,w,hw,vw,ev,ew⟩ := h.repeatSingle q
+  have ab : P.coeff i ≠ Q.coeff j := fun he => not_half h hi (by linarith)
+  have iv : i ≠ v := fun he => ab (he ▸ ev)
+  have iw : i ≠ w := fun he => ab (he ▸ ew)
+  have kv : k ≠ v := fun he => ab (same.symm.trans (he ▸ ev))
+  have kw : k ≠ w := fun he => ab (same.symm.trans (he ▸ ew))
+  obtain ⟨t,ht,it,kt,vt,wt,p⟩ := fifth p5 hi hk hv hw ik iv kv iw kw vw
+  obtain ⟨ap,a1⟩ := h.inside hi
+  obtain ⟨bp,b1⟩ := h.flip.inside hj
+  obtain ⟨pc,c1⟩ := h.inside ht
+  have row {r n : ℕ} (hr : r ∈ exceptions P) (en : 0 < entry Q n r) :
+      P.coeff i * entry Q n i + (P.coeff i * entry Q n k +
+        (Q.coeff j * entry Q n v + (Q.coeff j * entry Q n w + P.coeff t * entry Q n t))) +
+        Q.coeff j * unit (entry P n j) = 1 := by
+    have e := h.row hr en
+    rw [p,q,Finset.sum_insert (by simp [ik,iv,iw,it]),Finset.sum_insert (by simp [kv,kw,kt]),
+      Finset.sum_insert (by simp [vw,vt]),Finset.sum_pair wt,Finset.sum_singleton,same,ev,ew] at e
+    exact e
+  have atJ (r : ℕ) : 0 < entry Q (r+j) r := by rw [on]; exact bp
+  have zero {r : ℕ} (hr : r ∈ exceptions P) : unit (entry P (r+j) j) = 0 := by
+    rw [on'];simp [unit,((mem_exceptions P r).mp hr).2]
+  have ai := row hi (atJ i)
+  have bv := row hv (atJ v)
+  have ct := row ht (atJ t)
+  rw [zero hi,mul_zero,add_zero,on] at ai
+  rw [zero hv,mul_zero,add_zero,on] at bv
+  rw [zero ht,mul_zero,add_zero,on] at ct
+  have A := fiveRowA low ap bp pc a1 b1
+    (gapBit q (by omega)) (gapBit q (by omega)) (gapBit q (by omega)) (gapBit q (by omega)) ai
+  have B := fiveRowB low ap bp pc b1
+    (gapBit q (by omega)) (gapBit q (by omega)) (gapBit q (by omega)) (gapBit q (by omega)) bv
+  have C := fiveRowC low ap bp pc c1
+    (gapBit q (by omega)) (gapBit q (by omega)) (gapBit q (by omega)) (gapBit q (by omega)) ct
+  obtain ⟨ca,gold⟩ := fiveShape low ap bp pc a1 b1 c1 ab (not_half h ht) A B C
+  have ab' := mul_lt_of_lt_one_right bp b1
+  have small : P.coeff i < Q.coeff j := by linarith
+  have split : P.coeff i + P.coeff i + P.coeff i * Q.coeff j = 1 := by
+    nlinarith [congrArg (fun z => z * Q.coeff j) low]
+  have above : 1 < P.coeff i + P.coeff i + P.coeff i := by
+    linarith [mul_lt_of_lt_one_right ap b1]
+  have big : Q.coeff j < P.coeff i + P.coeff i := by linarith
+  have ak := row hk (atJ k)
+  rw [zero hk,mul_zero,add_zero,on,ca] at ak
+  rw [ca] at ct
+  have xt : entry Q (t+j) i = 1 := by
+    apply obtainUnit small big (gapBit q (by omega))
+      (gapBit (n:=t+j) (i:=k) q (by omega)) (gapBit (n:=t+j) (i:=v) q (by omega))
+      (gapBit (n:=t+j) (i:=w) q (by omega))
+    linarith
+  have xk : entry Q (k+j) i = 1 := by
+    apply obtainUnit small big (gapBit q (by omega))
+      (gapBit (n:=k+j) (i:=t) q (by omega)) (gapBit (n:=k+j) (i:=v) q (by omega))
+      (gapBit (n:=k+j) (i:=w) q (by omega))
+    linarith
+  obtain ⟨r,ir,or'⟩ := entry_witness one_ne_zero xt
+  obtain ⟨s,is',os⟩ := entry_witness one_ne_zero xk
+  have qt : entry Q (k+r) t = 1 := by rw [entry_from (show t+s=k+r by omega),os]
+  have far := row (n:=k+r) hk (by rw [on,or']; norm_num)
+  rw [ca,qt,on,or'] at far
+  have ikl := pm k hk
+  have := pm t ht
+  have := pk v hv
+  have := pk w hw
+  exact tooFar small (by linarith) above (gapBit q (by omega))
+    (gapBit q (by omega)) (gapBit q (by omega)) (unit_cases _) far
+
+private theorem Hyp.singleNeedsSix {P Q : ℝ[X]} (h : Hyp P Q) (q : (exceptions Q).card = 1) :
+    6 ≤ (exceptions P).card := by
+  obtain ⟨j,e⟩ := Finset.card_eq_one.mp q
+  have hj : j ∈ exceptions Q := by simp [e]
+  have fail : ¬ (IsZeroOne P ∧ IsZeroOne Q) := fun he =>
+    ((mem_exceptions Q j).mp hj).2 (coeff_binary he.2 j ((mem_exceptions Q j).mp hj).1)
+  have six := sixExceptionalPositions h fail
+  by_contra small
+  exact noFiveOne h (by omega) q
+
+private theorem Hyp.singleUnitPair {P Q : ℝ[X]} (h : Hyp P Q) {i j k l : ℕ} (pi : P.coeff i = 1)
+    (qj : Q.coeff j = 1) (pk : P.coeff k = 1) (ql : Q.coeff l = 1)
+    (same : i+j=k+l) : i=k := by
+  by_contra ne
+  let S := Finset.HasAntidiagonal.antidiagonal (k+l)
+  let f := fun z : ℕ × ℕ => P.coeff z.1 * Q.coeff z.2
+  have c : (k,l) ∈ S := Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl
+  have d : (i,j) ∈ S := Finset.HasAntidiagonal.mem_antidiagonal.mpr same
+  have sub : {(i,j),(k,l)} ⊆ S := Finset.insert_subset d (Finset.singleton_subset_iff.mpr c)
+  have le := Finset.sum_le_sum_of_subset_of_nonneg (f:=f) sub
+    (fun t _ _ => mul_nonneg (nonneg h.np t.1) (nonneg h.nq t.2))
+  have e : ∑ z ∈ S, f z = (P*Q).coeff (k+l) := (Polynomial.coeff_mul P Q _).symm
+  rw [Finset.sum_pair (by simp [ne]),e,show f (i,j) = 1 by simp [f,pi,qj],
+    show f (k,l) = 1 by simp [f,pk,ql]] at le
+  have nz : (P*Q).coeff (k+l) ≠ 0 := by linarith
+  linarith [coeff_binary h.prod (k+l) nz]
+
+private theorem Hyp.differentSpans {P Q : ℝ[X]} (h : Hyp P Q) {i k j l : ℕ}
+    (hi : i ∈ exceptions P) (hk : k ∈ exceptions P)
+    (hj : j ∈ exceptions Q) (hl : l ∈ exceptions Q)
+    (mi : ∀ x ∈ exceptions P, i ≤ x) (mk : ∀ x ∈ exceptions P, x ≤ k)
+    (mj : ∀ x ∈ exceptions Q, j ≤ x) (ml : ∀ x ∈ exceptions Q, x ≤ l) :
+    i+l ≠ k+j := by
+  intro same
+  have lo := h.alignBottom hi hj mi mj
+  have top := h.alignTop hk hl mk ml
+  have p0 : P.coeff P.natTrailingDegree = 1 := h.trailing
+  have q0 : Q.coeff Q.natTrailingDegree = 1 := h.flip.trailing
+  have pd := h.mp.coeff_natDegree
+  have qd := h.mq.coeff_natDegree
+  have neq := h.singleUnitPair p0 qd pd q0 (by omega)
+  have bot := Polynomial.natTrailingDegree_le_of_ne_zero ((mem_exceptions P i).mp hi).1
+  have deg := Polynomial.le_natDegree_of_ne_zero ((mem_exceptions P i).mp hi).1
+  exact ((mem_exceptions P i).mp hi).2 (by rw [show i=P.natDegree by omega,pd])
+
+private theorem innerCross {a b c d e f x y z u v w : ℝ}
+    (ab : a+b=1) (ed : e+d=1) (bd : b ≤ d)
+    (ap : 0 < a) (bp : 0 < b) (ep : 0 < e) (dp : 0 < d)
+    (f1 : f < 1)
+    (C : a*d + c = 1) (F : e*b + f = 1) (O : c*b + f*d = 1)
+    (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) (hz : z = 0 ∨ z = 1)
+    (hu : u = 0 ∨ u = 1) (hv : v = 0 ∨ v = 1) (hw : w = 0 ∨ w = 1)
+    (R : f*b + c*x + e*y + d*z = 1) (S : c*d + f*u + a*v + b*w = 1) : False := by
+  have eb := mul_pos ep bp
+  have ae : a*d+b*d=d := by rw [← add_mul,ab,one_mul]
+  have eq : a*d+b = e*b+d := by
+    have he : e*b+b*d=b := by rw [mul_comm b d,← add_mul,ed,one_mul]
+    linarith
+  have cf : c ≤ f := by linarith
+  have cgt : e < c := by linarith [mul_pos bp dp]
+  have cdgt : e*b < c*d := (mul_le_mul_of_nonneg_left bd ep.le).trans_lt
+    (mul_lt_mul_of_pos_right cgt dp)
+  have cdpos : 0 < c*d := eb.trans cdgt
+  have cdlt : c*d < c := mul_lt_of_lt_one_right (ep.trans cgt) (by linarith)
+  have fbgt : e < f*b := by
+    have t := mul_lt_of_lt_one_left dp f1
+    linarith [mul_le_mul_of_nonneg_right cf bp.le]
+  have fblt := mul_lt_of_lt_one_left bp f1
+  have su : c*d = a ∨ c*d = b := by
+    have uf : 1 < c*d + f := by linarith
+    rcases hu with rfl|rfl <;> rcases hv with rfl|rfl <;> rcases hw with rfl|rfl <;>
+      simp only [mul_zero,mul_one,add_zero] at S <;> grind
+  have low : f*b + c = 1 ∨ f*b + c + e = 1 := by
+    have big : 1 < f*b + d := by linarith
+    have small : f*b + e < 1 := by linarith
+    have cp : 0 < c := ep.trans cgt
+    rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> rcases hz with rfl|rfl <;>
+      simp only [mul_zero,mul_one,add_zero] at R <;> grind
+  have fa : f+b < 1+f*b := by nlinarith [mul_pos (sub_pos.mpr f1) ap]
+  have ebl := mul_lt_of_lt_one_right ep (by linarith : b < 1)
+  have ec : c*e = c-c*d := by nlinarith [congrArg (fun t => c*t) ed]
+  have ea : a*e = a-a*d := by nlinarith [congrArg (fun t => a*t) ed]
+  rcases su with s|s
+  · have h := mul_lt_mul_of_pos_right (show a < c by linarith) ep
+    have h' : a < b := by linarith
+    have := mul_lt_mul_of_pos_right h' dp
+    have eq' : b*d+e*b=b := by rw [mul_comm b d,← add_mul,add_comm d e,ed,one_mul]
+    rcases low with l|l <;> linarith
+  · have ac := mul_right_cancel₀ ep.ne' (show a*e = c*e by linarith)
+    rcases low with l|l <;> linarith
+
+private theorem topGap42 {a b c e f d x y z u : ℝ}
+    (bf : b < f) (fc : f < c) (fa : f < a)
+    (belowA : e*d+a<1) (belowC : e*d+c<1) (above : 1<e*d+b+f)
+    (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) (hz : z = 0 ∨ z = 1)
+    (hu : u = 0 ∨ u = 1)
+    (eq : e*d + a*x + c*y + f*z + b*u = 1) : False := by
+  have bp : 0 < b := by linarith
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> rcases hz with rfl|rfl <;>
+    rcases hu with rfl|rfl <;> simp only [mul_zero,mul_one,add_zero] at eq <;> grind
+
+private theorem outerCross {a b c d e f x y z u : ℝ}
+    (ab : a+b=1) (ed : e+d=1) (bd : b ≤ d)
+    (ap : 0 < a) (bp : 0 < b) (ep : 0 < e) (dp : 0 < d)
+    (cp : 0 < c) (fp : 0 < f)
+    (C : a*d+c=1) (F : e*b+f+c*d=1)
+    (L : c*b+f=1 ∨ c*b+f+e=1 ∨ c*b+f*d=1)
+    (H : f*d+c=1 ∨ f*d+a=1 ∨ f*d+a+c=1 ∨ f*d+c*b=1)
+    (hx : x = 0 ∨ x = 1) (hy : y = 0 ∨ y = 1) (hz : z = 0 ∨ z = 1)
+    (hu : u = 0 ∨ u = 1) (eq : e*d+a*x+c*y+f*z+b*u=1) : False := by
+  have d1 : d < 1 := by linarith
+  have cb := mul_le_mul_of_nonneg_left bd cp.le
+  have fd := mul_lt_of_lt_one_right fp d1
+  have fs : c*b+f < 1 := by linarith [mul_pos ep bp]
+  have cr : c*b+f+e=1 := by rcases L with h|h|h <;> linarith
+  have cross : a*d+b*d=d := by rw [← add_mul,ab,one_mul]
+  have other : e*b+b*d=b := by rw [mul_comm b d,← add_mul,ed,one_mul]
+  have ca : c=b+a*e := by nlinarith [congrArg (fun t => a*t) ed]
+  have bc : b < c := by linarith [mul_pos ap ep]
+  have fa : f < a := by linarith [mul_lt_mul_of_pos_right bc dp]
+  have sb : f*d+c<1 := by linarith [mul_lt_mul_of_pos_right fa dp]
+  have fdpos := mul_pos fp dp
+  have hv : f*d=b := by rcases H with h|h|h|h <;> linarith
+  have ef : f=a*(1-e*d) := by
+    have r : c*d = b*d+a*e*d := by rw [ca,add_mul]
+    linarith
+  have fe : e < f := by
+    by_contra! le
+    have bed : b ≤ e*d := hv ▸ mul_le_mul_of_nonneg_right le dp.le
+    have bound : e*d ≤ 1/4 := by nlinarith [sq_nonneg (e-d)]
+    have ah : 3/4 ≤ a := by linarith
+    have f9 := mul_le_mul ah (show 3/4 ≤ 1-e*d by linarith) (by norm_num) ap.le
+    have f_d : f < d := by linarith [mul_pos cp bp]
+    linarith
+  have bf : b < f := by linarith
+  have fd' : a*d < f := by
+    have ee : d < 1-e*d := by linarith [mul_lt_of_lt_one_right ep d1]
+    exact (mul_lt_mul_of_pos_left ee ap).trans_eq ef.symm
+  have fc : f < c := by
+    have ca' : c*d=b*d+a*e*d := by rw [ca,add_mul]
+    have v : a*e*d+a*d*d=a*d := by nlinarith [congrArg (fun t => a*d*t) ed]
+    linarith [mul_lt_mul_of_pos_right fd' dp]
+  have ea : e < a := fe.trans fa
+  have belowA : e*d+a<1 := by linarith [mul_lt_mul_of_pos_right fe dp]
+  have belowC : e*d+c<1 := by linarith [mul_lt_mul_of_pos_right ea dp]
+  have above : 1<e*d+b+f := by
+    have t : c < e+b := by linarith [mul_lt_of_lt_one_right bp d1]
+    have w := mul_lt_mul_of_pos_right t dp
+    linarith
+  exact topGap42 bf fc fa belowA belowC above hx hy hz hu eq
+
+private def frame (P Q : ℝ[X]) (i m n k j l : ℕ) : Prop :=
+  exceptions P = {i,m,n,k} ∧ exceptions Q = {j,l} ∧
+  ((i < m ∧ m < k ∧ i < n ∧ n < k ∧ j < l) ∨ (k < m ∧ m < i ∧ k < n ∧ n < i ∧ l < j)) ∧ m ≠ n ∧
+  i+l ≠ k+j ∧ P.coeff i+Q.coeff j = 1 ∧ P.coeff k+Q.coeff l = 1 ∧
+  ∃ u v w z, P.coeff u = 1 ∧ Q.coeff v = 1 ∧ P.coeff w = 1 ∧ Q.coeff z = 1 ∧
+    i+v=j+u ∧ k+z=l+w
+
+private theorem frame.change {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) : frame P Q i n m k j l := by
+  obtain ⟨p,q,o,mn,rest⟩ := g
+  refine ⟨?_,q,by omega,mn.symm,rest⟩
+  ext t
+  simp only [p,Finset.mem_insert,Finset.mem_singleton]
+  tauto
+
+private theorem frame.turn {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) : frame P Q k m n i l j := by
+  obtain ⟨p,q,o,mn,ne,a,b,u,v,w,z,pu,qv,pw,qz,lo,hi⟩ := g
+  refine ⟨?_,?_,by omega,mn,ne.symm,b,a,w,z,u,v,pw,qz,pu,qv,hi,lo⟩
+  · ext t; simp only [p,Finset.mem_insert,Finset.mem_singleton]; tauto
+  · ext t; simp only [q,Finset.mem_insert,Finset.mem_singleton]; tauto
+
+private theorem frame.first {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) : i ∈ exceptions P := by simp [g.1]
+
+private theorem frame.mid {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) : m ∈ exceptions P := by simp [g.1]
+
+private theorem frame.right {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) : j ∈ exceptions Q := by simp [g.2.1]
+
+private theorem frame.comp {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) : P.coeff i + Q.coeff j = 1 :=
+  g.2.2.2.2.2.1
+
+private theorem frame.dichotomy {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) {r t : ℕ}
+    (miss : t+l ≠ r) : entry Q r t = 0 ∨ entry Q r t = 1 ∨
+    (t+j=r ∧ entry Q r t = Q.coeff j) := by
+  by_cases hz : entry Q r t = 0
+  · exact .inl hz
+  by_cases he : entry Q r t = 1
+  · exact .inr (.inl he)
+  obtain ⟨x,hx,h,e⟩ := exception_entry hz he
+  simp only [g.2.1,Finset.mem_insert,Finset.mem_singleton] at hx
+  rcases hx with rfl|rfl
+  · exact .inr (.inr ⟨h,e⟩)
+  exact False.elim (miss h)
+
+private theorem frame.extremeRow {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q) :
+    P.coeff i*Q.coeff j + P.coeff m*entry Q (i+j) m + P.coeff n*entry Q (i+j) n +
+      P.coeff k*entry Q (i+j) k + Q.coeff l*unit (entry P (i+j) l) = 1 := by
+  have en := h.row (n:=i+j) g.first (by rw [on]; exact (h.flip.inside g.right).1)
+  have zi : unit (P.coeff i)=0 := by simp [unit,((mem_exceptions P i).mp g.first).2]
+  obtain ⟨p,q,o,mn,_⟩ := g
+  rw [p,q,Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_pair (by omega),Finset.sum_pair (by omega),on,on',zi] at en
+  linarith
+
+private theorem frame.cross {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q) :
+    P.coeff i*Q.coeff l + P.coeff m*entry Q (i+l) m + P.coeff n*entry Q (i+l) n = 1 := by
+  have en := h.row (n:=i+l) g.first (by rw [on]; exact (h.flip.inside g.turn.right).1)
+  have zi : unit (P.coeff i)=0 := by simp [unit,((mem_exceptions P i).mp g.first).2]
+  have hi := g.first
+  have hl := g.turn.right
+  obtain ⟨p,q,o,mn,ne,_,_,u,v,w,z,pu,qv,pw,qz,lo,top⟩ := g
+  have notK : entry Q (i+l) k ≠ 1 :=
+    h.noEntry hi (by rw [qz]; norm_num : 0 < Q.coeff z) pw (by omega)
+  have notJ : entry P (i+l) j ≠ 1 :=
+    h.flip.noEntry hl (by rw [pu]; norm_num : 0 < P.coeff u) qv (by omega)
+  have offK : entry Q (i+l) k = 0 := by
+    apply (off ?_).resolve_right notK
+    intro t ht
+    simp only [q,Finset.mem_insert,Finset.mem_singleton] at ht
+    omega
+  rw [p,q,Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_pair (by omega),Finset.sum_pair (by omega),on,on',zi,offK,
+    show unit (entry P (i+l) j)=0 by simp [unit,notJ]] at en
+  linarith
+
+private theorem frame.choose {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q) :
+    entry Q (i+l) m = 1 ∨ entry Q (i+l) n = 1 := by
+  have en := g.cross h
+  have ai := g.comp
+  have a := mul_lt_of_lt_one_right (h.inside g.first).1 (h.flip.inside g.turn.right).2
+  have b := (h.flip.inside g.right).1
+  have cm := mul_lt_of_lt_one_left b (h.inside g.mid).2
+  have cn := mul_lt_of_lt_one_left b (h.inside g.change.mid).2
+  have o := g.2.2.1
+  have mn := g.2.2.2.1
+  by_contra! neg
+  rcases g.dichotomy (t:=m) (r:=i+l) (by omega) with w|w|⟨r,w⟩ <;>
+    rcases g.dichotomy (t:=n) (r:=i+l) (by omega) with z|z|⟨s,z⟩ <;>
+      first | omega | exact neg.1 w | exact neg.2 z | rw [w,z] at en; linarith
+
+private theorem frame.bit {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) {r t : ℕ}
+    (miss : t+j ≠ r) (miss' : t+l ≠ r) : entry Q r t = 0 ∨ entry Q r t = 1 := by
+  apply off
+  intro x hx
+  simp only [g.2.1,Finset.mem_insert,Finset.mem_singleton] at hx
+  omega
+
+private theorem frame.disjoint {P Q : ℝ[X]} {i m n k j l : ℕ} (_g : frame P Q i m n k j l)
+    (hz : entry Q (i+l) m ≠ Q.coeff j) : m+j ≠ i+l := by
+  exact fun e => hz (entry_from e)
+
+private theorem frame.omit {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (miss : m+j ≠ i+l) : entry Q (m+j) i = 0 := by
+  have o := g.2.2.1
+  have b := g.bit (r:=m+j) (t:=i) (by omega) miss.symm
+  have hm := g.mid
+  obtain ⟨_,_,_,_,_,_,_,u,v,_,_,pu,qv,_,_,lo,_⟩ := g
+  exact b.resolve_right (h.noEntry hm (by rw [qv]; norm_num : 0 < Q.coeff v) pu (by omega))
+
+private theorem frame.middle {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (miss : m+j ≠ i+l) :
+    P.coeff m*Q.coeff j + P.coeff n*entry Q (m+j) n + P.coeff k*entry Q (m+j) k +
+    Q.coeff l*unit (entry P (m+j) l) = 1 := by
+  have en := h.row (n:=m+j) g.mid (by rw [on]; exact (h.flip.inside g.right).1)
+  have zm : unit (P.coeff m)=0 := by simp [unit,((mem_exceptions P m).mp g.mid).2]
+  have zi := g.omit h miss
+  obtain ⟨p,q,o,mn,_⟩ := g
+  rw [p,q,Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_pair (by omega),Finset.sum_pair (by omega),on,on',zm,zi] at en
+  linarith
+
+private theorem frame.endBit {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) :
+    entry Q (m+j) k = 0 ∨ entry Q (m+j) k = 1 := by
+  have o := g.2.2.1
+  exact g.bit (by omega) (by omega)
+
+private theorem frame.unitMiss {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (mark : entry Q (i+l) m = 1) : m+j ≠ i+l :=
+  g.disjoint (by rw [mark]; exact (h.flip.inside g.right).2.ne')
+
+private theorem frame.zeroMiss {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (mark : entry Q (i+l) m = 0) : m+j ≠ i+l :=
+  g.disjoint (by rw [mark]; exact (h.flip.inside g.right).1.ne)
+
+private theorem frame.armRow {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (mark : entry Q (i+l) m = 1) :
+    P.coeff m*Q.coeff j + P.coeff n*entry Q (m+j) n + P.coeff k*entry Q (m+j) k = 1 := by
+  have en := g.middle h (g.unitMiss h mark)
+  have ml := h.noShiftedUnits g.first g.right mark
+  simpa [unit,ml] using en
+
+private theorem frame.agreeZero {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (same : m+j = n+l) : entry Q (m+j) k = 0 := by
+  have bits := g.endBit
+  have hn := g.change.mid
+  obtain ⟨_,_,_,_,_,_,_,_,_,w,z,_,_,pw,qz,_,hi⟩ := g
+  exact bits.resolve_right (h.noEntry hn (by rw [qz]; norm_num : 0 < Q.coeff z) pw (by omega))
+
+private theorem frame.arm {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (mark : entry Q (i+l) m = 1) :
+    (entry Q (m+j) n = 1 ∧ (P.coeff m*Q.coeff j + P.coeff n = 1 ∨
+      P.coeff m*Q.coeff j + P.coeff n + P.coeff k = 1)) ∨
+    P.coeff m*Q.coeff j + P.coeff k = 1 ∨
+    (m+j=n+l ∧ P.coeff m*Q.coeff j + P.coeff n*Q.coeff l = 1) := by
+  have en := g.armRow h mark
+  have mn := g.2.2.2.1
+  have sm := mul_lt_of_lt_one_left (h.flip.inside g.right).1 (h.inside g.mid).2
+  have jl := (h.flip.inside g.right).2
+  rcases g.turn.dichotomy (r:=m+j) (t:=n) (by omega) with q|q|⟨same,q⟩
+  · right; left
+    rcases g.endBit with e|e <;> rw [q,e] at en <;> linarith
+  · left; refine ⟨q,?_⟩
+    rcases g.endBit with e|e
+    · left; rw [q,e] at en; linarith
+    · right; rw [q,e] at en; linarith
+  · right; right
+    rw [q,g.agreeZero h same.symm] at en
+    exact ⟨same.symm,by linarith⟩
+
+private theorem frame.lower {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (mark : entry Q (i+l) m = 1) :
+    (entry Q (m+j) n = 1 ∧ (P.coeff m*Q.coeff j + P.coeff n = 1 ∨
+      P.coeff m*Q.coeff j + P.coeff n + P.coeff k = 1)) ∨
+    (m+j=n+l ∧ P.coeff m*Q.coeff j + P.coeff n*Q.coeff l = 1) := by
+  rcases g.arm h mark with x|x|x
+  · exact .inl x
+  · linarith [g.turn.comp,mul_lt_of_lt_one_left (h.flip.inside g.right).1 (h.inside g.mid).2]
+  · exact .inr x
+
+private theorem twoUnitGap {a b x y u v : ℝ}
+    (ap : 0 < a) (bp : 0 < b) (ab : a+b=1) (eq : a*b+a+a=1)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (hu : u=0 ∨ u=1) (hv : v=0 ∨ v=1)
+    (row : a*x+a*y+a+a+b*u+b*v = 1) : False := by
+  have pp := mul_pos ap bp
+  have sa := mul_lt_of_lt_one_right ap (show b < 1 by linarith)
+  have sb := mul_lt_of_lt_one_left bp (show a < 1 by linarith)
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> rcases hu with rfl|rfl <;>
+    rcases hv with rfl|rfl <;> simp only [mul_zero,mul_one,add_zero] at row <;> grind
+
+private theorem frame.edgeDiff {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) :
+    P.coeff i*Q.coeff l + Q.coeff j = P.coeff k*Q.coeff j + Q.coeff l := by
+  have t := congrArg (fun x => x*Q.coeff l) g.comp
+  have u := congrArg (fun x => x*Q.coeff j) g.turn.comp
+  linarith
+
+private theorem frame.smallCross {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1) (V : entry Q (i+l) n = 1) :
+    entry Q (k+j) m = 1 ∧ entry Q (k+j) n = 1 := by
+  have C := g.cross h
+  rw [U,V,mul_one,mul_one] at C
+  have F := g.turn.cross h
+  have ma := (h.inside g.mid).1
+  have na := (h.inside g.change.mid).1
+  have ml := mul_lt_of_lt_one_right ma (h.flip.inside g.turn.right).2
+  have nl := mul_lt_of_lt_one_right na (h.flip.inside g.turn.right).2
+  have ed := g.edgeDiff
+  have o := g.2.2.1
+  rcases g.turn.dichotomy (t:=m) (r:=k+j) (by omega) with t|t|⟨_,t⟩ <;>
+    rcases g.turn.dichotomy (t:=n) (r:=k+j) (by omega) with s|s|⟨_,s⟩ <;>
+      first | exact ⟨t,s⟩ | rw [t,s] at F; linarith
+
+private theorem frame.largeCross {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (T : entry Q (k+j) m = 1) (S : entry Q (k+j) n = 1) :
+    P.coeff m = P.coeff k ∧ entry Q (i+l) n = 1 ∧ entry Q (m+j) n = 1 := by
+  have C := g.cross h
+  rw [U,mul_one] at C
+  have F := g.turn.cross h
+  rw [T,S,mul_one,mul_one] at F
+  obtain ⟨bp,b1⟩ := h.flip.inside g.right
+  obtain ⟨dp,d1⟩ := h.flip.inside g.turn.right
+  have eb := mul_pos (h.inside g.turn.first).1 bp
+  have cb := mul_lt_of_lt_one_right (h.inside g.mid).1 b1
+  have fd := mul_lt_of_lt_one_right (h.inside g.change.mid).1 d1
+  have arm : entry Q (m+j) n = 1 ∧ P.coeff m*Q.coeff j + P.coeff n + P.coeff k = 1 := by
+    rcases g.lower h bd U with ⟨w,r|r⟩|⟨_,r⟩
+    · linarith
+    · exact ⟨w,r⟩
+    · linarith
+  have ce : P.coeff m = P.coeff k := by
+    apply mul_right_cancel₀ (show (1:ℝ)-Q.coeff j ≠ 0 by linarith)
+    linarith [arm.2]
+  have fdl : P.coeff n < Q.coeff l := by linarith [g.turn.comp]
+  have vv : P.coeff n*entry Q (i+l) n = Q.coeff j*Q.coeff l := by
+    linarith [g.turn.comp,congrArg (fun x => x*Q.coeff l) g.comp]
+  refine ⟨ce,?_,arm.1⟩
+  have o := g.2.2.1
+  rcases g.dichotomy (t:=n) (r:=i+l) (by omega) with w|w|⟨_,w⟩
+  · rw [w] at vv; linarith [mul_pos bp dp]
+  · exact w
+  · rw [w] at vv; linarith [mul_lt_mul_of_pos_right fdl bp]
+
+private theorem frame.far {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (ae : P.coeff i = P.coeff k) (ce : P.coeff m = P.coeff k)
+    (fe : P.coeff n = P.coeff k) (bd : Q.coeff j = Q.coeff l)
+    (gap : P.coeff k*Q.coeff j + P.coeff k + P.coeff k = 1)
+    (ord : (m < n ∧ n < k) ∨ (k < n ∧ n < m))
+    (A : entry Q (n+j) m = 1) (T : entry Q (k+j) m = 1) : False := by
+  obtain ⟨s,ms,qs⟩ := entry_witness one_ne_zero A
+  obtain ⟨t,mt,qt⟩ := entry_witness one_ne_zero T
+  have jmiss : ∀ x ∈ exceptions P, x+j ≠ k+s := by
+    intro x hx
+    have o := g.2.2.1
+    simp only [g.1,Finset.mem_insert,Finset.mem_singleton] at hx
+    omega
+  have lmiss : ∀ x ∈ exceptions P, x+l ≠ k+s := by
+    intro x hx e
+    obtain ⟨_,_,_,_,_,_,_,_,_,w,z,_,_,pw,qz,_,hi⟩ := g
+    exact h.noUnits hx (by rw [qz]; norm_num : 0 < Q.coeff z) pw qs (by omega)
+  have a := g.bit (jmiss i g.first) (lmiss i g.first)
+  have c := g.bit (jmiss m g.mid) (lmiss m g.mid)
+  have b := unit_cases (entry P (k+s) j)
+  have d := unit_cases (entry P (k+s) l)
+  have row := h.row (n:=k+s) g.turn.first (by rw [on,qs]; norm_num)
+  have pk := (h.inside g.turn.first).1
+  have qj := (h.flip.inside g.right).1
+  have comp : P.coeff k + Q.coeff j = 1 := by rw [← ae,g.comp]
+  obtain ⟨p,q,o,mn,_⟩ := g
+  rw [p,q,Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_pair (by omega),Finset.sum_pair (by omega),on,qs,
+    entry_from (show n+t=k+s by omega),qt,ae,ce,fe,← bd] at row
+  exact twoUnitGap pk qj comp gap a c b d (by linarith)
+
+private theorem frame.noDouble {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (T : entry Q (k+j) m = 1) (S : entry Q (k+j) n = 1) : False := by
+  obtain ⟨ce,V,mc⟩ := g.largeCross h bd U T S
+  obtain ⟨fe,_,nc⟩ := g.change.largeCross h bd V S T
+  have C := g.cross h
+  have F := g.turn.cross h
+  rw [U,V,ce,fe,mul_one] at C
+  rw [T,S,ce,fe,mul_one] at F
+  have eq : Q.coeff j = Q.coeff l := by linarith [g.edgeDiff]
+  have ae : P.coeff i = P.coeff k := by linarith [g.comp,g.turn.comp]
+  have o := g.2.2.1
+  have mn := g.2.2.2.1
+  by_cases ord : (m < n ∧ n < k) ∨ (k < n ∧ n < m)
+  · exact g.far h ae ce fe eq F ord nc T
+  · exact g.change.far h ae fe ce eq F (by omega) mc S
+
+private theorem frame.sameClear {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (S : entry Q (k+j) n ≠ 1) : entry Q (k+j) n = 0 := by
+  have o := g.2.2.1
+  rcases g.turn.dichotomy (r:=k+j) (t:=n) (by omega) with s|s|⟨r,_⟩
+  · exact s
+  · contradiction
+  rcases g.lower h bd U with ⟨w,_⟩|⟨e,_⟩
+  · have hm := g.mid
+    obtain ⟨_,_,_,_,_,_,_,_,_,x,z,_,_,px,qz,_,hi⟩ := g
+    exact False.elim (h.noEntry hm (by rw [qz];norm_num : 0 < Q.coeff z) px (by omega) w)
+  · omega
+
+private theorem frame.sameValues {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (T : entry Q (k+j) m = 1) (S : entry Q (k+j) n ≠ 1) :
+    entry Q (i+l) n = 0 ∧ Q.coeff j = Q.coeff l ∧
+      P.coeff i = P.coeff k ∧ P.coeff i * Q.coeff j + P.coeff m = 1 := by
+  have C := g.cross h
+  have F := g.turn.cross h
+  rw [U,mul_one] at C
+  rw [T,g.sameClear h bd U S,mul_one,mul_zero] at F
+  have o := g.2.2.1
+  have f := (h.inside g.change.mid).1
+  have ed := g.edgeDiff
+  have V : entry Q (i+l) n = 0 := by
+    rcases g.dichotomy (t:=n) (r:=i+l) (by omega) with r|r|⟨_,r⟩
+    · exact r
+    · rw [r] at C; linarith
+    · rw [r] at C; linarith [mul_pos f (h.flip.inside g.right).1]
+  rw [V,mul_zero] at C
+  have eq : Q.coeff j = Q.coeff l := by linarith
+  have ae : P.coeff i = P.coeff k := by linarith [g.comp,g.turn.comp]
+  exact ⟨V,eq,ae,by rw [eq];linarith⟩
+
+private theorem frame.bothRegular {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (eq : Q.coeff j = Q.coeff l) (U : entry Q (i+l) m = 1)
+    (T : entry Q (k+j) m = 1) :
+    entry Q (m+j) n = 1 ∧ (P.coeff m*Q.coeff j + P.coeff n = 1 ∨
+      P.coeff m*Q.coeff j + P.coeff n + P.coeff k = 1) := by
+  rcases g.lower h eq.le U with reg|⟨e,c⟩
+  · exact reg
+  have o := g.2.2.1
+  have fp := (h.inside g.change.mid).1
+  have ap := (h.inside g.first).1
+  have fd := mul_lt_of_lt_one_right fp (h.flip.inside g.turn.right).2
+  rw [eq] at c
+  rcases g.turn.lower h eq.ge T with ⟨_,w|w⟩|⟨r,_⟩
+  · linarith
+  · linarith
+  · omega
+
+private theorem sameImpossible {a b c f x y : ℝ}
+    (ab : a+b=1) (ap : 0 < a) (bp : 0 < b)
+    (c1 : c < 1) (fp : 0 < f) (f1 : f < 1)
+    (ac : a*b+c=1) (reg : c*b+f=1 ∨ c*b+f+a=1)
+    (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) (row : f*b+c*x+a*y=1) : False := by
+  have cb := mul_lt_of_lt_one_left bp c1
+  have fb := mul_lt_of_lt_one_left bp f1
+  have pb := mul_pos fp bp
+  have lab := mul_lt_of_lt_one_right ap (show b < 1 by linarith)
+  have bc : b < c := by linarith
+  have e : f*b+c=1 := by
+    rcases hx with rfl|rfl <;> rcases hy with rfl|rfl <;> linarith
+  have fa : f=a := mul_right_cancel₀ bp.ne' (by linarith)
+  have cbb := mul_lt_mul_of_pos_right bc bp
+  have bb : 1 < b*b+a+a := by nlinarith [mul_pos ap ap]
+  rcases reg with r|r <;> linarith
+
+private theorem frame.noSame {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (T : entry Q (k+j) m = 1) (S : entry Q (k+j) n ≠ 1) : False := by
+  obtain ⟨V,eq,ae,ac⟩ := g.sameValues h bd U T S
+  have hi := (g.turn.bothRegular h eq.symm T U).1
+  have reg := (g.bothRegular h eq U T).2
+  have no := h.noShiftedUnits g.mid g.right hi
+  have miss : m+l ≠ n+j := by
+    intro e
+    rw [entry_from e.symm] at hi
+    exact (h.flip.inside g.right).2.ne hi
+  have mn := g.2.2.2.1
+  have hx := g.bit (r:=n+j) (t:=m) (by omega) miss
+  have hy := g.change.endBit
+  have row := g.change.middle h (g.change.zeroMiss h V)
+  rw [show unit (entry P (n+j) l) = 0 by simp [unit,no],mul_zero,add_zero,← ae] at row
+  rw [← ae] at reg
+  exact sameImpossible g.comp (h.inside g.first).1 (h.flip.inside g.right).1 (h.inside g.mid).2
+    (h.inside g.change.mid).1 (h.inside g.change.mid).2 ac reg hx hy row
+
+private theorem frame.outerOverlap {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (V : entry Q (i+l) n ≠ 1) (S : entry Q (k+j) n = 1)
+    (meet : m+l = k+j) : False := by
+  have o := g.2.2.1
+  have z : entry Q (i+l) n = 0 := by
+    rcases g.dichotomy (t:=n) (r:=i+l) (by omega) with w|w|⟨r,_⟩
+    · exact w
+    · contradiction
+    have hn := g.change.mid
+    obtain ⟨_,_,_,_,_,_,_,_,_,x,y,_,_,px,qy,_,hi⟩ := g
+    exact False.elim (h.noEntry hn (by rw [qy];norm_num : 0 < Q.coeff y) px (by omega) U)
+  have C := g.cross h
+  have F := g.turn.cross h
+  rw [U,z,mul_one,mul_zero,add_zero] at C
+  rw [S,entry_from meet,mul_one] at F
+  have hx := g.bit (t:=i) (r:=k+l) (by omega) (by omega)
+  have hy := g.bit (t:=m) (r:=k+l) (by omega) (by omega)
+  have hz := g.bit (t:=n) (r:=k+l) (by omega) (by omega)
+  have hu := unit_cases (entry P (k+l) j)
+  refine outerCross g.comp g.turn.comp bd (h.inside g.first).1 (h.flip.inside g.right).1
+    (h.inside g.turn.first).1 (h.flip.inside g.turn.right).1 (h.inside g.mid).1
+    (h.inside g.change.mid).1 C (by linarith) ?_ ?_ hx hy hz hu (by linarith [g.turn.extremeRow h])
+  · rcases g.lower h bd U with ⟨_,r|r⟩|⟨_,r⟩
+    · exact .inl r
+    · exact .inr (.inl r)
+    · exact .inr (.inr r)
+  · rcases g.turn.change.arm h S with ⟨_,r|r⟩|r|⟨_,r⟩
+    · exact .inl r
+    · exact .inr (.inr (.inl (by linarith)))
+    · exact .inr (.inl r)
+    · exact .inr (.inr (.inr r))
+
+private theorem frame.innerOverlap {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (V : entry Q (i+l) n ≠ 1) (S : entry Q (k+j) n = 1)
+    (T : entry Q (k+j) m = 0) : False := by
+  have o := g.2.2.1
+  have C := g.cross h
+  have F := g.turn.cross h
+  rw [U,mul_one] at C
+  rw [S,T,mul_zero,add_zero,mul_one] at F
+  obtain ⟨bp,b1⟩ := h.flip.inside g.right
+  obtain ⟨dp,d1⟩ := h.flip.inside g.turn.right
+  have ep := (h.inside g.turn.first).1
+  have cp := (h.inside g.mid).1
+  obtain ⟨fp,f1⟩ := h.inside g.change.mid
+  have eb := mul_lt_of_lt_one_right ep b1
+  have big : 1 < P.coeff n + P.coeff k := by linarith
+  have edge := g.turn.comp
+  have sum := congrArg (fun x => x * Q.coeff l) g.comp
+  have z : entry Q (i+l) n = 0 := by
+    rcases g.dichotomy (t:=n) (r:=i+l) (by omega) with w|w|⟨_,w⟩
+    · exact w
+    · contradiction
+    rw [w] at C
+    have df : Q.coeff l < P.coeff n := by linarith
+    have ce : P.coeff m < P.coeff k := by linarith [mul_lt_mul_of_pos_left df bp]
+    have cb := mul_lt_mul_of_pos_right ce bp
+    have fd := mul_lt_of_lt_one_right fp d1
+    rcases g.lower h bd U with ⟨_,r|r⟩|⟨_,r⟩ <;> linarith [mul_pos cp bp]
+  rw [z,mul_zero,add_zero] at C
+  have ec : P.coeff k < P.coeff m := by linarith [mul_pos bp dp]
+  have cb := mul_lt_mul_of_pos_right ec bp
+  rcases g.lower h bd U with ⟨_,r|r⟩|⟨meet,overlap⟩
+  · linarith
+  · linarith
+  have hx := g.bit (t:=m) (r:=n+j) (by omega) (by omega)
+  have hu := g.bit (t:=n) (r:=m+l) (by omega) (by omega)
+  have R := g.change.middle h (g.change.zeroMiss h z)
+  have L := g.turn.middle h (g.turn.zeroMiss h T)
+  exact innerCross g.comp g.turn.comp bd (h.inside g.first).1 bp ep dp f1 C F overlap
+    hx g.change.endBit (unit_cases _) hu g.turn.endBit (unit_cases _) R L
+
+private theorem frame.noOpposite {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1)
+    (S : entry Q (k+j) n = 1) (T : entry Q (k+j) m ≠ 1) : False := by
+  have V : entry Q (i+l) n ≠ 1 := fun v => T (g.smallCross h bd U v).1
+  have o := g.2.2.1
+  rcases g.turn.dichotomy (t:=m) (r:=k+j) (by omega) with t|t|⟨meet,_⟩
+  · exact g.innerOverlap h bd U V S t
+  · contradiction
+  · exact g.outerOverlap h bd U V S meet
+
+private theorem frame.marked {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) (U : entry Q (i+l) m = 1) : False := by
+  by_cases T : entry Q (k+j) m = 1
+  · by_cases S : entry Q (k+j) n = 1
+    · exact g.noDouble h bd U T S
+    · exact g.noSame h bd U T S
+  · exact g.noOpposite h bd U ((g.turn.choose h).resolve_left T) T
+
+private theorem frame.oriented {P Q : ℝ[X]} {i m n k j l : ℕ} (g : frame P Q i m n k j l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) : False := by
+  rcases g.choose h with U|V
+  · exact g.marked h bd U
+  · exact g.change.marked h bd V
+
+private theorem noFourTwo {P Q : ℝ[X]} (h : Hyp P Q) (p4 : (exceptions P).card = 4)
+    (q2 : (exceptions Q).card = 2) : False := by
+  obtain ⟨j,l,jl,q⟩ := sorted_pair q2
+  have hj : j ∈ exceptions Q := by simp [q]
+  have hl : l ∈ exceptions Q := by simp [q]
+  have qj : ∀ u ∈ exceptions Q, j ≤ u := by simp [q,jl.le]
+  have ql : ∀ u ∈ exceptions Q, u ≤ l := by simp [q,jl.le]
+  have ex := Finset.card_pos.mp (show 0 < (exceptions P).card by omega)
+  let i := (exceptions P).min' ex
+  let k := (exceptions P).max' ex
+  have hi : i ∈ exceptions P := Finset.min'_mem _ _
+  have hk : k ∈ exceptions P := Finset.max'_mem _ _
+  have pi : ∀ u ∈ exceptions P, i ≤ u := fun u hu => Finset.min'_le _ u hu
+  have pk : ∀ u ∈ exceptions P, u ≤ k := fun u hu => Finset.le_max' _ u hu
+  have ik : i < k := Finset.min'_lt_max'_of_card (exceptions P) (by omega : 1 < (exceptions P).card)
+  have k' := Finset.mem_erase.mpr ⟨ik.ne',hk⟩
+  have card : (((exceptions P).erase i).erase k).card = 2 := by
+    rw [Finset.card_erase_of_mem k',Finset.card_erase_of_mem hi,p4]
+  obtain ⟨m,n,mn,r⟩ := sorted_pair card
+  have mid : ∀ t ∈ ((exceptions P).erase i).erase k, i < t ∧ t < k := by
+    intro t ht
+    simp only [Finset.mem_erase] at ht
+    exact ⟨lt_of_le_of_ne (pi t ht.2.2) ht.2.1.symm,lt_of_le_of_ne (pk t ht.2.2) ht.1⟩
+  have mm := mid m (by simp [r])
+  have nn := mid n (by simp [r])
+  have p : exceptions P = {i,m,n,k} := by
+    have e : exceptions P = {i,k,m,n} := by
+      rw [← r,Finset.insert_erase k',Finset.insert_erase hi]
+    ext t; simp only [e,Finset.mem_insert,Finset.mem_singleton]; tauto
+  have g : frame P Q i m n k j l :=
+    ⟨p,q,.inl ⟨mm.1,mm.2,nn.1,nn.2,jl⟩,mn.ne,h.differentSpans hi hk hj hl pi pk qj ql,
+      h.bottom hi hj pi qj,h.top hk hl pk ql,_,_,_,_,h.trailing,h.flip.trailing,
+      h.mp.coeff_natDegree,h.mq.coeff_natDegree,h.alignBottom hi hj pi qj,h.alignTop hk hl pk ql⟩
+  rcases le_total (Q.coeff j) (Q.coeff l) with bd|db
+  · exact g.oriented h bd
+  · exact g.turn.oriented h db
+
+private theorem sixBalanced {P Q : ℝ[X]} (h : Hyp P Q) (bad : ¬ (IsZeroOne P ∧ IsZeroOne Q))
+    (few : (exceptions P).card + (exceptions Q).card ≤ 6) :
+    (exceptions P).card = 3 ∧ (exceptions Q).card = 3 := by
+  have lower := sixExceptionalPositions h bad
+  obtain ⟨_,_,_,i,j,_,_,pi,qj,eq⟩ :=
+    firstComplementaryPair P Q h.mp h.mq h.np h.nq h.prod bad
+  have p : 0 < (exceptions P).card :=
+    Finset.card_pos.mpr ⟨i,(mem_exceptions P i).mpr ⟨pi.ne',by linarith⟩⟩
+  have q : 0 < (exceptions Q).card :=
+    Finset.card_pos.mpr ⟨j,(mem_exceptions Q j).mpr ⟨qj.ne',by linarith⟩⟩
+  have u := h.singleNeedsSix
+  have v := h.flip.singleNeedsSix
+  by_contra neg
+  have opts : (exceptions P).card = 1 ∨ (exceptions P).card = 2 ∨
+    (exceptions Q).card = 1 ∨ (exceptions Q).card = 2 := by omega
+  rcases opts with e|e|e|e
+  · have := v e; omega
+  · exact noFourTwo h.flip (by omega) e
+  · have := u e; omega
+  · exact noFourTwo h (by omega) e
+
+private def triple33 (P Q : ℝ[X]) (i m k j t l : ℕ) : Prop :=
+  exceptions P = {i,m,k} ∧ exceptions Q = {j,t,l} ∧
+  ((i < m ∧ m < k ∧ j < t ∧ t < l ∧ i+l < k+j) ∨
+   (k < m ∧ m < i ∧ l < t ∧ t < j ∧ k+j < i+l)) ∧
+  P.coeff i+Q.coeff j=1 ∧ P.coeff k+Q.coeff l=1 ∧
+  ∃ u v w z, P.coeff u=1 ∧ Q.coeff v=1 ∧ P.coeff w=1 ∧ Q.coeff z=1 ∧
+    i+v=j+u ∧ k+z=l+w
+
+private def cross33 (a b c y d : ℝ) (U V O M : Prop) : Prop :=
+  (U ∧ ¬O ∧ ¬M ∧ a*d+c=1) ∨
+  (V ∧ ¬O ∧ ¬M ∧ a*d+y=1) ∨
+  (U ∧ V ∧ ¬O ∧ ¬M ∧ a*d+c+y=1) ∨
+  (V ∧ O ∧ ¬M ∧ a*d+c*b+y=1) ∨
+  (M ∧ ¬O ∧ a*d+c*y=1)
+
+private def bent33 (a b c y e d : ℝ) (D U S O H : Prop) : Prop :=
+  (D ∧ ((¬U ∧ c*b+a*y=e) ∨ (¬S ∧ c*b+a*y=d))) ∨
+  (¬D ∧ (((a*y=e ∨ (¬S ∧ a*y=d)) ∧
+    (O ∨ c*b=d ∨ (¬U ∧ c*b=e) ∨ c*b+y=1 ∨ c*b+y=d ∨ (¬U ∧ c*b+y=e))) ∨
+    (¬(O ∨ H) ∧ (a*y+c=1 ∨ a*y+c=e ∨ (¬S ∧ a*y+c=d)) ∧
+      (O ∨ c*b=d ∨ (¬U ∧ c*b=e)))))
+
+private def mid33 (a b c y e d : ℝ) (U V T S : Prop) : Prop :=
+  ∃ x z r s : ℝ, (x=0 ∨ x=1) ∧ (z=0 ∨ z=1) ∧ (r=0 ∨ r=1) ∧ (s=0 ∨ s=1) ∧
+    (V → x=0) ∧ (S → z=0) ∧ (T → r=0) ∧ (U → s=0) ∧
+    c*y+a*x+e*z+b*r+d*s=1
+
+private def top33 (a b c y e d : ℝ) : Prop :=
+  ∃ x z r s : ℝ, (x=0 ∨ x=1) ∧ (z=0 ∨ z=1) ∧ (r=0 ∨ r=1) ∧ (s=0 ∨ s=1) ∧
+    e*d+a*x+c*z+b*r+y*s=1
+
+private theorem triple33.turn {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) : triple33 P Q k m i l t j := by
+  obtain ⟨p,q,o,a,b,u,v,w,z,pu,qv,pw,qz,lo,hi⟩ := g
+  refine ⟨?_,?_,by omega,b,a,w,z,u,v,pw,qz,pu,qv,hi,lo⟩
+  · ext r; simp only [p,Finset.mem_insert,Finset.mem_singleton]; tauto
+  · ext r; simp only [q,Finset.mem_insert,Finset.mem_singleton]; tauto
+
+private theorem triple33.left {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) : i ∈ exceptions P := by simp [g.1]
+
+private theorem triple33.center {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) : m ∈ exceptions P := by simp [g.1]
+
+private theorem triple33.right {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) : j ∈ exceptions Q := by simp [g.2.1]
+
+private theorem triple33.inner {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) : t ∈ exceptions Q := by simp [g.2.1]
+
+private theorem triple33.comp {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) :
+    P.coeff i + Q.coeff j = 1 := g.2.2.2.1
+
+private theorem triple33.offQ {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) {n r : ℕ}
+    (mj : r+j ≠ n) (mt : r+t ≠ n) (ml : r+l ≠ n) :
+    entry Q n r = 0 ∨ entry Q n r = 1 := by
+  apply off
+  intro s hs
+  simp only [g.2.1,Finset.mem_insert,Finset.mem_singleton] at hs
+  omega
+
+private theorem triple33.offP {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) {n r : ℕ}
+    (mi : r+i ≠ n) (mm : r+m ≠ n) (mk : r+k ≠ n) :
+    entry P n r = 0 ∨ entry P n r = 1 := by
+  apply off
+  intro s hs
+  simp only [g.1,Finset.mem_insert,Finset.mem_singleton] at hs
+  omega
+
+private theorem triple33.rowQ {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q)
+    {r n : ℕ} (hr : r ∈ exceptions P) (nz : 0 < entry Q n r) :
+    P.coeff i*entry Q n i + P.coeff m*entry Q n m + P.coeff k*entry Q n k +
+    Q.coeff j*unit (entry P n j) + Q.coeff t*unit (entry P n t) +
+    Q.coeff l*unit (entry P n l) = 1 := by
+  have row := h.row hr nz
+  obtain ⟨p,q,o,_⟩ := g
+  rw [p,q,Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_pair (by omega),
+    Finset.sum_insert (by simp only [Finset.mem_insert,Finset.mem_singleton];omega),
+    Finset.sum_pair (by omega)] at row
+  linarith
+
+private theorem triple33.cross {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q) :
+    cross33 (P.coeff i) (Q.coeff j) (P.coeff m) (Q.coeff t) (Q.coeff l)
+    (entry Q (i+l) m=1) (entry P (i+l) t=1) (m+j=i+l) (m+t=i+l) := by
+  have o := g.2.2.1
+  have row := g.rowQ h (n:=i+l) g.left (by rw [on];exact (h.flip.inside g.turn.right).1)
+  have noK : entry Q (i+l) k = 0 := by
+    apply (g.offQ (by omega) (by omega) (by omega)).resolve_right
+    have hi := g.left
+    obtain ⟨_,_,_,_,_,_,_,w,z,_,_,pw,qz,_,eq⟩ := g
+    exact h.noEntry hi (by rw [qz];norm_num : 0 < Q.coeff z) pw (by omega)
+  have noJ : entry P (i+l) j ≠ 1 := by
+    have hl := g.turn.right
+    obtain ⟨_,_,_,_,_,u,v,_,_,pu,qv,_,_,eq,_⟩ := g
+    exact h.flip.noEntry hl (by rw [pu];norm_num : 0 < P.coeff u) qv (by omega)
+  have pi := h.inside g.left
+  have dl := h.flip.inside g.turn.right
+  rw [on,on',noK,show unit (P.coeff i)=0 by simp [unit,pi.2.ne],
+    show unit (entry P (i+l) j)=0 by simp [unit,noJ]] at row
+  have ad := mul_lt_of_lt_one_right pi.1 dl.2
+  have ab := g.comp
+  by_cases M : m+t=i+l
+  · have em : entry P (i+l) t = P.coeff m := entry_from (by omega)
+    rw [entry_from M,em,show unit (P.coeff m)=0 by simp [unit,(h.inside g.center).2.ne]] at row
+    exact .inr (.inr (.inr (.inr ⟨M,by omega,by linarith⟩)))
+  by_cases O : m+j=i+l
+  · rw [entry_from O] at row
+    have cb := mul_lt_of_lt_one_left (h.flip.inside g.right).1 (h.inside g.center).2
+    by_cases V : entry P (i+l) t=1
+    · rw [show unit (entry P (i+l) t)=1 by simp [unit,V]] at row
+      exact .inr (.inr (.inr (.inl ⟨V,O,M,by linarith⟩)))
+    · rw [show unit (entry P (i+l) t)=0 by simp [unit,V]] at row
+      linarith
+  rcases g.offQ O M (by omega) with U|U
+  · rw [U] at row
+    by_cases V : entry P (i+l) t=1
+    · rw [show unit (entry P (i+l) t)=1 by simp [unit,V]] at row
+      exact .inr (.inl ⟨V,O,M,by linarith⟩)
+    · rw [show unit (entry P (i+l) t)=0 by simp [unit,V]] at row
+      linarith
+  · rw [U] at row
+    by_cases V : entry P (i+l) t=1
+    · rw [show unit (entry P (i+l) t)=1 by simp [unit,V]] at row
+      exact .inr (.inr (.inl ⟨U,V,O,M,by linarith⟩))
+    · rw [show unit (entry P (i+l) t)=0 by simp [unit,V]] at row
+      exact .inl ⟨U,O,M,by linarith⟩
+
+private theorem twoBits33 {e d r x z : ℝ} (ed : e+d=1) (rp : 0 < r)
+    (bx : x=0 ∨ x=1) (bz : z=0 ∨ z=1) (row : r+e*x+d*z=1) :
+    r=1 ∨ (x=1 ∧ r=d) ∨ (z=1 ∧ r=e) := by
+  rcases bx with rfl|rfl <;> rcases bz with rfl|rfl <;>
+    simp only [mul_zero,mul_one,add_zero] at row <;> grind
+
+private theorem triple33.block {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q)
+    (S : entry P (k+j) t=1) (x : ℕ) (hx : x ∈ exceptions P) :
+    entry Q (x+t) k ≠ 1 := by
+  rw [add_comm] at S
+  rw [add_comm x]
+  exact h.flip.noShiftedUnits g.right hx S
+
+private theorem triple33.rightRow {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q) :
+    P.coeff i*Q.coeff t + P.coeff m*entry Q (i+t) m + P.coeff k*entry Q (i+t) k +
+      Q.coeff l*unit (entry P (i+t) l) = 1 := by
+  have r := g.rowQ h (n:=i+t) g.left (by rw [on];exact (h.flip.inside g.inner).1)
+  have hj : entry P (i+t) j ≠ 1 := by
+    have ht := g.inner
+    obtain ⟨_,_,_,_,_,u,v,_,_,pu,qv,_,_,eq,_⟩ := g
+    exact h.flip.noEntry ht (by rw [pu];norm_num : 0 < P.coeff u) qv (by omega)
+  rw [on,on',show unit (P.coeff i)=0 by simp [unit,(h.inside g.left).2.ne],
+    show unit (entry P (i+t) j)=0 by simp [unit,hj]] at r
+  linarith
+
+private theorem triple33.leftRow {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q)
+    (miss : m+j ≠ i+t) (clear : m+j ≠ i+l) :
+    P.coeff m*Q.coeff j + Q.coeff t*unit (entry P (m+j) t) + P.coeff k*entry Q (m+j) k +
+      Q.coeff l*unit (entry P (m+j) l)=1 := by
+  have r := g.rowQ h (n:=m+j) g.center (by rw [on];exact (h.flip.inside g.right).1)
+  have o := g.2.2.1
+  have z : entry Q (m+j) i=0 := by
+    apply (g.offQ (by omega) miss.symm clear.symm).resolve_right
+    have hm := g.center
+    obtain ⟨_,_,_,_,_,u,v,_,_,pu,qv,_,_,eq,_⟩ := g
+    exact h.noEntry hm (by rw [qv];norm_num : 0 < Q.coeff v) pu (by omega)
+  rw [on,on',z,show unit (P.coeff m)=0 by simp [unit,(h.inside g.center).2.ne]] at r
+  linarith
+
+private theorem triple33.bend {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q) :
+    bent33 (P.coeff i) (Q.coeff j) (P.coeff m) (Q.coeff t) (P.coeff k) (Q.coeff l)
+      (m+j=i+t) (entry Q (i+l) m=1) (entry P (k+j) t=1) (m+j=i+l) (m+l=k+j) := by
+  have o := g.2.2.1
+  have ed := g.turn.comp
+  have ay := mul_pos (h.inside g.left).1 (h.flip.inside g.inner).1
+  have ay' := mul_lt_of_lt_one_right (h.inside g.left).1 (h.flip.inside g.inner).2
+  have cb := mul_pos (h.inside g.center).1 (h.flip.inside g.right).1
+  have cb' := mul_lt_of_lt_one_left (h.flip.inside g.right).1 (h.inside g.center).2
+  have ab := g.comp
+  have bp := (h.flip.inside g.right).1
+  have nU : unit (entry P (m+j) l)=1 → entry Q (i+l) m ≠ 1 := by
+    intro v u
+    simp [unit,h.noShiftedUnits g.left g.right u] at v
+  have nS : entry Q (i+t) k=1 → entry P (k+j) t ≠ 1 :=
+    fun v s => g.block h s i g.left v
+  have kbit := g.offQ (r:=k) (n:=i+t) (by omega) (by omega) (by omega)
+  have lbit := unit_cases (entry P (i+t) l)
+  have r := g.rightRow h
+  by_cases D : m+j=i+t
+  · left; refine ⟨D,?_⟩
+    rw [entry_from D] at r
+    rcases twoBits33 ed (add_pos ay cb) kbit lbit r with w|⟨x,w⟩|⟨z,w⟩
+    · linarith
+    · exact .inr ⟨nS x,by linarith⟩
+    · rw [← D] at z; exact .inl ⟨nU z,by linarith⟩
+  right; refine ⟨D,?_⟩
+  have other := g.offQ (r:=k) (n:=m+j) (by omega) (by omega) (by omega)
+  have low (z : m+j ≠ i+l) := g.leftRow h D z
+  have small : P.coeff m*Q.coeff j < 1 := cb'.trans (h.flip.inside g.right).2
+  rcases g.offQ (r:=m) (n:=i+t) D (by omega) (by omega) with u|u
+  · left
+    rw [u,mul_zero,add_zero] at r
+    constructor
+    · rcases twoBits33 ed ay kbit lbit r with w|⟨x,w⟩|⟨_,w⟩
+      · linarith
+      · exact .inr ⟨nS x,w⟩
+      · exact .inl w
+    by_cases O : m+j=i+l
+    · exact .inl O
+    have a := low O
+    rcases unit_cases (entry P (m+j) t) with z|z
+    · rw [z,mul_zero,add_zero] at a
+      rcases twoBits33 ed cb other (unit_cases _) a with w|⟨_,w⟩|⟨v,w⟩
+      · linarith
+      · exact .inr (.inl w)
+      · exact .inr (.inr (.inl ⟨nU v,w⟩))
+    · rw [z,mul_one] at a
+      right;right;right
+      rcases twoBits33 ed (add_pos cb (h.flip.inside g.inner).1) other (unit_cases _) a with
+        w|⟨_,w⟩|⟨v,w⟩
+      · exact .inl w
+      · exact .inr (.inl w)
+      · exact .inr (.inr ⟨nU v,w⟩)
+  · right
+    have nh : m+l ≠ k+j := by
+      intro H
+      have s : entry P (k+j) t = 1 := by
+        rcases g.turn.cross h with ⟨_,no,_⟩|⟨_,no,_⟩|⟨_,_,no,_⟩|⟨v,_⟩|⟨_,no,_⟩
+        · contradiction
+        · contradiction
+        · contradiction
+        · exact v
+        · contradiction
+      rw [← H,add_comm m] at s
+      rw [add_comm i] at u
+      exact h.flip.noShiftedUnits g.turn.right g.left s u
+    have nO : m+j ≠ i+l := by
+      intro O
+      have v : entry P (i+l) t=1 := by
+        rcases g.cross h with ⟨_,no,_⟩|⟨_,no,_⟩|⟨_,_,no,_⟩|⟨v,_⟩|⟨_,no,_⟩
+        · contradiction
+        · contradiction
+        · contradiction
+        · exact v
+        · contradiction
+      rw [← O,add_comm m] at v
+      rw [add_comm i] at u
+      exact h.flip.noShiftedUnits g.right g.left v u
+    refine ⟨not_or.mpr ⟨nO,nh⟩,?_,?_⟩
+    · rw [u,mul_one] at r
+      rcases twoBits33 ed (add_pos ay (h.inside g.center).1) kbit lbit r with
+        w|⟨x,w⟩|⟨_,w⟩
+      · exact .inl w
+      · exact .inr (.inr ⟨nS x,w⟩)
+      · exact .inr (.inl w)
+    by_cases O : m+j=i+l
+    · exact .inl O
+    have a := low O
+    have no : entry P (m+j) t ≠ 1 := by
+      intro v
+      rw [add_comm m] at v
+      rw [add_comm i] at u
+      exact h.flip.noShiftedUnits g.right g.left v u
+    rw [show unit (entry P (m+j) t)=0 by simp [unit,no],mul_zero,add_zero] at a
+    rcases twoBits33 ed cb other (unit_cases _) a with w|⟨_,w⟩|⟨v,w⟩
+    · linarith
+    · exact .inr (.inl w)
+    · exact .inr (.inr ⟨nU v,w⟩)
+
+private theorem triple33.middle {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q)
+    (M : m+t≠i+l) (N : m+t≠k+j) :
+    mid33 (P.coeff i) (Q.coeff j) (P.coeff m) (Q.coeff t) (P.coeff k) (Q.coeff l)
+      (entry Q (i+l) m=1) (entry P (i+l) t=1)
+      (entry Q (k+j) m=1) (entry P (k+j) t=1) := by
+  have o := g.2.2.1
+  have r := g.rowQ h (n:=m+t) g.center (by rw [on]; exact (h.flip.inside g.inner).1)
+  have x := g.offQ (r:=i) (n:=m+t) (by omega) (by omega) M.symm
+  have z := g.offQ (r:=k) (n:=m+t) N.symm (by omega) (by omega)
+  rw [on,on',show unit (P.coeff m)=0 by simp [unit,(h.inside g.center).2.ne]] at r
+  refine ⟨_,_,_,_,x,z,unit_cases (entry P (m+t) j),unit_cases (entry P (m+t) l),
+    fun V => x.resolve_right (g.turn.block h V m g.center),
+    fun S => z.resolve_right (g.block h S m g.center),?_,?_,by linarith⟩
+  · intro T; simp [unit,h.noShiftedUnits g.turn.left g.inner T]
+  · intro U; simp [unit,h.noShiftedUnits g.left g.inner U]
+
+private theorem triple33.extreme {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q) :
+    top33 (P.coeff i) (Q.coeff j) (P.coeff m) (Q.coeff t) (P.coeff k) (Q.coeff l) := by
+  have o := g.2.2.1
+  have r := g.rowQ h (n:=k+l) g.turn.left (by rw [on];exact (h.flip.inside g.turn.right).1)
+  have x := g.offQ (r:=i) (n:=k+l) (by omega) (by omega) (by omega)
+  have z := g.offQ (r:=m) (n:=k+l) (by omega) (by omega) (by omega)
+  rw [on,on',show unit (P.coeff k)=0 by simp [unit,(h.inside g.turn.left).2.ne]] at r
+  exact ⟨_,_,_,_,x,z,unit_cases (entry P (k+l) j),unit_cases (entry P (k+l) t),by linarith⟩
+
+private def range33 (a b c y e d : ℝ) : Prop :=
+  a+b=1 ∧ e+d=1 ∧ b ≤ d ∧ 0 < a ∧ 0 < b ∧ 0 < c ∧ c < 1 ∧
+    0 < y ∧ y < 1 ∧ 0 < e ∧ 0 < d
+
+private theorem range33.gap {a b c y e d : ℝ} (r : range33 a b c y e d) : a*d+b=e*b+d ∧ e*b ≤ a*d := by
+  obtain ⟨ab,ed,bd,_⟩ := r
+  have h : a*d+b=e*b+d := by
+    linarith [congrArg (fun x => x*d) ab,congrArg (fun x => x*b) ed]
+  exact ⟨h,by linarith⟩
+
+private theorem sameCentre33 {a b c y : ℝ} {U V T S : Prop} (p : 0 < a) (q : 0 < b) (ab : a+b=1)
+    (cp : 0 < c) (c1 : c < 1) (y1 : y < 1)
+    (h : mid33 a b c y a b U V T S) :
+    (U → T → c*y ≤ b) ∧ (V → S → c*y ≤ a) := by
+  obtain ⟨x,z,u,v,hx,hz,hu,hv,vx,sz,tu,uv,row⟩ := h
+  have small := (mul_lt_of_lt_one_right cp y1).trans c1
+  constructor
+  · intro u' t
+    rw [tu t,uv u'] at row
+    rcases hx with rfl|rfl <;> rcases hz with rfl|rfl <;> linarith
+  · intro v' s
+    rw [vx v',sz s] at row
+    rcases hu with rfl|rfl <;> rcases hv with rfl|rfl <;> linarith
+
+private theorem forceD33 {a b c y : ℝ} {U S D O H : Prop} (ab : a+b=1) (p : 0 < a) (q : 0 < b) (cp : 0 < c) (c1 : c < 1)
+    (yp : 0 < y) (y1 : y < 1) (w : bent33 a b c y a b D U S O H) (no : ¬O)
+    (mark : (U ∧ a*b+c=1 ∧ c*y ≤ b) ∨ (S ∧ a*b+y=1 ∧ c*y ≤ a)) : D := by
+  have cb := mul_lt_of_lt_one_left q c1
+  have ay := mul_lt_of_lt_one_right p y1
+  have x := mul_lt_of_lt_one_right p (show b < 1 by linarith)
+  have z := mul_lt_of_lt_one_left q (show a < 1 by linarith)
+  rcases w with ⟨eq,_⟩|⟨_,⟨r,_⟩|⟨_,_,r⟩⟩
+  · exact eq
+  · rcases mark with ⟨_,ac,le⟩|⟨s,_,_⟩
+    · have := mul_lt_mul_of_pos_right (show a < c by linarith) yp
+      rcases r with rr|⟨_,rr⟩ <;> linarith
+    · rcases r with rr|⟨ns,_⟩
+      · linarith
+      · contradiction
+  · rcases mark with ⟨u,_,_⟩|⟨_,by',le⟩
+    · rcases r with h|h|⟨nu,_⟩
+      · contradiction
+      · linarith
+      · contradiction
+    · have := mul_lt_mul_of_pos_left (show b < y by linarith) cp
+      rcases r with h|h|⟨_,h⟩
+      · contradiction
+      · linarith
+      · linarith
+
+private theorem sameMarks33 {a b c y e d : ℝ} {U V T S D E O H : Prop} (r : range33 a b c y e d)
+    (L : bent33 a b c y e d D U S O H) (R : bent33 e d c y a b E T V H O)
+    (C : mid33 a b c y e d U V T S) (no : ¬O) (nh : ¬H) (span : D → E → False)
+    (mark : (U ∧ T ∧ a*d+c=1 ∧ e*b+c=1) ∨ (V ∧ S ∧ a*d+y=1 ∧ e*b+y=1)) : False := by
+  have g := r.gap.1
+  obtain ⟨ab,ed,_,p,q,cp,c1,yp,y1,_⟩ := r
+  have ae : a=e := by rcases mark with ⟨_,_,a1,a2⟩|⟨_,_,a1,a2⟩ <;> linarith
+  have bd : b=d := by linarith
+  subst e d
+  obtain ⟨f,h⟩ := sameCentre33 p q ab cp c1 y1 C
+  apply span (forceD33 ab p q cp c1 yp y1 L no ?_) (forceD33 ab p q cp c1 yp y1 R nh ?_)
+  · rcases mark with ⟨u,t,w,_⟩|⟨v,s,w,_⟩
+    · exact .inl ⟨u,w,f u t⟩
+    · exact .inr ⟨s,w,h v s⟩
+  · rcases mark with ⟨u,t,w,_⟩|⟨v,s,w,_⟩
+    · exact .inl ⟨t,w,f u t⟩
+    · exact .inr ⟨v,w,h v s⟩
+
+private theorem mixedLeft33 {a b c y e d : ℝ} {U S D O H : Prop} (r : range33 a b c y e d) (w : bent33 a b c y e d D U S O H)
+    (u : U) (s : S) (no : ¬O) : a*y=e ∧ (c*b+y=1 ∨ c*b+y=d) := by
+  obtain ⟨_,_,bd,_,bp,_,c1,_⟩ := r
+  have cb := mul_lt_of_lt_one_left bp c1
+  rcases w with ⟨_,⟨nu,_⟩|⟨ns,_⟩⟩|⟨_,⟨rr,ll⟩|⟨_,_,ll⟩⟩
+  · contradiction
+  · contradiction
+  · refine ⟨rr.resolve_right (fun z => z.1 s),?_⟩
+    rcases ll with x|x|⟨nu,_⟩|x|x|⟨nu,_⟩
+    · contradiction
+    · linarith
+    · contradiction
+    · exact .inl x
+    · exact .inr x
+    · contradiction
+  · rcases ll with x|x|⟨nu,_⟩
+    · contradiction
+    · linarith
+    · contradiction
+
+private theorem mixedRight33 {a b c y e d : ℝ} {V T E O H : Prop} (r : range33 a b c y e d) (w : bent33 e d c y a b E T V H O)
+    (t : T) (v : V) : e*y+c=1 ∨ e*y+c=a := by
+  obtain ⟨ab,ed,bd,_,_,_,_,_,y1,ep,_⟩ := r
+  have ey := mul_lt_of_lt_one_right ep y1
+  rcases w with ⟨_,⟨nt,_⟩|⟨nv,_⟩⟩|⟨_,⟨rr,_⟩|⟨_,rr,_⟩⟩
+  · contradiction
+  · contradiction
+  · rcases rr with z|⟨nv,_⟩
+    · linarith
+    · contradiction
+  · exact Or.imp_right (fun z => z.resolve_right (fun x => x.1 v)) rr
+
+private theorem noMixedL33 {a b c y e d : ℝ} {U S D O H : Prop} (r : range33 a b c y e d) (w : bent33 a b c y e d D U S O H)
+    (u : U) (s : S) (no : ¬O) (l : a*d+c=1)
+    (h : e*b+y=1 ∨ e*b+c+y=1) : False := by
+  have z := (mixedLeft33 r w u s no).2
+  have g := r.gap.1
+  obtain ⟨ab,ed,_,_,bp,_,c1,_,_,_,dp⟩ := r
+  have ec : e < c := by linarith [congrArg (fun x => x*d) ab,mul_pos bp dp]
+  have cb := mul_lt_mul_of_pos_right ec bp
+  have small := mul_lt_of_lt_one_left bp c1
+  rcases z with hw|hw <;> rcases h with he|he <;> linarith
+
+private theorem noMixedR33 {a b c y e d : ℝ} {V T E O H : Prop} (r : range33 a b c y e d) (w : bent33 e d c y a b E T V H O)
+    (t : T) (v : V) (l : a*d+y=1) (h : e*b+c=1 ∨ e*b+c+y=1) : False := by
+  have z := mixedRight33 r w t v
+  have g := r.gap.1
+  obtain ⟨ab,ed,_,ap,_,_,_,_,y1,ep,_⟩ := r
+  have by' : b < y := by linarith [mul_lt_of_lt_one_right ap (show d < 1 by linarith)]
+  have ey := mul_lt_mul_of_pos_left by' ep
+  have small := mul_lt_of_lt_one_right ep y1
+  rcases z with hw|hw <;> rcases h with he|he <;> linarith
+
+private theorem noUpperCenter33 {a b c y e d : ℝ} {U V O M : Prop} (r : range33 a b c y e d)
+    (L : cross33 a b c y d U V O M) (n : ¬M) (f : e*b+c*y=1) : False := by
+  have le := r.gap.2
+  obtain ⟨_,_,_,_,bp,cp,c1,yp,y1,_⟩ := r
+  have xc := mul_lt_of_lt_one_right cp y1
+  have xy := mul_lt_of_lt_one_left yp c1
+  have cb := mul_pos cp bp
+  rcases L with ⟨_,_,_,x⟩|⟨_,_,_,x⟩|⟨_,_,_,_,x⟩|⟨_,_,_,x⟩|⟨m,_⟩
+  · linarith
+  · linarith
+  · linarith
+  · linarith
+  · contradiction
+
+private theorem noBoth33 {a b c y e d : ℝ} {U V T S H N : Prop} (r : range33 a b c y e d)
+    (R : cross33 e d c y b T S H N) (mid : ¬N → mid33 a b c y e d U V T S)
+    (u : U) (v : V) (l : a*d+c+y=1) : False := by
+  have le := r.gap.2
+  obtain ⟨_,_,_,_,_,cp,c1,yp,y1,ep,dp⟩ := r
+  have cd := mul_lt_of_lt_one_right cp (show d < 1 by linarith)
+  have cy := (mul_lt_of_lt_one_right cp y1).trans c1
+  rcases R with ⟨_,_,_,x⟩|⟨_,_,_,x⟩|⟨t,s,_,n,_⟩|⟨_,_,_,x⟩|⟨_,_,x⟩
+  · linarith
+  · linarith
+  · obtain ⟨X,Z,I,J,_,_,_,_,vx,sz,ti,uj,row⟩ := mid n
+    rw [vx v,sz s,ti t,uj u] at row
+    linarith
+  · linarith
+  · linarith [mul_lt_of_lt_one_right cp y1]
+
+private theorem noLowerOuter33 {a b c y e d : ℝ} {V T S E O H N : Prop} (r : range33 a b c y e d)
+    (R : cross33 e d c y b T S H N) (w : bent33 e d c y a b E T V H O)
+    (v : V) (o : O) (sep : E → ¬H) (l : a*d+c*b+y=1) : False := by
+  have le := r.gap.2
+  obtain ⟨ab,ed,bd,_,bp,cp,c1,yp,y1,ep,_⟩ := r
+  have cb := mul_pos cp bp
+  have cy := mul_lt_of_lt_one_left yp c1
+  have ey := mul_lt_of_lt_one_right ep y1
+  rcases w with ⟨de,⟨nt,w⟩|⟨nv,_⟩⟩|⟨_,⟨z,_⟩|⟨no,_⟩⟩
+  · rcases R with ⟨t,_⟩|⟨_,_,_,h⟩|⟨t,_⟩|⟨_,hh,_,h⟩|⟨_,_,h⟩
+    · contradiction
+    · linarith
+    · contradiction
+    · exact sep de hh
+    · linarith
+  · contradiction
+  · rcases z with z|⟨nv,_⟩
+    · linarith
+    · contradiction
+  · exact no (.inr o)
+
+private theorem noUpperOuter33 {a b c y e d : ℝ} {U V T S D E O H : Prop} (r : range33 a b c y e d)
+    (L : bent33 a b c y e d D U S O H) (R : bent33 e d c y a b E T V H O)
+    (mid : mid33 a b c y e d U V T S)
+    (no : ¬O) (nh : ¬E) (s : S) (h : H)
+    (lc : (U ∧ a*d+c=1) ∨ V) (f : e*b+c*d+y=1) : False := by
+  have g := r.gap.1
+  obtain ⟨ay,options⟩ : a*y=e ∧ (c*b+y=1 ∨ c*b+y=d) := by
+    rcases lc with ⟨u,_⟩|v
+    · exact mixedLeft33 r L u s no
+    obtain ⟨ab,ed,bd,_,_,_,_,_,y1,ep,_⟩ := r
+    have ey := mul_lt_of_lt_one_right ep y1
+    rcases R with ⟨z,_⟩|⟨_,⟨w,_⟩|⟨w,_⟩⟩
+    · contradiction
+    · rcases w with w|⟨nv,_⟩
+      · linarith
+      · contradiction
+    · exact False.elim (w (.inl h))
+  obtain ⟨ab,ed,bd,ap,bp,cp,_,yp,y1,ep,dp⟩ := r
+  have ey := mul_lt_of_lt_one_right ep y1
+  have low : e*y=b ∧ ¬V := by
+    rcases R with ⟨z,_⟩|⟨_,⟨w,_⟩|⟨w,_⟩⟩
+    · contradiction
+    · rcases w with w|⟨nv,w⟩
+      · linarith
+      · exact ⟨w,nv⟩
+    · exact False.elim (w (.inl h))
+  obtain ⟨u,l⟩ := lc.resolve_right low.2
+  have val := low.1
+  have cb := mul_le_mul_of_nonneg_left bd cp.le
+  have yd : y < d := by
+    rcases options with z|z <;> linarith [mul_pos ep bp,mul_pos cp bp]
+  have ec : e < c := by linarith [congrArg (fun x => x*d) ab,mul_pos bp dp]
+  have ca : c < a := by
+    have p := mul_lt_mul_of_pos_left yd ep
+    have q := mul_le_mul_of_nonneg_right (show e ≤ a by linarith) dp.le
+    linarith
+  have big := mul_lt_mul_of_pos_right ec yp
+  have sm := mul_lt_of_lt_one_right cp y1
+  obtain ⟨x,z,i,j,hx,_,hi,_,_,sz,_,uj,row⟩ := mid
+  rw [sz s,uj u] at row
+  rcases hx with rfl|rfl <;> rcases hi with rfl|rfl <;> linarith
+
+private theorem topConflict33 {a b c y e d : ℝ} (r : range33 a b c y e d) (top : top33 a b c y e d)
+    (f : e*b+c=1) (l : a*d+c*y=1) (cd : c*d=b) : False := by
+  have shift := r.gap.1
+  obtain ⟨ab,ed,bd,ap,bp,cp,_,_,y1,ep,dp⟩ := r
+  have ec : e < c := by linarith [mul_lt_of_lt_one_left bp (show e < 1 by linarith)]
+  have dc := mul_lt_mul_of_pos_right ec dp
+  have low : e*d+a < 1 := by linarith
+  have lb : e*d+b < 1 := by linarith [mul_lt_of_lt_one_right ep (show d < 1 by linarith)]
+  have strict : b < d := by linarith [mul_lt_of_lt_one_right cp y1]
+  have hc : 1 < e*d+c := by linarith [mul_lt_mul_of_pos_left strict ep]
+  have hy : 1 < e*d+y := by
+    have u : c*(1-y)=e*b*d := by linarith [congrArg (fun x => x*d) f]
+    have eq : 1-y=e*d*d := by
+      apply mul_left_cancel₀ cp.ne'
+      linarith [congrArg (fun x => e*x*d) cd]
+    linarith [mul_lt_of_lt_one_right (mul_pos ep dp) (show d < 1 by linarith)]
+  obtain ⟨x,z,u,v,hx,hz,hu,hv,row⟩ := top
+  have edp := mul_pos ep dp
+  rcases hx with rfl|rfl <;> rcases hz with rfl|rfl <;>
+    rcases hu with rfl|rfl <;> rcases hv with rfl|rfl <;>
+      simp only [mul_zero,mul_one,add_zero] at row <;> grind
+
+private theorem centerC33 {a b c y e d : ℝ} {V T E O H : Prop} (r : range33 a b c y e d)
+    (w : bent33 e d c y a b E T V H O) (top : top33 a b c y e d)
+    (l : a*d+c*y=1) (t : T) (nh : ¬H) (f : e*b+c=1) : False := by
+  have g := r.gap.1
+  have tr := topConflict33 r top f l
+  obtain ⟨ab,ed,bd,ap,bp,cp,c1,yp,y1,ep,dp⟩ := r
+  have a1 : a < 1 := by linarith
+  have ac : a < c := by linarith [mul_lt_of_lt_one_left bp (show e < 1 by linarith)]
+  have by' : b < y := by
+    linarith [mul_lt_of_lt_one_left yp c1,mul_lt_of_lt_one_right ap (show d < 1 by linarith)]
+  have ec : 1 < e*y+c := by linarith [mul_lt_mul_of_pos_left by' ep]
+  have cy : 1 < c*d+y := by
+    linarith [mul_lt_mul_of_pos_right ac dp,mul_lt_of_lt_one_left yp c1]
+  have large : b < c*d+e*y := by
+    rcases le_or_gt y d with p|p
+    · have t' : b < c*y := by linarith [mul_lt_of_lt_one_right ap (show d < 1 by linarith)]
+      linarith [mul_le_mul_of_nonneg_left p cp.le,mul_pos ep yp]
+    · have v := mul_lt_mul_of_pos_left (bd.trans_lt p) ep
+      have s : c+d < 1+c*d := by nlinarith [mul_pos (sub_pos.mpr c1) ep]
+      linarith
+  rcases w with ⟨_,⟨nt,_⟩|⟨_,h⟩⟩|⟨_,⟨_,q⟩|⟨_,q,_⟩⟩
+  · contradiction
+  · linarith
+  · rcases q with h|h|⟨nt,_⟩|h|h|⟨nt,_⟩
+    · contradiction
+    · exact tr h
+    · contradiction
+    · linarith
+    · linarith
+    · contradiction
+  · rcases q with h|h|⟨_,h⟩ <;> linarith
+
+private theorem centerEquality33 {a b c y e d : ℝ} {V T E O H : Prop} (r : range33 a b c y e d) (l : a*d+c*y=1) (f : e*b+y=1)
+    (ay : a*y=e) (cb : c*b=e) (w : bent33 e d c y a b E T V H O) : False := by
+  have g := r.gap.1
+  obtain ⟨ab,ed,bd,ap,bp,cp,c1,yp,y1,ep,dp⟩ := r
+  have a1 : a < 1 := by linarith
+  have b1 : b < 1 := by linarith
+  have eb : e < b := by linarith [mul_lt_of_lt_one_left bp c1]
+  have ea : e < a := by linarith [mul_lt_of_lt_one_right ap y1]
+  have ya : a < y := by linarith [mul_lt_of_lt_one_left bp (show e < 1 by linarith)]
+  have ca : 1-c=a*a*b := by
+    apply mul_left_cancel₀ yp.ne'
+    have h : y-c*y=a-e := by linarith
+    linarith [congrArg (fun x => a*x) f,congrArg (fun x => a*b*x) ay]
+  have yc : y < c := by
+    have aa : a*a < e := by linarith [mul_lt_mul_of_pos_left ya ap]
+    linarith [mul_lt_mul_of_pos_right aa bp]
+  have ba : b < a := (mul_lt_mul_iff_left₀ yp).mp (by linarith [mul_lt_mul_of_pos_right yc bp])
+  have yy : d < y*y := by
+    have v : 2*b < 1 := by linarith
+    nlinarith [mul_lt_mul_of_pos_left v ep,sq_nonneg (1-y)]
+  have big : 1 < e*y+c := by
+    have ad : a*d < e*y := by
+      linarith [mul_lt_mul_of_pos_left yy ap,congrArg (fun x => x*y) ay]
+    linarith [mul_lt_of_lt_one_right cp y1]
+  have eys := mul_lt_of_lt_one_right ep y1
+  have hcd := mul_le_mul_of_nonneg_left bd cp.le
+  have by' := ba.trans ya
+  have extra : a < c*d+e*y := by
+    have v : a-e < e*y := by
+      have iv := mul_lt_mul_of_pos_left by' ep
+      have ebp := mul_pos ep bp
+      have im := mul_lt_of_lt_one_left ebp a1
+      linarith [congrArg (fun x => a*x) f]
+    linarith
+  rcases w with ⟨_,⟨_,z⟩|⟨_,z⟩⟩|⟨_,⟨z,_⟩|⟨_,z,_⟩⟩
+  · linarith
+  · linarith
+  · rcases z with z|⟨_,z⟩ <;> linarith
+  · rcases z with z|z|⟨_,z⟩ <;> linarith
+
+private theorem centerY33 {a b c y e d : ℝ} {U V T S D E O H : Prop} (r : range33 a b c y e d) (l : a*d+c*y=1) (f : e*b+y=1)
+    (L : bent33 a b c y e d D U S O H) (R : bent33 e d c y a b E T V H O)
+    (no : ¬O) (s : S) : False := by
+  have contradiction' := fun p q => centerEquality33 r l f p q R
+  obtain ⟨ab,ed,bd,ap,bp,cp,c1,yp,y1,ep,dp⟩ := r
+  have by' : d < y := by linarith [mul_lt_of_lt_one_right ep (show b < 1 by linarith)]
+  have ec : e < c := by
+    linarith [mul_lt_of_lt_one_right cp y1,
+      mul_lt_of_lt_one_left dp (show a < 1 by linarith)]
+  have cb := mul_lt_mul_of_pos_right ec bp
+  have small := mul_lt_of_lt_one_left bp c1
+  have big : 1 < a*y+c := by
+    linarith [mul_lt_mul_of_pos_left by' ap,mul_lt_of_lt_one_right (ep.trans ec) y1]
+  have big' : e < c*b+a*y := by
+    have p : e+y < 1+e*y := by nlinarith [mul_pos dp (sub_pos.mpr y1)]
+    linarith [mul_le_mul_of_nonneg_right (show e ≤ a by linarith) yp.le]
+  rcases L with ⟨_,⟨_,z⟩|⟨ns,_⟩⟩|⟨_,⟨z,w⟩|⟨_,z,_⟩⟩
+  · linarith
+  · contradiction
+  · have ay := z.resolve_right (fun x => x.1 s)
+    rcases w with o|p|⟨_,p⟩|p|p|⟨_,p⟩
+    · contradiction
+    · linarith
+    · exact contradiction' ay p
+    · linarith
+    · linarith
+    · linarith
+  · rcases z with z|z|⟨_,z⟩ <;> linarith
+
+private theorem centerAdded33 {a b c y e d : ℝ} {U S D O H : Prop} (r : range33 a b c y e d) (l : a*d+c*y=1)
+    (L : bent33 a b c y e d D U S O H) (s : S)
+    (f : e*b+c+y=1 ∨ (H ∧ e*b+c*d+y=1)) : False := by
+  obtain ⟨ab,ed,_,ap,bp,cp,c1,yp,y1,ep,dp⟩ := r
+  have a1 : a < 1 := by linarith
+  have cy := mul_lt_of_lt_one_left yp c1
+  have ec : e < c*y := by linarith [mul_lt_of_lt_one_left dp a1]
+  have by' : b < c*y := by linarith [mul_lt_of_lt_one_right ap (show d < 1 by linarith)]
+  have ay : a*y ≤ e := by
+    rcases L with ⟨_,⟨_,z⟩|⟨ns,_⟩⟩|⟨_,⟨z,_⟩|⟨nh,z,_⟩⟩
+    · linarith [mul_pos cp bp]
+    · contradiction
+    · exact (z.resolve_right (fun x => x.1 s)).le
+    · rcases f with f|⟨p,_⟩
+      · have v := mul_lt_of_lt_one_left yp a1
+        have w := mul_lt_of_lt_one_right cp y1
+        rcases z with z|z|⟨ns,_⟩
+        · linarith [mul_pos ep bp]
+        · linarith [mul_pos ap yp]
+        · contradiction
+      · exact False.elim (nh (.inr p))
+  have ac : a < c := (mul_lt_mul_iff_left₀ yp).mp (ay.trans_lt ec)
+  have pos := mul_pos ep bp
+  rcases f with f|⟨_,f⟩
+  · linarith
+  · linarith [mul_lt_mul_of_pos_right ac dp]
+
+private theorem arithmetic33 {a b c y e d : ℝ} {U V T S D E O H M N : Prop}
+    (r : range33 a b c y e d)
+    (C : cross33 a b c y d U V O M) (F : cross33 e d c y b T S H N)
+    (L : bent33 a b c y e d D U S O H) (R : bent33 e d c y a b E T V H O)
+    (I : ¬M → ¬N → mid33 a b c y e d U V T S) (K : top33 a b c y e d)
+    (span : D → E → False) (sep : E → ¬H) (ex : M → ¬N) : False := by
+  have noN : N → e*b+c*y=1 → False := fun n f =>
+    noUpperCenter33 r C (fun m => ex m n) f
+  rcases C with ⟨u,o,m,l⟩|⟨v,o,m,l⟩|⟨u,v,_,m,l⟩|⟨v,o,_,l⟩|⟨m,o,l⟩
+  · rcases F with ⟨t,h,n,f⟩|⟨s,_,_,f⟩|⟨_,s,_,_,f⟩|⟨s,h,n,f⟩|⟨n,_,f⟩
+    · exact sameMarks33 r L R (I m n) o h span (.inl ⟨u,t,l,f⟩)
+    · exact noMixedL33 r L u s o l (.inl f)
+    · exact noMixedL33 r L u s o l (.inr f)
+    · exact noUpperOuter33 r L R (I m n) o (fun a' => sep a' h) s h (.inl ⟨u,l⟩) f
+    · exact noN n f
+  · rcases F with ⟨t,_,_,f⟩|⟨s,h,n,f⟩|⟨t,_,_,_,f⟩|⟨s,h,n,f⟩|⟨n,_,f⟩
+    · exact noMixedR33 r R t v l (.inl f)
+    · exact sameMarks33 r L R (I m n) o h span (.inr ⟨v,s,l,f⟩)
+    · exact noMixedR33 r R t v l (.inr f)
+    · exact noUpperOuter33 r L R (I m n) o (fun a' => sep a' h) s h (.inr v) f
+    · exact noN n f
+  · exact noBoth33 r F (I m) u v l
+  · exact noLowerOuter33 r F R v o sep l
+  · rcases F with ⟨t,h,_,f⟩|⟨s,_,_,f⟩|⟨_,s,_,_,f⟩|⟨s,h,_,f⟩|⟨n,_,f⟩
+    · exact centerC33 r R K l t h f
+    · exact centerY33 r l f L R o s
+    · exact centerAdded33 r l L s (.inl f)
+    · exact centerAdded33 r l L s (.inr ⟨h,f⟩)
+    · exact ex m n
+
+private theorem triple33.impossible {P Q : ℝ[X]} {i m k j t l : ℕ} (g : triple33 P Q i m k j t l) (h : Hyp P Q)
+    (bd : Q.coeff j ≤ Q.coeff l) : False := by
+  have o := g.2.2.1
+  exact arithmetic33 ⟨g.comp,g.turn.comp,bd,(h.inside g.left).1,(h.flip.inside g.right).1,
+    (h.inside g.center).1,(h.inside g.center).2,(h.flip.inside g.inner).1,
+    (h.flip.inside g.inner).2,(h.inside g.turn.left).1,(h.flip.inside g.turn.right).1⟩
+    (g.cross h) (g.turn.cross h) (g.bend h) (g.turn.bend h) (g.middle h)
+    (g.extreme h) (by omega) (by omega) (by omega)
+
+private theorem ordered33 {P Q : ℝ[X]} {i m k j t l : ℕ} (h : Hyp P Q) (im : i < m) (mk : m < k) (jt : j < t)
+    (tl : t < l) (p : exceptions P = {i,m,k}) (q : exceptions Q = {j,t,l})
+    (span : i+l < k+j) : False := by
+  have hi : i ∈ exceptions P := by simp [p]
+  have hk : k ∈ exceptions P := by simp [p]
+  have hj : j ∈ exceptions Q := by simp [q]
+  have hl : l ∈ exceptions Q := by simp [q]
+  have mi : ∀ x ∈ exceptions P, i ≤ x := by simp [p,im.le,(im.trans mk).le]
+  have up : ∀ x ∈ exceptions P, x ≤ k := by simp [p,mk.le,(im.trans mk).le]
+  have mj : ∀ x ∈ exceptions Q, j ≤ x := by simp [q,jt.le,(jt.trans tl).le]
+  have uq : ∀ x ∈ exceptions Q, x ≤ l := by simp [q,tl.le,(jt.trans tl).le]
+  have g : triple33 P Q i m k j t l :=
+    ⟨p,q,.inl ⟨im,mk,jt,tl,span⟩,h.bottom hi hj mi mj,h.top hk hl up uq,_,_,_,_,
+      h.trailing,h.flip.trailing,h.mp.coeff_natDegree,h.mq.coeff_natDegree,
+      h.alignBottom hi hj mi mj,h.alignTop hk hl up uq⟩
+  rcases le_total (Q.coeff j) (Q.coeff l) with bd|db
+  · exact g.impossible h bd
+  · exact g.turn.impossible h db
+
+private theorem threeSorted33 {s : Finset ℕ} (c : s.card=3) :
+    ∃ i m k, i < m ∧ m < k ∧ s={i,m,k} := by
+  let i := s.min' (Finset.card_pos.mp (by omega))
+  have hi : i ∈ s := Finset.min'_mem _ _
+  obtain ⟨m,k,mk,e⟩ := sorted_pair (s:=s.erase i) (by rw [Finset.card_erase_of_mem hi,c])
+  have hm : m ∈ s.erase i := by simp [e]
+  obtain ⟨ne,mem⟩ := Finset.mem_erase.mp hm
+  exact ⟨i,m,k,lt_of_le_of_ne (Finset.min'_le _ m mem) ne.symm,mk,
+    by rw [← e,Finset.insert_erase hi]⟩
+
+private theorem noThreeThree {P Q : ℝ[X]} (h : Hyp P Q) (p3 : (exceptions P).card=3)
+    (q3 : (exceptions Q).card=3) : False := by
+  obtain ⟨i,m,k,im,mk,p⟩ := threeSorted33 p3
+  obtain ⟨j,t,l,jt,tl,q⟩ := threeSorted33 q3
+  have hi : i ∈ exceptions P := by simp [p]
+  have hk : k ∈ exceptions P := by simp [p]
+  have hj : j ∈ exceptions Q := by simp [q]
+  have hl : l ∈ exceptions Q := by simp [q]
+  have neq := h.differentSpans hi hk hj hl
+    (by simp [p,im.le,(im.trans mk).le]) (by simp [p,mk.le,(im.trans mk).le])
+    (by simp [q,jt.le,(jt.trans tl).le]) (by simp [q,tl.le,(jt.trans tl).le])
+  by_cases ord : i+l < k+j
+  · exact ordered33 h im mk jt tl p q ord
+  · exact ordered33 h.flip jt tl im mk q p (by omega)
+
+private theorem sevenExceptionalPositions {P Q : ℝ[X]} (h : Hyp P Q) (bad : ¬ (IsZeroOne P ∧ IsZeroOne Q)) :
+    7 ≤ (exceptions P).card + (exceptions Q).card := by
+  by_contra small
+  obtain ⟨p,q⟩ := sixBalanced h bad (by omega)
+  exact noThreeThree h p q
+
+-- Check simultaneous quartic roots by seven elimination steps.
+-- Fields in increasing degree. The sign test uses Bernstein weights.
+private abbrev Vec := ℤ × ℤ × ℤ × ℤ × ℤ
+private def Vec.mk (a b c d e : ℤ) : Vec := ⟨a,b,c,d,e⟩
+private def Vec.a (p : Vec) : ℤ := p.1
+private def Vec.b (p : Vec) : ℤ := p.2.1
+private def Vec.c (p : Vec) : ℤ := p.2.2.1
+private def Vec.d (p : Vec) : ℤ := p.2.2.2.1
+private def Vec.e (p : Vec) : ℤ := p.2.2.2.2
+
+private def Vec.val (p : Vec) (x : ℝ) : ℝ :=
+  p.a + p.b * x + p.c * x^2 + p.d * x^3 + p.e * x^4
+
+private def Vec.bern (p : Vec) : Vec :=
+  ⟨p.a,4*p.a+p.b,6*p.a+3*p.b+p.c,4*p.a+3*p.b+2*p.c+p.d,p.a+p.b+p.c+p.d+p.e⟩
+
+private def Vec.pos (p : Vec) : Bool :=
+  decide (0 ≤ p.a) && decide (0 ≤ p.b) && decide (0 ≤ p.c) && decide (0 ≤ p.d) &&
+    decide (0 ≤ p.e) && decide (0 < p.a+p.b+p.c+p.d+p.e)
+
+private def Vec.opp (p : Vec) : Vec := ⟨-p.a,-p.b,-p.c,-p.d,-p.e⟩
+
+private def Vec.exclude (p : Vec) : Bool := p.bern.pos || p.bern.opp.pos
+
+private def Vec.deg (p : Vec) : ℕ :=
+  if p.e ≠ 0 then 4 else if p.d ≠ 0 then 3 else if p.c ≠ 0 then 2 else
+  if p.b ≠ 0 then 1 else 0
+
+private def Vec.lead (p : Vec) : ℤ :=
+  if p.e ≠ 0 then p.e else if p.d ≠ 0 then p.d else if p.c ≠ 0 then p.c else
+  if p.b ≠ 0 then p.b else p.a
+
+private def Vec.shift (p : Vec) : Vec := if p.e = 0 then ⟨0,p.a,p.b,p.c,p.d⟩ else p
+
+private def Vec.up (p : Vec) : ℕ → Vec
+  | 0 => p
+  | k+1 => (p.up k).shift
+
+private def subScaled (u v : ℤ) (p q : Vec) : Vec :=
+  ⟨u*p.a-v*q.a, u*p.b-v*q.b, u*p.c-v*q.c, u*p.d-v*q.d, u*p.e-v*q.e⟩
+
+private def Vec.red (p q : Vec) : Vec := subScaled q.lead p.lead p (q.up (p.deg - q.deg))
+
+private def check (p q : Vec) : ℕ → Bool
+  | 0 => p.exclude || q.exclude
+  | k+1 => p.exclude || q.exclude ||
+    if p.deg < q.deg then check p (q.red p) k else check q (p.red q) k
+
+private def form (m n u v i e y z : ℤ) : Vec :=
+  ⟨y*u+z*v-u*v,i*u*v-y*(1+u*n)-z*(1+v*m),1-e*u*v+y*m+z*n,-i,e⟩
+
+private def test (m n u v r s y z t w : ℤ) : Bool :=
+  check (form m n u v (r+1) 1 y z) (form m n u v s (-1) t w) 7
+
+private def bits : List ℤ := [0,1]
+
+private def counts : List ℤ := [0,1,2]
+
+private def block (m n u v : ℤ) : Bool :=
+  counts.all fun r => bits.all fun s => bits.all fun y => bits.all fun z =>
+    bits.all fun t => bits.all fun w => test m n u v r s y z t w
+
+private def Vec.weight (p : Vec) (x : ℝ) : ℝ :=
+  p.a*(1-x)^4 + p.b*x*(1-x)^3 + p.c*x^2*(1-x)^2 + p.d*x^3*(1-x) + p.e*x^4
+
+private theorem weight_bern (p : Vec) (x : ℝ) : p.bern.weight x = p.val x := by
+  unfold Vec.weight Vec.bern Vec.val
+  dsimp only [Vec.a,Vec.b,Vec.c,Vec.d,Vec.e]
+  push_cast
+  ring
+
+private theorem weight_pos {x : ℝ} {p : Vec} (hx : 0 < x) (h1 : x < 1) (hp : p.pos = true) : 0 < p.weight x := by
+  simp only [Vec.pos,Bool.and_eq_true,decide_eq_true_eq] at hp
+  obtain ⟨⟨⟨⟨⟨a,b⟩,c⟩,d⟩,e⟩,sum⟩ := hp
+  have diff := sub_pos.mpr h1
+  have one : 0 < p.a ∨ 0 < p.b ∨ 0 < p.c ∨ 0 < p.d ∨ 0 < p.e := by omega
+  unfold Vec.weight
+  rcases one with i|i|i|i|i <;> positivity
+
+private theorem excluded {x : ℝ} {p : Vec} (hx : 0 < x) (h1 : x < 1) (hp : p.val x = 0) : p.exclude = false := by
+  by_contra! contra
+  have h : p.exclude = true := by simpa using contra
+  rw [Vec.exclude,Bool.or_eq_true] at h
+  rcases h with a|b
+  · exact (weight_pos hx h1 a).ne' ((weight_bern _ _).trans hp)
+  have neg : p.bern.opp.weight x = -p.bern.weight x := by
+    unfold Vec.weight Vec.opp
+    dsimp only [Vec.a,Vec.b,Vec.c,Vec.d,Vec.e]
+    push_cast
+    ring
+  have e := weight_pos hx h1 b
+  rw [neg,weight_bern,hp,neg_zero] at e
+  exact (lt_irrefl _ e)
+
+private theorem root_shift {x : ℝ} {p : Vec} (hp : p.val x = 0) : p.shift.val x = 0 := by
+  rw [Vec.shift]
+  split
+  next e =>
+    have id : (Vec.mk 0 p.a p.b p.c p.d).val x = x * p.val x := by
+      unfold Vec.val
+      rw [e]
+      dsimp only [Vec.a,Vec.b,Vec.c,Vec.d,Vec.e,Vec.mk]
+      push_cast
+      ring
+    change (Vec.mk 0 p.a p.b p.c p.d).val x = 0
+    rw [id,hp,mul_zero]
+  exact hp
+
+private theorem root_up {x : ℝ} {p : Vec} (hp : p.val x = 0) (k : ℕ) : (p.up k).val x = 0 := by
+  induction k with
+  | zero => exact hp
+  | succ k ih => exact root_shift ih
+
+private theorem root_red {x : ℝ} {p q : Vec} (hp : p.val x = 0) (hq : q.val x = 0) : (p.red q).val x = 0 := by
+  have eq : (p.red q).val x =
+      q.lead*p.val x - p.lead*(q.up (p.deg-q.deg)).val x := by
+    unfold Vec.red subScaled Vec.val
+    dsimp only [Vec.a,Vec.b,Vec.c,Vec.d,Vec.e]
+    push_cast
+    ring
+  rw [eq,hp,root_up hq,mul_zero,mul_zero,sub_zero]
+
+private theorem common {x : ℝ} {p q : Vec} (hx : 0 < x) (h1 : x < 1) (hp : p.val x = 0) (hq : q.val x = 0)
+    (k : ℕ) : check p q k = false := by
+  induction k generalizing p q with
+  | zero => rw [check,excluded hx h1 hp,excluded hx h1 hq];rfl
+  | succ k ih =>
+    rw [check,excluded hx h1 hp,excluded hx h1 hq]
+    split
+    · rw [ih hp (root_red hq hp)];rfl
+    · rw [ih hq (root_red hp hq)];rfl
+
+private theorem form_val (m n u v i e y z : ℤ) (x : ℝ) :
+    (form m n u v i e y z).val x =
+    (1-i*x+e*x^2)*(x*x-u*v) - y*(x*(1-m*x)-u*(1-n*x)) -
+      z*(x*(1-n*x)-v*(1-m*x)) := by
+  unfold form Vec.val
+  dsimp only [Vec.a,Vec.b,Vec.c,Vec.d,Vec.e]
+  push_cast
+  ring
+
+private def batch (m n : ℤ) : Bool := bits.all fun u => bits.all fun v => block m n u v
+
+private theorem b00 : batch 0 0 = true := by decide +kernel
+
+private theorem b01 : batch 0 1 = true := by decide +kernel
+
+private theorem b02 : batch 0 2 = true := by decide +kernel
+
+private theorem b10 : batch 1 0 = true := by decide +kernel
+
+private theorem b11 : batch 1 1 = true := by decide +kernel
+
+private theorem b12 : batch 1 2 = true := by decide +kernel
+
+private theorem b20 : batch 2 0 = true := by decide +kernel
+
+private theorem b21 : batch 2 1 = true := by decide +kernel
+
+private theorem b22 : batch 2 2 = true := by decide +kernel
+
+private theorem scanned {m n u v r s y z t w : ℤ}
+    (hm : m ∈ counts) (hn : n ∈ counts) (hu : u ∈ bits) (hv : v ∈ bits)
+    (hr : r ∈ counts) (hs : s ∈ bits) (hy : y ∈ bits) (hz : z ∈ bits)
+    (ht : t ∈ bits) (hw : w ∈ bits) : test m n u v r s y z t w = true := by
+  have h : batch m n = true := by
+    simp only [counts,List.mem_cons,List.not_mem_nil,or_false] at hm hn
+    rcases hm with rfl|rfl|rfl <;> rcases hn with rfl|rfl|rfl
+    · exact b00
+    · exact b01
+    · exact b02
+    · exact b10
+    · exact b11
+    · exact b12
+    · exact b20
+    · exact b21
+    · exact b22
+  simp only [batch,block,List.all_eq_true] at h
+  exact h u hu v hv r hr s hs y hy z hz t ht w hw
+
+private theorem quarticImpossible {b c d : ℝ} (bp : 0 < b) (b1 : b < 1)
+    {m n u v r s y z t w : ℤ}
+    (hm : m ∈ counts) (hn : n ∈ counts) (hu : u ∈ bits) (hv : v ∈ bits)
+    (hr : r ∈ counts) (hs : s ∈ bits) (hy : y ∈ bits) (hz : z ∈ bits)
+    (ht : t ∈ bits) (hw : w ∈ bits)
+    (A : b*(1-b)+r*b+y*c+z*d = 1)
+    (B : b*b+s*b+t*c+w*d = 1)
+    (C : b*c+m*b+u*d = 1)
+    (D : b*d+n*b+v*c = 1) : False := by
+  have ce : b*(1-m*b)-u*(1-n*b) = c*(b*b-u*v) := by
+    linear_combination -b*C + (u:ℝ)*D
+  have de : b*(1-n*b)-v*(1-m*b) = d*(b*b-u*v) := by
+    linear_combination -b*D + (v:ℝ)*C
+  have f : (form m n u v (r+1) 1 y z).val b = 0 := by
+    rw [form_val,ce,de]
+    push_cast
+    linear_combination -(b*b-u*v)*A
+  have g : (form m n u v s (-1) t w).val b = 0 := by
+    rw [form_val,ce,de]
+    push_cast
+    linear_combination -(b*b-u*v)*B
+  have yes := scanned hm hn hu hv hr hs hy hz ht hw
+  unfold test at yes
+  rw [common bp b1 f g] at yes
+  contradiction
+
+private theorem bit {x : ℝ} (hx : x=0 ∨ x=1) : ∃ u ∈ bits, x = (u:ℝ) := by
+  rcases hx with rfl|rfl
+  · exact ⟨0,by decide,by simp⟩
+  · exact ⟨1,by decide,by simp⟩
+
+private theorem twoBits {x y : ℝ} (hx : x=0 ∨ x=1) (hy : y=0 ∨ y=1) :
+    ∃ m ∈ counts, x+y = (m:ℝ) := by
+  rcases hx with rfl|rfl <;> rcases hy with rfl|rfl
+  · exact ⟨0,by decide,by norm_num⟩
+  · exact ⟨1,by decide,by norm_num⟩
+  · exact ⟨1,by decide,by norm_num⟩
+  · exact ⟨2,by decide,by norm_num⟩
+
+private def fill (b c d x : ℝ) : Prop :=
+  ∃ r ∈ counts, ∃ y ∈ bits, ∃ z ∈ bits, b*x+r*b+y*c+z*d=1
+
+private theorem noFourRows {b c d : ℝ} (bp : 0 < b) (b1 : b < 1)
+    (A : fill b c d (1-b))
+    (B : ∃ s ∈ bits, ∃ t ∈ bits, ∃ w ∈ bits, b*b+s*b+t*c+w*d = 1)
+    (C : ∃ m ∈ counts, ∃ u ∈ bits, b*c+m*b+u*d = 1)
+    (D : ∃ n ∈ counts, ∃ v ∈ bits, b*d+n*b+v*c = 1) : False := by
+  obtain ⟨r,hr,y,hy,z,hz,A⟩ := A
+  obtain ⟨s,hs,t,ht,w,hw,B⟩ := B
+  obtain ⟨m,hm,u,hu,C⟩ := C
+  obtain ⟨n,hn,v,hv,D⟩ := D
+  exact quarticImpossible bp b1 hm hn hu hv hr hs hy hz ht hw A B C D
+
+private theorem Hyp.interiorRow {P Q : ℝ[X]} {i j k : ℕ} (h : Hyp P Q) (q : exceptions Q = {j})
+    (hi : i ∈ exceptions P) (hk : k ∈ exceptions P) (ik : i ≠ k)
+    (mi : ∀ z ∈ exceptions P, i ≤ z) (ma : ∀ z ∈ exceptions P, z ≤ k)
+    {r : ℕ} (hr : r ∈ exceptions P) :
+    Q.coeff j * P.coeff r +
+    ∑ u ∈ ((exceptions P).erase i).erase k, P.coeff u * unit (entry Q (r+j) u) = 1 := by
+  have hj : j ∈ exceptions Q := by simp [q]
+  have bot := h.alignBottom hi hj mi (by simp [q])
+  have top := h.alignTop hk hj ma (by simp [q])
+  have qi : entry Q (r+j) i ≠ 1 := h.noEntry hr
+    (show 0 < Q.coeff Q.natTrailingDegree by change 0 < Q.trailingCoeff;rw [h.flip.trailing];exact one_pos)
+    h.trailing (by omega)
+  have qk : entry Q (r+j) k ≠ 1 := h.noEntry hr
+    (show 0 < Q.coeff Q.natDegree by rw [h.mq.coeff_natDegree];exact one_pos)
+    h.mp.coeff_natDegree (by omega)
+  have row := h.flip.row (n:=r+j) hj (by rw [on'];exact (h.inside hr).1)
+  have hk' := Finset.mem_erase.mpr ⟨ik.symm,hk⟩
+  rw [q,Finset.sum_singleton,on',←Finset.add_sum_erase _ _ hi,
+    ←Finset.add_sum_erase _ _ hk',show unit (entry Q (r+j) i) = 0 by simp [unit,qi],
+    show unit (entry Q (r+j) k) = 0 by simp [unit,qk],mul_zero,mul_zero,zero_add,zero_add] at row
+  exact row
+
+private theorem Hyp.twinsInside {P Q : ℝ[X]} {i j k : ℕ} (h : Hyp P Q) (q : exceptions Q = {j})
+    (hi : i ∈ exceptions P) (hk : k ∈ exceptions P)
+    (mi : ∀ z ∈ exceptions P, i ≤ z) (ma : ∀ z ∈ exceptions P, z ≤ k) :
+    ∃ v ∈ ((exceptions P).erase i).erase k, ∃ w ∈ ((exceptions P).erase i).erase k,
+      v ≠ w ∧ P.coeff v = Q.coeff j ∧ P.coeff w = Q.coeff j := by
+  have hj : j ∈ exceptions Q := by simp [q]
+  have low := h.bottom hi hj mi (by simp [q])
+  have high := h.top hk hj ma (by simp [q])
+  have aux (u : ℕ) (hu : u ∈ exceptions P) (eu : P.coeff u = Q.coeff j) :
+      u ∈ ((exceptions P).erase i).erase k := by
+    have diff : P.coeff u + Q.coeff j ≠ 1 := by rw [eu];exact not_half h.flip hj
+    exact Finset.mem_erase.mpr ⟨fun e => diff (e.symm ▸ high),
+      Finset.mem_erase.mpr ⟨fun e => diff (e.symm ▸ low),hu⟩⟩
+  obtain ⟨v,hv,w,hw,ne,ev,ew⟩ := h.repeatSingle q
+  exact ⟨v,aux _ hv ev,w,aux _ hw ew,ne,ev,ew⟩
+
+private theorem noSixOne {P Q : ℝ[X]} (h : Hyp P Q) (p6 : (exceptions P).card = 6)
+    (q1 : (exceptions Q).card = 1) : False := by
+  obtain ⟨j,q⟩ := Finset.card_eq_one.mp q1
+  have hj : j ∈ exceptions Q := by simp [q]
+  have ex := Finset.card_pos.mp (show 0 < (exceptions P).card by omega)
+  let i := (exceptions P).min' ex
+  let k := (exceptions P).max' ex
+  have hi : i ∈ exceptions P := Finset.min'_mem _ _
+  have hk : k ∈ exceptions P := Finset.max'_mem _ _
+  have mi : ∀ z ∈ exceptions P, i ≤ z := fun z hz => Finset.min'_le _ z hz
+  have ma : ∀ z ∈ exceptions P, z ≤ k := fun z hz => Finset.le_max' _ z hz
+  have ik : i ≠ k := by
+    intro e
+    have sm : (exceptions P).card ≤ 1 := by
+      refine Finset.card_le_one.mpr ?_
+      intro x hx y hy
+      have := mi x hx
+      have := mi y hy
+      have := ma x hx
+      have := ma y hy
+      omega
+    omega
+  have ai : P.coeff i = 1-Q.coeff j := eq_sub_of_add_eq (h.bottom hi hj mi (by simp [q]))
+  let S := ((exceptions P).erase i).erase k
+  obtain ⟨v,hv,w,hw,vw,ev,ew⟩ := h.twinsInside q hi hk mi ma
+  have hk' := Finset.mem_erase.mpr ⟨ik.symm,hk⟩
+  have hw' := Finset.mem_erase.mpr ⟨vw.symm,hw⟩
+  have tw : ((S.erase v).erase w).card = 2 := by
+    dsimp [S]
+    rw [Finset.card_erase_of_mem hw',Finset.card_erase_of_mem hv,
+      Finset.card_erase_of_mem hk',Finset.card_erase_of_mem hi,p6]
+  obtain ⟨l,r,lr,eq⟩ := Finset.card_eq_two.mp tw
+  have back : S = {v,w,l,r} := by
+    rw [←eq,Finset.insert_erase hw',Finset.insert_erase hv]
+  have rest (z : ℕ) (hz : z ∈ ({l,r} : Finset ℕ)) :
+      z ≠ w ∧ z ≠ v ∧ z ∈ S := by
+    rw [←eq] at hz
+    simpa only [Finset.mem_erase] using hz
+  have sub (z : ℕ) (hz : z ∈ S) : z ∈ exceptions P :=
+    (Finset.mem_erase.mp (Finset.mem_erase.mp hz).2).2
+  obtain ⟨lw,lv,hl⟩ := rest l (by simp)
+  obtain ⟨rw',rv,hr⟩ := rest r (by simp)
+  let f (x z : ℕ) := unit (entry Q (x+j) z)
+  have unitBit (x z : ℕ) : f x z = 0 ∨ f x z = 1 := unit_cases _
+  have diag (x : ℕ) : f x x = 0 := by
+    dsimp only [f];rw [on];simp [unit,((mem_exceptions _ _).mp hj).2]
+  have row (x : ℕ) (hx : x ∈ exceptions P) :
+      Q.coeff j * P.coeff x + (Q.coeff j * f x v + (Q.coeff j * f x w +
+        (P.coeff l * f x l + P.coeff r * f x r))) = 1 := by
+    have e := h.interiorRow q hi hk ik mi ma hx
+    unfold S at back
+    rw [back,Finset.sum_insert (by simp [vw,lv.symm,rv.symm]),
+      Finset.sum_insert (by simp [lw.symm,rw'.symm]),Finset.sum_pair lr,ev,ew] at e
+    exact e
+  obtain ⟨bp,b1⟩ := h.flip.inside hj
+  apply noFourRows (c:=P.coeff l) (d:=P.coeff r) bp b1
+  · obtain ⟨a,ha,e⟩ := twoBits (unitBit i v) (unitBit i w)
+    obtain ⟨b,hb,t⟩ := bit (unitBit i l)
+    obtain ⟨c,hc,u⟩ := bit (unitBit i r)
+    refine ⟨a,ha,b,hb,c,hc,?_⟩
+    rw [←e,←t,←u,←ai]
+    convert row i hi using 1
+    ring
+  · obtain ⟨a,ha,e⟩ := bit (unitBit v w)
+    obtain ⟨b,hb,t⟩ := bit (unitBit v l)
+    obtain ⟨c,hc,u⟩ := bit (unitBit v r)
+    refine ⟨a,ha,b,hb,c,hc,?_⟩
+    have T := row v (sub _ hv)
+    rw [ev,diag] at T
+    rw [←e,←t,←u]
+    convert T using 1
+    ring
+  · obtain ⟨a,ha,e⟩ := twoBits (unitBit l v) (unitBit l w)
+    obtain ⟨b,hb,t⟩ := bit (unitBit l r)
+    refine ⟨a,ha,b,hb,?_⟩
+    have T := row l (sub _ hl)
+    rw [diag] at T
+    rw [←e,←t]
+    convert T using 1
+    ring
+  · obtain ⟨a,ha,e⟩ := twoBits (unitBit r v) (unitBit r w)
+    obtain ⟨b,hb,t⟩ := bit (unitBit r l)
+    refine ⟨a,ha,b,hb,?_⟩
+    have T := row r (sub _ hr)
+    rw [diag] at T
+    rw [←e,←t]
+    convert T using 1
+    ring
+
+private theorem Hyp.singleNeedsSeven {P Q : ℝ[X]} (h : Hyp P Q) (q : (exceptions Q).card = 1) :
+    7 ≤ (exceptions P).card := by
+  have low := h.singleNeedsSix q
+  have ne : (exceptions P).card ≠ 6 := fun p => noSixOne h p q
+  omega
+
+-- proof:
+by
+  intro P Q R hP hQ hp hq h hR
+  subst R
+  by_cases yes : IsZeroOne P ∧ IsZeroOne Q
+  · exact Or.inl yes
+  obtain ⟨d, _, hd, i, j, hi, hj, pi, qj, he, ip, iq, rp, rq⟩ :=
+    firstIrrationalPair P Q hP hQ hp hq hR yes
+  refine Or.inr ⟨d, i, j, hd, hi, hj, pi, qj, he, ip, iq, rp, rq, ?_, ?_⟩
+  · by_contra! bad
+    apply rp
+    refine ⟨1 / 2, ?_⟩
+    norm_num
+    linarith [bad.1, bad.2]
+  · have hyp : Hyp P Q := ⟨hP,hQ,hp,hq,hR⟩
+    exact ⟨sevenExceptionalPositions hyp yes, hyp.flip.singleNeedsSeven, hyp.singleNeedsSeven⟩
