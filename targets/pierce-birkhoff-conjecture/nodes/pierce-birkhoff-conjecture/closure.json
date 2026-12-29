@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-b272bcdc",
+    "inputs": [
+      "variant-b272bcdc"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "pierce-birkhoff-conjecture",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:37:22Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQHilH2VS1LDowsczMO1LEC9C0laei7Cd2iOiTOgJE9JkdBG7Zo\nUR5ZKBa8e4P+ezVSVcyWqA07+CAgEazIia+AQ=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "922a7b8a5f13d1e66077e0f3eded70464dd9a92584a551d2402bd14fdfa04db6",
+    "path": null,
+    "text": "/-\nCopyright 2025 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AlgebraOrderGroupPointwiseInterval\nimport Defs.AlgebraWeylAlgebra\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.CombinatoricsAdditiveVCDim\nimport Defs.CombinatoricsSetFamilyVCDim\nimport Defs.CombinatoricsSimpleGraphClique\nimport Defs.CombinatoricsSimpleGraphColoringVertex\nimport Defs.ComputabilityTuringMachineBusyBeavers\nimport Defs.ComputabilityTuringMachinePostTuringMachine\nimport Defs.DataSetDensity\nimport Defs.DataSetInterval\nimport Defs.FieldTheoryMilnorKTheory\nimport Defs.GroupTheoryRationalClasses\nimport Defs.Local\nimport Defs.OrderIntervalFinsetBasic\nimport Defs.OrderIntervalFinsetNat\nimport Nodes.«variant-b272bcdc».Proof\n\n/-! Pierce–Birkhoff conjecture — imported from google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/PierceBirkhoff.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen scoped Polynomial\nopen PierceBirkhoff\n\n-- relation: refutes\n\n\n\n\n/- Haowei Li, https://orcid.org/0000-0002-1268-6586, math-volunteer-bc355864, with OpenAI Codex. -/\nprivate theorem opn_closing_link :\n    (∀ n : ℕ, 30 ≤ n → ∃ F : (Fin n → ℝ) → ℝ, IsPiecewiseMvPolynomial F ∧\n      ¬ (∃ (ι κ : Type) (g : ι → κ → MvPolynomial (Fin n) ℝ), Finite ι ∧ Finite κ ∧\n        ∀ x, F x = ⨆ i, ⨅ j, MvPolynomial.eval x (g i j))) → ¬ (∀ {n : ℕ} (f : (Fin n → ℝ) → ℝ), IsPiecewiseMvPolynomial f →\n      ∃ (ι κ : Type) (g : ι → κ → MvPolynomial (Fin n) ℝ), Finite ι ∧ Finite κ ∧\n        ∀ x, f x = ⨆ i, ⨅ j, MvPolynomial.eval x (g i j)) := by\n  intro witnesses h\n  obtain ⟨F, hp, hnon⟩ := witnesses 30 (le_refl 30)\n  exact hnon (h F hp)\n\ntheorem Opn.pierce_birkhoff_conjecture_refuted : ¬ (∀ {n : ℕ} (f : (Fin n → ℝ) → ℝ) (hf : IsPiecewiseMvPolynomial f), ∃ (ι κ : Type) (g : ι → κ → MvPolynomial (Fin n) ℝ), Finite ι ∧ Finite κ ∧ ∀ x, f x = ⨆ i, ⨅ j, MvPolynomial.eval x (g i j)) := (opn_closing_link @_root_.Opn.pierce_birkhoff_counterexamples_in_all_dimensions_from_thirty)\n"
+  },
+  "statement_hash": "a46dfcdbbdec0fee6c91acae4856a1b9c75377bc8fe70e2e0e69ad13965e565c",
+  "target_id": "pierce-birkhoff-conjecture",
+  "verdict": "refuted"
+}

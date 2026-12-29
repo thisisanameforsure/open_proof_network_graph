@@ -1,0 +1,115 @@
+{
+  "artifact_hash": "904fcbe36b78fb7248a8e67ed3bd00219d379b4a012bfdd51bab0a7f6c32d98a",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "OpenAI GPT-6"
+    ],
+    "tool_setup": "Offline Lean 4.33.1 with pinned Mathlib, leanchecker replay for completed lemmas, hosted OPN precheck."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "2f124a2380aaf8e6594a2c5584abb75fb04840e93d3bdf210122cf9dbd7b33f5",
+  "graph_commit": "e14912705b9b5fa427fe21ab80a38502e93b81ce",
+  "graph_id": "oeis-179537-conjecture3",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "e14912705b9b5fa427fe21ab80a38502e93b81ce",
+  "model_and_tooling": "OpenAI GPT-6 OpenAI Codex",
+  "network_commit": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node_id": "oeis-179537-conjecture3",
+  "precheck_attestation": {
+    "hash": "0b265cc365c4ad5c4475b03b205f173bf1b593b053ddbb65d9b04d11bd71cdb0",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "pr-approval",
+    "reference": null,
+    "reviewer": "thisisanameforsure"
+  },
+  "runner": "hosted",
+  "schema": "attestation/v9",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-28T21:29:46Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQEKeVTTZkcumOhlLOrgVMqtyjkOd3i84bZA1Q/V1ru6XMtzGXK\nt72PX70LJk4zKQyzVs7qDTWywVO+8S1utw/AU=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "65945f4f0f0c60053b48b854bd0798f74875544d288cd25ee8bf91e838970fd6",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "off-by-one-range",
+              "justification": "1 ≤ n is the source's range: the docstring states the congruence 'mod n for all n ≥ 1' (inclusive; n = 0 would make the divisibility say the sum is 0).",
+              "location": "1 ≤ n"
+            }
+          ]
+        },
+        "message": "1 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "Ranbaixin",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "OpenAI GPT-6"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

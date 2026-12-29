@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-ce005737",
+    "inputs": [
+      "variant-ce005737"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "erdos-96",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:35:42Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQJSuPvQ/I5Laz264GDJd7CVBeofttLjVT9vhoEzG5bN55V/91N\nRvGzhpx3f1Pg9f4eClpVf0nCK2fUXPnktr0Qo=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "b76fa95d46417e139d804277f762e2298fe44dadc22ca640841341ebed7f6601",
+    "path": null,
+    "text": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AlgebraWeylAlgebra\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.DataSetTriplewise\nimport Defs.DataSymSym2\nimport Defs.FieldTheoryMilnorKTheory\nimport Defs.Geometry2d\nimport Defs.GeometryMetric\nimport Defs.GroupTheoryRationalClasses\nimport Defs.Local\nimport Defs.LogicEquivFinRotate\nimport Nodes.«variant-ce005737».Proof\n\n/-! Erdős problem 96: If $n$ points in $\\mathbb{R}^2$ form a convex polygon then there are $O(n)$ many pairs which are distance $1$ apart. — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/96.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen Filter\nopen EuclideanGeometry\nopen scoped EuclideanGeometry\nopen Finset\nopen Erdos96\n\n-- relation: refutes\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\n\n\n\n\n\n\n\n\n\n\n\n\n/-! Erdős problem 96: If $n$ points in $\\mathbb{R}^2$ form a convex polygon then there are $O(n)$ many pairs which are distance $1$ apart. — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/96.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\n\n\n\n\n\n\n/-- A family of convex point sets of unbounded unit-distance density refutes a linear bound. -/\nprivate theorem opn_closing_link :\n    (∀ k : ℕ, ∃ A : Finset (EuclideanSpace ℝ (Fin 2)),\n      k < A.card ∧ EuclideanGeometry.ConvexIndep (A : Set (EuclideanSpace ℝ (Fin 2))) ∧\n      (k + 1) * A.card ≤ 2 * unitDistNum A) →\n    ¬ ((fun n => (Erdos96.maxConvexUnitDistances n : ℝ)) =O[Filter.atTop] fun n => (n : ℝ)) := by\n  intro hdensity hlinear\n  rw [Asymptotics.isBigO_iff] at hlinear\n  obtain ⟨C, hC⟩ := hlinear\n  rw [Filter.eventually_atTop] at hC\n  obtain ⟨N, hN⟩ := hC\n  obtain ⟨m, hm⟩ := exists_nat_gt (2 * C)\n  let k := N + m\n  have hNk : N ≤ k := Nat.le_add_right _ _\n  have hmk : m ≤ k + 1 := by dsimp [k]; omega\n  have hCk : 2 * C < (↑(k + 1) : ℝ) := hm.trans_le (by exact_mod_cast hmk)\n  obtain ⟨A, hcard, hconvex, hd⟩ := hdensity k\n  have hbounded : BddAbove (Erdos96.convexUnitDistanceCounts A.card) := by\n    use A.card.choose 2\n    rintro _ ⟨points, hpoints, _, rfl⟩\n    rw [← hpoints]\n    exact unitDistNum_le_choose_two points\n  have hle : unitDistNum A ≤ Erdos96.maxConvexUnitDistances A.card :=\n    le_csSup hbounded ⟨A, rfl, hconvex, rfl⟩\n  have hb := hN A.card (hNk.trans hcard.le)\n  rw [Real.norm_natCast, Real.norm_natCast] at hb\n  have e1 : (↑(k + 1) : ℝ) * (A.card : ℝ) ≤ 2 * (unitDistNum A : ℝ) := by exact_mod_cast hd\n  have e2 : (unitDistNum A : ℝ) ≤ (Erdos96.maxConvexUnitDistances A.card : ℝ) := by\n    exact_mod_cast hle\n  have hpos : (0 : ℝ) < (A.card : ℝ) := by exact_mod_cast (Nat.zero_lt_of_lt hcard)\n  nlinarith [mul_pos (sub_pos.mpr hCk) hpos]\n\ntheorem Opn.erdos_96_refuted : ¬ ((fun n => (maxConvexUnitDistances n : ℝ)) =O[atTop] fun n => (n : ℝ)) := (opn_closing_link @_root_.Opn.erdos_96_unit_density)\n"
+  },
+  "statement_hash": "adc0f5d0119b4d1d954be2c9e7c97c3abf882794b6115454030fd5f9080abdf1",
+  "target_id": "erdos-96",
+  "verdict": "refuted"
+}

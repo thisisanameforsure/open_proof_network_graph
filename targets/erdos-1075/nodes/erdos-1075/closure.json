@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-6d8b8f65",
+    "inputs": [
+      "variant-6d8b8f65"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "erdos-1075",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:30:07Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQFd+5HVdMpqkCUatckSVwN/eKcFVthI3mTYwS6QfukB0lFf0hN\nwbi6Vi+5kGnPDwNLzuqrxXXv/nddtVAA+RbQM=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "1f018377bf36fbcdf30654d1329f54d9c2909f88ed9d3f9cc656b0045c2caee4",
+    "path": null,
+    "text": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.CombinatoricsHypergraphBasic\nimport Defs.CombinatoricsHypergraphFinite\nimport Defs.CombinatoricsSetFamilyPropertyB\nimport Nodes.«variant-6d8b8f65».Proof\n\n/-! Erdős problem 1075: Let $r\\geq 3$. — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/1075.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen Filter Asymptotics\n\n-- relation: refutes\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\n\n\n\n\n\n\n\n\n/-- The positive family of 5-uniform blow-ups refutes the common density improvement. -/\nprivate theorem opn_closing_link :\n    (∀ k M : ℕ, 0 < k →\n      ∃ H : Finset (Finset (Fin (30 * k * M))), H.IsUniform 5 ∧\n        (H.card : ℝ) = ((6 * (k : ℝ)) ^ 5 + 72 * (k : ℝ) ^ 2) * (M : ℝ) ^ 5 ∧\n        ∀ S : Finset (Fin (30 * k * M)),\n          ((H.hypergraphInduce S).card : ℝ) ≤\n            (1 / 3125 + 1 / (24 * (k : ℝ))) * (S.card : ℝ) ^ 5) →\n    ¬ (∀ r : ℕ, 3 ≤ r → ∃ c : ℝ, (r : ℝ)⁻¹ ^ r < c ∧\n    ∀ ε : ℝ, 0 < ε → ∃ m : ℕ → ℕ, Tendsto m atTop atTop ∧\n      ∀ᶠ n : ℕ in atTop, ∀ H : Finset (Finset (Fin n)),\n        H.IsUniform r → (1 + ε) * ((n : ℝ) / r) ^ r ≤ H.card →\n          ∃ S : Finset (Fin n), S.card = m n ∧\n            c * (S.card : ℝ) ^ r ≤ (H.hypergraphInduce S).card) := by\n  classical\n  intro construction claim\n  obtain ⟨c,hc,hdense⟩ := claim 5 (by decide)\n  norm_num at hc\n  let δ := c-1/3125\n  have hδ : 0 < δ := by dsimp [δ]; linarith\n  let n := max 2 (⌊1/(24*δ)⌋₊+1)\n  have hn2 : 2 ≤ n := le_max_left .. \n  have hn : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)\n  have hn' : 1/(24*δ) < (n : ℝ) := by\n    apply (Nat.lt_floor_add_one _).trans_le\n    exact_mod_cast le_max_right 2 (⌊1/(24*δ)⌋₊+1)\n  have gap : 1/3125 + 1/(24*(n:ℝ)) < c := by\n    have h := (div_lt_iff₀ (show 0 < 24*δ by positivity)).mp hn'\n    have g : 1/(24*(n:ℝ)) < δ := (div_lt_iff₀ (by positivity)).mpr (by linarith only [h])\n    dsimp [δ] at g\n    linarith\n  let ε := 1/(4*(3*(n:ℝ))^3)\n  obtain ⟨m,hm,hev⟩ := hdense ε (by dsimp [ε]; positivity)\n  have hm' : ∀ᶠ N in atTop, 1 ≤ m N := hm.eventually (eventually_ge_atTop 1)\n  obtain ⟨T,hT⟩ := eventually_atTop.1 (hev.and hm')\n  let M := T+1\n  let N := 30*n*M\n  have hN : T ≤ N := (Nat.le_succ T).trans (Nat.le_mul_of_pos_left M (by positivity))\n  obtain ⟨allH,hmN⟩ := hT N hN\n  obtain ⟨H, huniform, hcount, upper⟩ := construction n M (by omega)\n  have enough : (1+ε)*((N:ℝ)/5)^5 ≤ H.card := by\n    rw [hcount]\n    apply le_of_eq\n    dsimp only [N,ε]\n    push_cast\n    field_simp [hn.ne']\n    ring\n  obtain ⟨S, hS, lower⟩ := allH H huniform enough\n  have positive : 0 < (S.card : ℝ) := by exact_mod_cast (show 0 < S.card by omega)\n  exact (not_lt_of_ge (lower.trans (upper S))) (mul_lt_mul_of_pos_right gap (pow_pos positive 5))\n\ntheorem Opn.erdos_1075_refuted : ¬ (∀ r : ℕ, 3 ≤ r → ∃ c : ℝ, (r : ℝ)⁻¹ ^ r < c ∧ ∀ ε : ℝ, 0 < ε → ∃ m : ℕ → ℕ, Tendsto m atTop atTop ∧ ∀ᶠ n : ℕ in atTop, ∀ H : Finset (Finset (Fin n)), H.IsUniform r → (1 + ε) * ((n : ℝ) / r) ^ r ≤ H.card → ∃ S : Finset (Fin n), S.card = m n ∧ c * (S.card : ℝ) ^ r ≤ (H.hypergraphInduce S).card) := (opn_closing_link @_root_.Opn.erdos_1075_five_uniform_blowups)\n"
+  },
+  "statement_hash": "cbe003e4572a072a633a78e735459e27e77c8cf0593ce708c0ed5c666894d402",
+  "target_id": "erdos-1075",
+  "verdict": "refuted"
+}

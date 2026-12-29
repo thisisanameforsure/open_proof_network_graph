@@ -1,0 +1,30 @@
+{
+  "axioms": [],
+  "graph_commit": "192ad65e6a4d76fbde33b74fb517ffd6b2c47e05",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "link": {
+    "id": "variant-58e58aea",
+    "inputs": [
+      "variant-58e58aea"
+    ],
+    "kind": "variant"
+  },
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "network_commit": "4475192559a97785ed9642af4c1feef3b735fe15",
+  "node_id": "erdos-740",
+  "schema": "closure/v2",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-29T10:34:44Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQF7wHpaX2sv/Ce8iVJpLUEPLSGLB+oDs77LNkI3oATKT0HZHgD\nCPxP+x21aLMNWFUacoGnwgG9vabBWrozs3OA4=\n-----END SSH SIGNATURE-----\n"
+  },
+  "source": {
+    "hash": "370820e44a0af5225f2384c0083ed668ccb33a091d1c073b61b7e2a51b35edb5",
+    "path": null,
+    "text": "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nimport Mathlib\nimport Defs.AlgebraWeylAlgebra\nimport Defs.AnalysisSpecialFunctionsAdditiveCharacter\nimport Defs.CombinatoricsAPBasic\nimport Defs.CombinatoricsHypergraphBasic\nimport Defs.CombinatoricsHypergraphFinite\nimport Defs.CombinatoricsHypergraphUniform\nimport Defs.CombinatoricsSetFamilyPropertyB\nimport Defs.CombinatoricsSimpleGraphClique\nimport Defs.CombinatoricsSimpleGraphColoringVertex\nimport Defs.CombinatoricsSimpleGraphCycle\nimport Defs.FieldTheoryMilnorKTheory\nimport Defs.GroupTheoryRationalClasses\nimport Defs.Local\nimport Nodes.«variant-58e58aea».Proof\n\n/-! Erdős problem 740: Let $\\mathfrak{m}$ be an infinite cardinal and $G$ be a graph with chromatic number $\\mathfrak{m}$. — imported from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/740.lean at d8d031d4998c78575159ccab9a7a9e95ce043883, Apache-2.0); stated as the registry states it; the names it takes from its file or the registry's library are ported mechanically under defs/ (R12, F14-T19). Drafted by gate/tools/wave.py (F14-T11) and read by the curator before import (R13). -/\n\nopen scoped Cardinal\nopen Erdos740\n\n-- relation: refutes\n\n\n\n\n\n\n\n\nprivate theorem opn_closing_link.{u_1} :\n    (∃ (V : Type u_1) (G : SimpleGraph V),\n      ℵ₀ < G.chromaticCardinal ∧\n        ∀ H : G.Subgraph,\n          (∀ a b c : H.verts, H.coe.Adj a b → H.coe.Adj b c → H.coe.Adj a c → False) →\n          H.coe.chromaticCardinal ≤ ℵ₀) →\n    ¬ (∀ (V : Type u_1) (G : SimpleGraph V),\n      ℵ₀ ≤ G.chromaticCardinal →\n        ∀ (r : ℕ),\n          ∃ (H : G.Subgraph), H.coe.chromaticCardinal = G.chromaticCardinal ∧\n            NoShortOddCycle H.coe r) := by\n  rintro ⟨V, G, hG, hSmall⟩ hRoot\n  obtain ⟨H, hEq, hOdd⟩ := hRoot V G hG.le 3\n  have hTriangleFree : ∀ a b c : H.verts, H.coe.Adj a b → H.coe.Adj b c → H.coe.Adj a c → False := by\n    intro a b c hab hbc hac\n    have hCycle : (SimpleGraph.Walk.cons hab (SimpleGraph.Walk.cons hbc\n        (SimpleGraph.Walk.cons hac.symm SimpleGraph.Walk.nil))).IsCycle := by\n      rw [SimpleGraph.Walk.cons_isCycle_iff]\n      refine ⟨?_, ?_⟩\n      · simp [SimpleGraph.Walk.cons_isPath_iff, hbc.ne, hab.ne.symm, hac.ne.symm]\n      · simp [hab.ne, hbc.ne, hac.ne, hab.ne.symm]\n    have hThree := hOdd a _ hCycle ⟨1, rfl⟩\n    simp at hThree\n  have hLe := hSmall H hTriangleFree\n  rw [hEq] at hLe\n  exact (not_le_of_gt hG) hLe\n\ntheorem Opn.erdos_740_refuted : ¬ (∀ (V : Type*) (G : SimpleGraph V), ℵ₀ ≤ G.chromaticCardinal → ∀ (r : ℕ), ∃ (H : G.Subgraph), H.coe.chromaticCardinal = G.chromaticCardinal ∧ NoShortOddCycle H.coe r) := (opn_closing_link @_root_.Opn.erdos_740_triangle_free_obstruction)\n"
+  },
+  "statement_hash": "e5db800b5b93ec13a6c202e02490aa7d4174ccc9024198d92f7cdc417781ea13",
+  "target_id": "erdos-740",
+  "verdict": "refuted"
+}

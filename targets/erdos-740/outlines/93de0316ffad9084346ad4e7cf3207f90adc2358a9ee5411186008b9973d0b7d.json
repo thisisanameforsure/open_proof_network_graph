@@ -1,0 +1,160 @@
+{
+  "artifact": {
+    "hash": "93de0316ffad9084346ad4e7cf3207f90adc2358a9ee5411186008b9973d0b7d",
+    "kind": "proof",
+    "path": "Proof.lean"
+  },
+  "gate": "7e59643c14bf1af4d06c79af4f0168357be7b9a1",
+  "node": "variant-58e58aea",
+  "schema": "outline/v1",
+  "steps": [
+    {
+      "child_node": null,
+      "children": [],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "reliable",
+          "text": "ℵ₀ < (SimpleGraph.comap ULift.down G).chromaticCardinal",
+          "truncated": false
+        }
+      },
+      "id": "s1",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 643,
+        "start_line": 642
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Wraps a value to increase its type's universe level.",
+            "name": "ULift.up",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    },
+    {
+      "child_node": null,
+      "children": [
+        {
+          "child_node": null,
+          "children": [],
+          "claim": {
+            "printed": "unreliable",
+            "text": "∃ (f : (↑H.verts : Type u_1) → Option ℕ), ∀ (x y : (↑H.verts : Type u_1)), H.coe.Adj x y → f x ≠ f y",
+            "truncated": false
+          },
+          "closed_by": {
+            "kind": "term",
+            "tactics": []
+          },
+          "goal": {
+            "hypotheses": [
+              {
+                "name": "f",
+                "type": {
+                  "printed": "unreliable",
+                  "text": "(↑H.verts : Type u_1) → Option ℕ",
+                  "truncated": false
+                }
+              },
+              {
+                "name": "hf",
+                "type": {
+                  "printed": "unreliable",
+                  "text": "∀ (x y : (↑H.verts : Type u_1)), H.coe.Adj x y → f x ≠ f y",
+                  "truncated": false
+                }
+              }
+            ],
+            "target": {
+              "printed": "reliable",
+              "text": "H.coe.chromaticCardinal ≤ ℵ₀",
+              "truncated": false
+            }
+          },
+          "id": "s2.s1",
+          "kind": "obtain",
+          "name": null,
+          "span": {
+            "end_line": 647,
+            "start_line": 645
+          },
+          "uses": {
+            "defs": [],
+            "mathlib": [
+              {
+                "doc": "Coercion from `G' : Subgraph G` to a `SimpleGraph G'.verts`.",
+                "name": "SimpleGraph.Subgraph.coe",
+                "tags": []
+              },
+              {
+                "doc": "Extracts a wrapped value from a universe-lifted type.",
+                "name": "ULift.down",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "Subtype.val_injective",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "ULift.down_injective",
+                "tags": []
+              },
+              {
+                "doc": null,
+                "name": "SimpleGraph.Subgraph.adj_sub",
+                "tags": []
+              }
+            ],
+            "nodes": []
+          }
+        }
+      ],
+      "claim": null,
+      "closed_by": {
+        "kind": "steps",
+        "tactics": []
+      },
+      "goal": {
+        "hypotheses": [],
+        "target": {
+          "printed": "unreliable",
+          "text": "∀ (H : (SimpleGraph.comap ULift.down G).Subgraph),\n  (∀ (a b c : (↑H.verts : Type u_1)), H.coe.Adj a b → H.coe.Adj b c → H.coe.Adj a c → False) →\n    H.coe.chromaticCardinal ≤ ℵ₀",
+          "truncated": false
+        }
+      },
+      "id": "s2",
+      "kind": "case",
+      "name": null,
+      "span": {
+        "end_line": 648,
+        "start_line": 644
+      },
+      "uses": {
+        "defs": [],
+        "mathlib": [
+          {
+            "doc": "Coercion from `G' : Subgraph G` to a `SimpleGraph G'.verts`.",
+            "name": "SimpleGraph.Subgraph.coe",
+            "tags": []
+          }
+        ],
+        "nodes": []
+      }
+    }
+  ],
+  "target": "erdos-740"
+}
